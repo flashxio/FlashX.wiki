@@ -135,27 +135,33 @@ _page_byte_array_ represents a byte array in the page cache. This class is to he
 To run on an SSD array, it requires to set up SAFS properly, and load the graph files to SAFS.
 
 ## Set up SAFS
-The configuration of SAFS and the graph engine
-Two global variables that contain all configurations of SAFS and the graph engine:
-params
-graph_conf
+Before using SAFS to get the maximal performance of an SSD array, we need to properly configure the system:
+* we need to evenly distribute interrupts to all CPU cores;
+* we need to use noop I/O scheduler;
+
+Users can run the following two scripts to automate the process.
+* conf/set_affinity.sh: disable irqbalance and distribute IRQs to CPU cores evenly.
+* conf/set_ssds.pl: mount SSDs to the system, set device files correctly, and create conf/data_files.txt, which is used as the configuration file of the root directories by the library.
+
+More details of setting up SAFS can be found [here](https://docs.google.com/document/d/1OpsuLZw60MGCZAg4xO-j-1_AEWm3Yc2nqKKu8kXotkA/edit).
 
 ## Generate graph files
 apps/tools/el2al
 convert an edge list to adjacency lists
 el2al [options] adj_list_file index_file edge_list_files (or directories)
-> * -u: undirected graph
-> * -d delimiter: the delimiter to seperate the input edge list
-> * -c: compress the graph (remove duplicated edges)
-> * -p: print adjacency list
-> * -v: verify the created adjacency list
-> * -t type: the type of edge data. Supported type: count, timestamp, 
-> * -m: merge multiple edge lists into a single graph. 
-> * -w: write the graph to a file
+* -u: undirected graph
+* -d delimiter: the delimiter to seperate the input edge list
+* -c: compress the graph (remove duplicated edges)
+* -p: print adjacency list
+* -v: verify the created adjacency list
+* -t type: the type of edge data. Supported type: count, timestamp, 
+* -m: merge multiple edge lists into a single graph. 
+* -w: write the graph to a file
 
 An example:
 apps/tools/el2al -w /mnt/nfs1/graph-data/wiki-Vote  /mnt/nfs1/graph-data/wiki-Vote-index /mnt/nfs1/graph-data/wiki-Vote.txt
 
+## Load graph files to SAFS
 utils/SAFS-util 
 SAFS-util conf_file command ...
 The supported commands are
@@ -165,7 +171,5 @@ The supported commands are
 	list: list existing files in SAFS
 	load file_name [ext_file]: load data to the file
 	verify file_name [ext_file]: verify data in the file
-
-
 utils/SAFS-util test/conf/run_graph.txt create wiki-Vote-v3 1M
 utils/SAFS-util test/conf/run_graph.txt load wiki-Vote-v3 /mnt/nfs1/graph-data/wiki-Vote-v3
