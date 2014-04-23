@@ -100,6 +100,7 @@ It returns the number of vertices in the graph.
 It returns an iterator that can iterate :w compute_vertex in the graph.
 
 # Additional helper classes
+## page_vertex
 _page_vertex_ represents a vertex in the page cache. This is a interface class and contains the following methods.
 * `size_t get_num_edges(edge_type type) const`
 It returns the number of edges of the specified type.
@@ -114,17 +115,19 @@ It returns the vertex ID.
 * `bool is_complete() const`
 It indicates whether or not the vertex information in the page cache represents a complete vertex. Users are allowed to access part of a directed vertex and a time-series vertex. For example, users can only access the in-edge list.
 
-edge_type is a enum type and defines four values:
-NONE: no edge
-IN_EDGE: in-edge
-OUT_EDGE: out-edge
-BOTH_EDGES: both in-edge and out-edge
-page_byte_array
-page_byte_array represents a byte array in the page cache. This class is to help to access data stored in non-contiguous pages in the page cache. It has two iterators that also help to interpret the data in the byte array.
+## edge_type
+_edge_type_ is a enum type and defines four values:
+* NONE: no edge
+* IN_EDGE: in-edge
+* OUT_EDGE: out-edge
+* BOTH_EDGES: both in-edge and out-edge
 
-page_byte_array::const_iterator<T> is a STL-compatible read-only iterator. It supports sequential access as well as random access, and overrides ++, +=, ==, != operators.
+## page_byte_array
+_page_byte_array_ represents a byte array in the page cache. This class is to help to access data stored in non-contiguous pages in the page cache. It has two iterators that also help to interpret the data in the byte array.
 
-page_byte_array::seq_const_iterator<T> is a Java style iterator. It is much cheaper for sequential access than page_byte_array::seq_const_iterator<T>. It has three methods: has_next, next and curr. has_next and next are the same as Java iterator and curr is to access the current element pointed by the iterator.
+`page_byte_array::const_iterator<T>` is a STL-compatible read-only iterator. It supports sequential access as well as random access, and overrides ++, +=, ==, != operators.
+
+`page_byte_array::seq_const_iterator<T>` is a Java style iterator. It is much cheaper for sequential access than page_byte_array::seq_const_iterator<T>. It has three methods: has_next, next and curr. has_next and next are the same as Java iterator and curr is to access the current element pointed by the iterator.
 
 # Set up the working environment of FlashGraph
 The configuration of SAFS and the graph engine
