@@ -66,11 +66,11 @@ If a graph algorithm invokes _request_vertices_() or _request_partial_vertices_(
 `void run_on_messages(graph_engine &, const vertex_message *msgs[], int num)`
 Whenever a vertex receives messages from other vertices, the graph engine will invoke this method.
 
-compute_vertex contains some basic vertex information obtained via the following methods:
+## Additional methods
+_compute_vertex_ contains some basic vertex information obtained via the following methods:
 * `vertex_id_t get_id() const`: the vertex Id
 * `vsize_t get_num_edges() const`: the number of edges of a vertex
-
-void request_vertices(vertex_id_t ids[], int num)
+* `void request_vertices(vertex_id_t ids[], int num)`
 A vertex needs to read neighbors of itself or other vertices from SSDs. This method allows a vertex to access the entire vertex information (all edge lists) on SSDs asynchronously. Once the neighbor lists are read from SSDs, a version of run() of the vertex is invoked. 
 
 compute_vertex has two child classes: compute_directed_vertex and comptue_ts_vertex. These two classes can provide users more information and methods to customize the access of vertices on SSD.
