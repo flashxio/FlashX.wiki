@@ -1,4 +1,4 @@
-Introduction
+# Introduction
 This is a semi-external memory graph engine that stores the adjacency list of a vertex in an SSD array but contains the state of vertices in memory, with the assumption that there are many more edges than vertices in a graph. We hope to demonstrate that such a graph engine can deliver the same performance as in-memory graph engines and can also have a very flexible programming interface. 
 
 It adopts the vertex-centric programming model to express graph algorithms. i.e., a graph algorithm should be expressed from the perspective of vertices. Each vertex acts on its own. They can perform computation as well as interact with other vertices.
