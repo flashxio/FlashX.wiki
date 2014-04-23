@@ -73,12 +73,13 @@ _compute_vertex_ contains some basic vertex information obtained via the followi
 * `void request_vertices(vertex_id_t ids[], int num)`
 A vertex needs to read neighbors of itself or other vertices from SSDs. This method allows a vertex to access the entire vertex information (all edge lists) on SSDs asynchronously. Once the neighbor lists are read from SSDs, a version of run() of the vertex is invoked. 
 
-compute_vertex has two child classes: compute_directed_vertex and comptue_ts_vertex. These two classes can provide users more information and methods to customize the access of vertices on SSD.
+## Child classes of compute_vertex
+_compute_vertex_ has two child classes: _compute_directed_vertex_ and _comptue_ts_vertex_. These two classes can provide users more information and methods to customize the access of vertices on SSD.
 
-compute_directed_vertex provides and maintains the number of in-edges and out-edges in memory and also allows users to request only the in-edge list or only the out-edge list of vertices.
-vsize_t get_num_in_edges() const;
-vsize_t get_num_out_edges() const;
-void request_partial_vertices(directed_vertex_request reqs[], int num);
+_compute_directed_vertex_ provides and maintains the number of in-edges and out-edges in memory and also allows users to request only the in-edge list or only the out-edge list of vertices.
+* `vsize_t get_num_in_edges() const;`
+* `vsize_t get_num_out_edges() const;`
+* `void request_partial_vertices(directed_vertex_request reqs[], int num);`
 
 compute_ts_vertex allows users to request vertices of the specified timestamps.
 void request_partial_vertices(ts_vertex_request reqs[], int num)
