@@ -67,7 +67,7 @@ If a graph algorithm invokes _request_vertices_() or _request_partial_vertices_(
 Whenever a vertex receives messages from other vertices, the graph engine will invoke this method.
 
 ## Additional methods
-_compute_vertex_ contains some basic vertex information obtained via the following methods:
+_compute_vertex_ provides some additional methods and these methods should only be invoked in a vertex program.
 * `vertex_id_t get_id() const`: the vertex Id
 * `vsize_t get_num_edges() const`: the number of edges of a vertex
 * `void request_vertices(vertex_id_t ids[], int num)`
