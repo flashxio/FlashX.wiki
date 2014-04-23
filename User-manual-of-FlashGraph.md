@@ -6,7 +6,7 @@ It adopts the vertex-centric programming model to express graph algorithms. i.e.
 A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
 
 The graph engine has three main classes exposed to users to express graph algorithms:
-graph_engine: is the main class that executes users’ graph algorithms and provides facilities for vertices to interact with others and access data from adjacency lists on the SSDs.
+_graph_engine_: is the main class that executes users’ graph algorithms and provides facilities for vertices to interact with others and access data from adjacency lists on the SSDs.
 compute_vertex: is a base class for users to express their graph algorithms.
 graph_index: is a container of user-defined compute_vertex. This is an abstract class and there is one implementation called NUMA_graph_index, which partitions the graph and stores compute_vertex into multiple arrays.
 The graph engine also exposes two main helper classes to access vertices on SSDs:
