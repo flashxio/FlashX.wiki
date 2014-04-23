@@ -54,21 +54,21 @@ A vertex can also send messages to other vertices. If a vertex needs to send the
 A vertex is allowed to access the state of other vertices with _get_vertex_. It only works on a shared-memory machine, so it may be replaced by _request_vertices_() or _request_partial_vertices_() in the future.
 
 # compute_vertex
-compute_vertex is the base class for implementing a graph algorithm. Users need to inherit the class and implement three methods in the class to express their graph algorithms. The graph framework guarantees that these functions aren’t executed on a single vertex in multiple threads simultaneously.
+_compute_vertex_ is the base class for implementing a graph algorithm. Users need to inherit the class and implement three _run_ methods in the class to express their graph algorithms. The graph framework guarantees that these functions aren’t executed on a single vertex in multiple threads simultaneously.
 
-void run(graph_engine &graph)
-If a vertex is active in an iteration, the graph engine will execute the method. This method is executed only once on an activated vertex in an iteration. Many graph algorithms can use this method to invoke request_vertices() or request_partial_vertices() to access the neighbor list of a vertex.
+## Three run methods
+`void run(graph_engine &graph)`
+If a vertex is active in an iteration, the graph engine will execute the method. This method is executed only once on an activated vertex in an iteration. Many graph algorithms can use this method to invoke _request_vertices_() or _request_partial_vertices_() to access the neighbor list of a vertex.
 
-void run(graph_engine &graph, const page_vertex &vertex)
-If a graph algorithm invokes request_vertices() or request_partial_vertices(), the graph engine will execute this method in the same iteration when the neighbor list of the requested vertex is ready in the page cache. Each time it is executed, a vertex represented by page_vertex is passed to it. In an iteration, the method is invoked for the same number of times as the number of vertices requested by request_vertices() or request_partial_vertices() in the iteration.
+`void run(graph_engine &graph, const page_vertex &vertex)`
+If a graph algorithm invokes _request_vertices_() or _request_partial_vertices_(), the graph engine will execute this method in the same iteration when the neighbor list of the requested vertex is ready in the page cache. Each time it is executed, a vertex represented by page_vertex is passed to it. In an iteration, the method is invoked for the same number of times as the number of vertices requested by _request_vertices_() or _request_partial_vertices_() in the iteration.
 
-void run_on_messages(graph_engine &, const vertex_message *msgs[], int num)
+`void run_on_messages(graph_engine &, const vertex_message *msgs[], int num)`
 Whenever a vertex receives messages from other vertices, the graph engine will invoke this method.
 
 compute_vertex contains some basic vertex information obtained via the following methods:
-vertex_id_t get_id() const: the vertex Id
-off_t get_ext_mem_off() const: the location of the vertex in the graph file
-vsize_t get_ext_mem_size() const: the size of the vertex in the graph file.
+* `vertex_id_t get_id() const`: the vertex Id
+* `vsize_t get_num_edges() const`: the number of edges of a vertex
 
 void request_vertices(vertex_id_t ids[], int num)
 A vertex needs to read neighbors of itself or other vertices from SSDs. This method allows a vertex to access the entire vertex information (all edge lists) on SSDs asynchronously. Once the neighbor lists are read from SSDs, a version of run() of the vertex is invoked. 
