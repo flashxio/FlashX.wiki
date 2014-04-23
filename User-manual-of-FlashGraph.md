@@ -11,28 +11,28 @@ The graph engine has three main classes exposed to users to express graph algori
 * _graph_index_: is a container of user-defined compute_vertex. This is an abstract class and there is one implementation called NUMA_graph_index, which partitions the graph and stores compute_vertex into multiple arrays.
 
 The graph engine also exposes two main helper classes to access vertices on SSDs:
-_page_vertex_: is an interface class that helps to access vertex information on the page cache.
-_page_byte_array_ and its iterators: page_byte_array represents a byte array in the page cache. Although data in the byte array may be stored across multiple non-contiguous pages, it hides the non-contiguity and exposes vector-like interfaces. Its iterators are exposed to the graph engine users to access neighbors of vertices.
+* _page_vertex_: is an interface class that helps to access vertex information on the page cache.
+* _page_byte_array_ and its iterators: page_byte_array represents a byte array in the page cache. Although data in the byte array may be stored across multiple non-contiguous pages, it hides the non-contiguity and exposes vector-like interfaces. Its iterators are exposed to the graph engine users to access neighbors of vertices.
 
 # graph_engine
 The graph engine creates its own worker threads to perform user computation. graph_engine has many methods. Some of them need to be invoked in the user’s thread and others need to be used in their own worker thread. Below is a list the methods in graph_engine, which are useful for users.
 
 ## Create and destroy
 The two static methods in _graph_engine_ should be used to create and destroy a graph engine.
-`static graph_engine *create(int num_threads, int num_nodes, const std::string &graph_file, graph_index *index);`
-`static void destroy(graph_engine *graph);`
+* `static graph_engine *create(int num_threads, int num_nodes, const std::string &graph_file, graph_index *index);`
+* `static void destroy(graph_engine *graph);`
 In user’s thread
-void start(vertex_id_t ids[], int num)
-void start(std::shared_ptr<vertex_filter> filter);
-void start_all()
+* `void start(vertex_id_t ids[], int num)`
+* `void start(std::shared_ptr<vertex_filter> filter);`
+* `void start_all()`
 These three methods trigger the graph engine to execute the user’s graph algorithm. They activate vertices for the first iteration to run. Users can start a graph algorithm on the specified vertices (the first method), or on the vertices that satisfy certain criteria (the second method), or  on all vertices (the last method).
 
 vertex_filter is an interface class, as shown below. keep() takes a compute_vertex and returns a boolean. If it returns true, the vertex will be activated. Otherwise, the vertex is ignored.
-class vertex_filter
-{
-public:
-    virtual bool keep(compute_vertex &v) = 0;
-};
+`class vertex_filter`
+`{`
+`public:`
+    `virtual bool keep(compute_vertex &v) = 0;`
+`};`
 
 void wait4complete()
 Once a graph algorithm starts, users’ graph algorithms are performed inside the graph engine. User’s thread can call the following function to wait for a graph algorithm to complete if it has no other tasks to perform. A graph algorithm completes when there aren’t activated vertices.
