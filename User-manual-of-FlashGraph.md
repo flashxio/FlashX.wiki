@@ -99,24 +99,19 @@ It returns the number of vertices in the graph.
 * `const_iterator begin() const` and `const_iterator end() const`
 It returns an iterator that can iterate :w compute_vertex in the graph.
 
-page_vertex
-page_vertex represents a vertex in the page cache. This is a interface class and contains the following methods.
-size_t get_num_edges(edge_type type) const;
+# Additional helper classes
+_page_vertex_ represents a vertex in the page cache. This is a interface class and contains the following methods.
+* `size_t get_num_edges(edge_type type) const`
 It returns the number of edges of the specified type.
-
-page_byte_array::const_iterator<vertex_id_t> get_neigh_begin(edge_type type) const;
+* `page_byte_array::const_iterator<vertex_id_t> get_neigh_begin(edge_type type) const`
 It returns an STL compatible iterator to access the edge list of the specified type. The returned iterator points to the beginning of the list. This iterator supports random access and can be used in std::sort().
-
-page_byte_array::const_iterator<vertex_id_t> get_neigh_end(edge_type type) const;
+* `page_byte_array::const_iterator<vertex_id_t> get_neigh_end(edge_type type) const`
 It returns the iterator pointing to the end of the list.
-
-page_byte_array::seq_const_iterator<vertex_id_t> get_neigh_seq_it(edge_type type, size_t start, size_t end) const;
+* `page_byte_array::seq_const_iterator<vertex_id_t> get_neigh_seq_it(edge_type type, size_t start, size_t end) const`
 It returns a Java-style iterator to sequentially access the edge list of the specified type. A user needs to specify the range [start, end) in the list where the iterator accesses.
-
-vertex_id_t get_id() const;
+* `vertex_id_t get_id() const`
 It returns the vertex ID.
-
-bool is_complete() const;
+* `bool is_complete() const`
 It indicates whether or not the vertex information in the page cache represents a complete vertex. Users are allowed to access part of a directed vertex and a time-series vertex. For example, users can only access the in-edge list.
 
 edge_type is a enum type and defines four values:
