@@ -81,27 +81,24 @@ _compute_directed_vertex_ provides and maintains the number of in-edges and out-
 * `vsize_t get_num_out_edges() const;`
 * `void request_partial_vertices(directed_vertex_request reqs[], int num);`
 
-compute_ts_vertex allows users to request vertices of the specified timestamps.
-void request_partial_vertices(ts_vertex_request reqs[], int num)
-graph_index
-graph_index is an interface class. Its implementation is a container of all compute_vertex in a graph. Currently, it has only one implementation: NUMA_graph_index. The implementation splits the list of compute_vertex into multiple partitions and partitions are evenly distributed in NUMA nodes.
+_compute_ts_vertex_ allows users to request vertices of the specified timestamps and provides an additional method to customize vertex requests to SSDs.
+* `void request_partial_vertices(ts_vertex_request reqs[], int num)`
 
-graph_index has the following methods:
-compute_vertex &get_vertex(vertex_id_t id);
+# graph_index
+_graph_index_ is an interface class. Its implementation is a container of all _compute_vertex_ in a graph. Currently, it has only one implementation: _NUMA_graph_index_. The implementation splits the list of _compute_vertex_ into multiple partitions and partitions are evenly distributed in NUMA nodes.
+
+_graph_index_ has the following methods:
+* `compute_vertex &get_vertex(vertex_id_t id)`
 It returns compute_vertex of the specified ID.
-
-vertex_id_t get_max_vertex_id() const;
+* `vertex_id_t get_max_vertex_id() const`
 It returns the largest vertex ID of the graph.
-
-vertex_id_t get_min_vertex_id() const;
+* `vertex_id_t get_min_vertex_id() const`
 It returns the smallest vertex ID of the graph.
-
-size_t get_num_vertices() const;
+* `size_t get_num_vertices() const`
 It returns the number of vertices in the graph.
-
-const_iterator begin() const;
-const_iterator end() const;
+* `const_iterator begin() const` and `const_iterator end() const`
 It returns an iterator that can iterate :w compute_vertex in the graph.
+
 page_vertex
 page_vertex represents a vertex in the page cache. This is a interface class and contains the following methods.
 size_t get_num_edges(edge_type type) const;
