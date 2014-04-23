@@ -133,6 +133,7 @@ page_byte_array::const_iterator<T> is a STL-compatible read-only iterator. It su
 
 page_byte_array::seq_const_iterator<T> is a Java style iterator. It is much cheaper for sequential access than page_byte_array::seq_const_iterator<T>. It has three methods: has_next, next and curr. has_next and next are the same as Java iterator and curr is to access the current element pointed by the iterator.
 
+# Set up the working environment of FlashGraph
 The configuration of SAFS and the graph engine
 Two global variables that contain all configurations of SAFS and the graph engine:
 params
