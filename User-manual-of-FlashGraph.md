@@ -146,8 +146,8 @@ Users can run the following two scripts to automate the process.
 More details of setting up SAFS can be found [here](https://docs.google.com/document/d/1OpsuLZw60MGCZAg4xO-j-1_AEWm3Yc2nqKKu8kXotkA/edit).
 
 ## Generate graph files
-apps/tools/el2al
-convert an edge list to adjacency lists
+apps/tools/el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. It generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
+
 el2al [options] adj_list_file index_file edge_list_files (or directories)
 * -u: undirected graph
 * -d delimiter: the delimiter to seperate the input edge list
@@ -162,7 +162,8 @@ An example:
 apps/tools/el2al -w /mnt/nfs1/graph-data/wiki-Vote  /mnt/nfs1/graph-data/wiki-Vote-index /mnt/nfs1/graph-data/wiki-Vote.txt
 
 ## Load graph files to SAFS
-utils/SAFS-util 
+utils/SAFS-util is a utility program of SAFS. It supports creating, deleting, loading and listing files in SAFS.
+
 SAFS-util conf_file command ...
 The supported commands are
 	create file_name size: create a file with the specified size
@@ -171,5 +172,12 @@ The supported commands are
 	list: list existing files in SAFS
 	load file_name [ext_file]: load data to the file
 	verify file_name [ext_file]: verify data in the file
+
+Examples:
 utils/SAFS-util test/conf/run_graph.txt create wiki-Vote-v3 1M
 utils/SAFS-util test/conf/run_graph.txt load wiki-Vote-v3 /mnt/nfs1/graph-data/wiki-Vote-v3
+
+## Configuration file
+All graph applications in FlashGraph and SAFS-util require a configuration file. It contains a list of key-value pairs in the following format:
+
+key=value
