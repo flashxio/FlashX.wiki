@@ -6,18 +6,21 @@ It adopts the vertex-centric programming model to express graph algorithms. i.e.
 A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
 
 The graph engine has three main classes exposed to users to express graph algorithms:
-_graph_engine_: is the main class that executes users’ graph algorithms and provides facilities for vertices to interact with others and access data from adjacency lists on the SSDs.
-compute_vertex: is a base class for users to express their graph algorithms.
-graph_index: is a container of user-defined compute_vertex. This is an abstract class and there is one implementation called NUMA_graph_index, which partitions the graph and stores compute_vertex into multiple arrays.
+* _graph_engine_: is the main class that executes users’ graph algorithms and provides facilities for vertices to interact with others and access data from adjacency lists on the SSDs.
+* _compute_vertex_: is a base class for users to express their graph algorithms.
+* _graph_index_: is a container of user-defined compute_vertex. This is an abstract class and there is one implementation called NUMA_graph_index, which partitions the graph and stores compute_vertex into multiple arrays.
+
 The graph engine also exposes two main helper classes to access vertices on SSDs:
-page_vertex: is an interface class that helps to access vertex information on the page cache.
-page_byte_array and its iterators: page_byte_array represents a byte array in the page cache. Although data in the byte array may be stored across multiple non-contiguous pages, it hides the non-contiguity and exposes vector-like interfaces. Its iterators are exposed to the graph engine users to access neighbors of vertices.
-graph_engine
+_page_vertex_: is an interface class that helps to access vertex information on the page cache.
+_page_byte_array_ and its iterators: page_byte_array represents a byte array in the page cache. Although data in the byte array may be stored across multiple non-contiguous pages, it hides the non-contiguity and exposes vector-like interfaces. Its iterators are exposed to the graph engine users to access neighbors of vertices.
+
+# graph_engine
 The graph engine creates its own worker threads to perform user computation. graph_engine has many methods. Some of them need to be invoked in the user’s thread and others need to be used in their own worker thread. Below is a list the methods in graph_engine, which are useful for users.
-Create and destroy
-The two static methods in graph_engine should be used to create and destroy a graph engine.
-static graph_engine *create(int num_threads, int num_nodes, const std::string &graph_file, graph_index *index);
-static void destroy(graph_engine *graph);
+
+## Create and destroy
+The two static methods in _graph_engine_ should be used to create and destroy a graph engine.
+`static graph_engine *create(int num_threads, int num_nodes, const std::string &graph_file, graph_index *index);`
+`static void destroy(graph_engine *graph);`
 In user’s thread
 void start(vertex_id_t ids[], int num)
 void start(std::shared_ptr<vertex_filter> filter);
