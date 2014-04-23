@@ -132,6 +132,9 @@ _page_byte_array_ represents a byte array in the page cache. This class is to he
 * _curr_ is to access the current element pointed by the iterator.
 
 # Set up the working environment of FlashGraph
+To run on an SSD array, it requires to set up SAFS properly, and load the graph files to SAFS.
+
+## Set up SAFS
 The configuration of SAFS and the graph engine
 Two global variables that contain all configurations of SAFS and the graph engine:
 params
