@@ -24,10 +24,10 @@ The two static methods in _graph_engine_ should be used to create and destroy a 
 * `static void destroy(graph_engine *graph);`
 
 ### Start an graph application
+The three methods below trigger the graph engine to execute the user graph algorithm. They activate vertices for the first iteration to run. Users can start a graph algorithm on the specified vertices (the first method), or on the vertices that satisfy certain criteria (the second method), or on all vertices (the last method).
 * `void start(vertex_id_t ids[], int num)`
 * `void start(std::shared_ptr<vertex_filter> filter);`
 * `void start_all()`
-These three methods trigger the graph engine to execute the user graph algorithm. They activate vertices for the first iteration to run. Users can start a graph algorithm on the specified vertices (the first method), or on the vertices that satisfy certain criteria (the second method), or on all vertices (the last method).
 
 _vertex_filter_ is an interface class, as shown below. _keep()_ takes a _compute_vertex_ and returns a boolean. If it returns true, the vertex will be activated. Otherwise, the vertex is ignored.
 `class vertex_filter`
@@ -37,7 +37,8 @@ _vertex_filter_ is an interface class, as shown below. _keep()_ takes a _compute
 `};`
 
 ### Wait for a graph application to terminate
-_wait4complete_
+`void wait4complete()`
+
 Once a graph algorithm starts, users’ graph algorithms are performed inside the graph engine. User’s thread can call the following function to wait for a graph algorithm to complete if it has no other tasks to perform. A graph algorithm completes when there aren’t activated vertices.
 
 In vertext
