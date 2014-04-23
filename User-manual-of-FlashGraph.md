@@ -148,15 +148,15 @@ More details of setting up SAFS can be found [here](https://docs.google.com/docu
 ## Generate graph files
 apps/tools/el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. It generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
 
-el2al [options] adj_list_file index_file edge_list_files (or directories)
-* -u: undirected graph
-* -d delimiter: the delimiter to seperate the input edge list
-* -c: compress the graph (remove duplicated edges)
-* -p: print adjacency list
-* -v: verify the created adjacency list
-* -t type: the type of edge data. Supported type: count, timestamp, 
-* -m: merge multiple edge lists into a single graph. 
-* -w: write the graph to a file
+> el2al [options] adj_list_file index_file edge_list_files (or directories)
+>  -u: undirected graph
+>  -d delimiter: the delimiter to seperate the input edge list
+>  -c: compress the graph (remove duplicated edges)
+>  -p: print adjacency list
+>  -v: verify the created adjacency list
+>  -t type: the type of edge data. Supported type: count, timestamp, 
+>  -m: merge multiple edge lists into a single graph. 
+>  -w: write the graph to a file
 
 An example:
 apps/tools/el2al -w /mnt/nfs1/graph-data/wiki-Vote  /mnt/nfs1/graph-data/wiki-Vote-index /mnt/nfs1/graph-data/wiki-Vote.txt
@@ -178,6 +178,15 @@ utils/SAFS-util test/conf/run_graph.txt create wiki-Vote-v3 1M
 utils/SAFS-util test/conf/run_graph.txt load wiki-Vote-v3 /mnt/nfs1/graph-data/wiki-Vote-v3
 
 ## Configuration file
-All graph applications in FlashGraph and SAFS-util require a configuration file. It contains a list of key-value pairs in the following format:
+All graph applications in FlashGraph and SAFS-util require a configuration file. It contains a list of key-value pairs in the following format: key=value. The most important key is root_conf, which specifies the directories where SAFS runs. We can also add many other configurations in the file.
 
-key=value
+### An example of the configuration file
+> RAID_mapping=RAID0
+> io_depth=64
+> cache_size=4G
+> num_nodes=4
+> root_conf=conf/data_files.txt
+> threads=32
+> print_io_stat=
+> prof_file=graph.prof
+> merge_reqs=
