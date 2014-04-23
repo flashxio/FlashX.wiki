@@ -144,14 +144,14 @@ graph_conf
 apps/tools/el2al
 convert an edge list to adjacency lists
 el2al [options] adj_list_file index_file edge_list_files (or directories)
-* -u: undirected graph
-* -d delimiter: the delimiter to seperate the input edge list
-* -c: compress the graph (remove duplicated edges)
-* -p: print adjacency list
-* -v: verify the created adjacency list
-* -t type: the type of edge data. Supported type: count, timestamp, 
-* -m: merge multiple edge lists into a single graph. 
-* -w: write the graph to a file
+> * -u: undirected graph
+> * -d delimiter: the delimiter to seperate the input edge list
+> * -c: compress the graph (remove duplicated edges)
+> * -p: print adjacency list
+> * -v: verify the created adjacency list
+> * -t type: the type of edge data. Supported type: count, timestamp, 
+> * -m: merge multiple edge lists into a single graph. 
+> * -w: write the graph to a file
 
 An example:
 apps/tools/el2al -w /mnt/nfs1/graph-data/wiki-Vote  /mnt/nfs1/graph-data/wiki-Vote-index /mnt/nfs1/graph-data/wiki-Vote.txt
