@@ -37,21 +37,21 @@ _vertex_filter_ is an interface class, as shown below. _keep()_ takes a _compute
 `};`
 
 ### Wait for a graph application to terminate
-`void wait4complete()`
+Once a graph algorithm starts, user graph algorithms are executed inside the graph engine. User thread can call _wait4complete_ to wait for a graph algorithm to complete if it has no other tasks to perform. A graph algorithm completes when there aren’t activated vertices.
 
-Once a graph algorithm starts, users’ graph algorithms are performed inside the graph engine. User’s thread can call the following function to wait for a graph algorithm to complete if it has no other tasks to perform. A graph algorithm completes when there aren’t activated vertices.
-
-In vertext
-void activate_vertices(vertex_id_t ids[], int num)
-void activate_vertex(vertex_id_t vertex)
+## In a vertex program
+### Activate vertices
 A vertex can activate other vertices during the computation. Once a vertex is activated, the graph engine will perform the task associated with the vertex in the next iteration.
+* `void activate_vertices(vertex_id_t ids[], int num)`
+* `void activate_vertex(vertex_id_t vertex)`
 
-template<class T> void multicast_msg(vertex_id_t ids[], int num, const T &msg)
-template<class T> void send_msg(vertex_id_t dest, T &msg)
+### Send messages
 A vertex can also send messages to other vertices. If a vertex needs to send the same message to many other vertices, it should use multicast instead of point-to-point communication. The message will be processed by the destination vertices at any time during the current iteration. run_on_messages() is invoked once a vertex receives a message. 
+* `template<class T> void multicast_msg(vertex_id_t ids[], int num, const T &msg)`
+* `template<class T> void send_msg(vertex_id_t dest, T &msg)`
 
-compute_vertex &get_vertex(vertex_id_t id)
-This allows a vertex to access the state of other vertices. It only works on a shared-memory machine, so it may be replaced by request_vertices() or request_partial_vertices() in the future.
+### Access other vertices
+A vertex is allowed to access the state of other vertices with _get_vertex_. It only works on a shared-memory machine, so it may be replaced by _request_vertices_() or _request_partial_vertices_() in the future.
 
 # compute_vertex
 compute_vertex is the base class for implementing a graph algorithm. Users need to inherit the class and implement three methods in the class to express their graph algorithms. The graph framework guarantees that these functions aren’t executed on a single vertex in multiple threads simultaneously.
