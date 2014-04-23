@@ -141,7 +141,9 @@ Before using SAFS to get the maximal performance of an SSD array, we need to pro
 
 Users can run the following two scripts to automate the process.
 * conf/set_affinity.sh: disable irqbalance and distribute IRQs to CPU cores evenly.
+- sudo conf/set_affinity.sh
 * conf/set_ssds.pl: mount SSDs to the system, set device files correctly, and create conf/data_files.txt, which is used as the configuration file of the root directories by the library.
+- sudo conf/set_ssds.pl conf/ssds.txt
 
 More details of setting up SAFS can be found [here](https://docs.google.com/document/d/1OpsuLZw60MGCZAg4xO-j-1_AEWm3Yc2nqKKu8kXotkA/edit).
 
