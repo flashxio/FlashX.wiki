@@ -3,8 +3,8 @@ Although FlashGraph is designed to run on top of a high-speed SSD array, it can 
 # Step 1: Get a graph
 Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs.
 
-mkdir flash-graph/data
-wget http://snap.stanford.edu/data/wiki-Vote.txt.gz flash-graph/data/wiki-Vote.txt.gz
+`mkdir flash-graph/data`
+`wget http://snap.stanford.edu/data/wiki-Vote.txt.gz flash-graph/data/wiki-Vote.txt.gz`
 
 # Step 2: Construct a graph
 Many graphs are stored as edge lists in the text format. FlashGraph provides a tool el2al to convert a file of edge list in the text format to the graph format supported by FlashGraph.
