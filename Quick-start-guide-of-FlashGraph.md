@@ -4,12 +4,13 @@ Although FlashGraph is designed to run on top of a high-speed SSD array, it can 
 Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs.
 
 `mkdir flash-graph/data`
+
 `wget http://snap.stanford.edu/data/wiki-Vote.txt.gz flash-graph/data/wiki-Vote.txt.gz`
 
 # Step 2: Construct a graph
 Many graphs are stored as edge lists in the text format. FlashGraph provides a tool el2al to convert a file of edge list in the text format to the graph format supported by FlashGraph.
 
-flash-graph/tools/el2al -w flash-graph/data/wiki-Vote.adj flash-graph/data/wiki-Vote.index flash-graph/data/wiki-Vote.txt
+`flash-graph/tools/el2al -w flash-graph/data/wiki-Vote.adj flash-graph/data/wiki-Vote.index flash-graph/data/wiki-Vote.txt`
 
 It creates two files flash-graph/data/wiki-Vote.adj-v3 flash-graph/data/wiki-Vote.index-v3. el2al automatically append "-v3" to the file name specified by users.
 
@@ -21,10 +22,11 @@ For the purpose of demonstration, FlashGraph provides run_test.txt and data_file
 # Step 4: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called SAFS-util to load a file in the native filesystem to SAFS. The following commands load the graph files for wiki-Vote to SAFS.
 
-utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v3 flash-graph/data/wiki-Vote.adj-v3
-utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v3 flash-graph/data/wiki-Vote.index-v3
+`utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v3 flash-graph/data/wiki-Vote.adj-v3`
+
+`utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v3 flash-graph/data/wiki-Vote.index-v3`
 
 # Step 5: Run graph algorithms
 The command below demonstrates to run BFS on wiki-Vote.
 
-flash-graph/graph-bfs/graph-bfs flash-graph/conf/run_test.txt wiki-Vote-v3 wiki-Vote-index-v3 14
+`flash-graph/graph-bfs/graph-bfs flash-graph/conf/run_test.txt wiki-Vote-v3 wiki-Vote-index-v3 14`
