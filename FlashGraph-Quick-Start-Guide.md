@@ -25,7 +25,7 @@ It creates two files flash-graph/data/wiki-Vote.adj-v3 flash-graph/data/wiki-Vot
 # Step 5: Set configuration files
 SAFS and FlashGraph require two configuration files: a system config file that sets SAFS and FlashGraph parameters; a data config file that specifies the data directory for storing SAFS files.
 
-For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. The most important parameter in the system config file is `_root_conf_`, which specifies the location of the data config file. In `data_files.txt`, users need to specify the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
+For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. The most important parameter in the system config file is `root_conf`, which specifies the location of the data config file. In `data_files.txt`, users need to specify the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
 
 # Step 6: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
