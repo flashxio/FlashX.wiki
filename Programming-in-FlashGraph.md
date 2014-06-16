@@ -19,7 +19,7 @@ The FlashGraph API provides three `run` methods for users to express graph algor
 Given the programming interface, breadth-first search can be simply expressed as the code below. If a vertex has not been visited, it issues a request to read its neighbor list in `run` and activates its neighbors in `run_on_vertex`. In this example, vertices do not need to send messages to one another so we do not need to implement `run_on_message`.
 
 <pre>
-class bfs_vertex
+class bfs_vertex: public vertex
 {
   void run(graph_engine &graph) {
     if (!has_visited) {
