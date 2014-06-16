@@ -16,10 +16,12 @@ Go to the top directory of FlashGraph.
 
 `mkdir flash-graph/data`
 
-`wget http://snap.stanford.edu/data/wiki-Vote.txt.gz flash-graph/data/wiki-Vote.txt.gz`
+` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz -P flash-graph/data/`
 
 # Step 4: Construct a graph
 Many graphs are stored as edge lists in human-readable text format. FlashGraph provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
+
+`gunzip flash-graph/data/wiki-Vote.txt.gz`
 
 `build/flash-graph/tools/el2al -w flash-graph/data/wiki-Vote.adj flash-graph/data/wiki-Vote.index flash-graph/data/wiki-Vote.txt`
 
