@@ -6,7 +6,9 @@ Currently, the only way of getting FlashGraph's source code is to clone it from 
 `git clone https://github.com/icoming/FlashGraph.git`
 
 # Step 2: Compile FlashGraph
-FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`. Right now, we can run `make` in the top directory to compile all code of FlashGraph. If you have multiple processing cores you may prefer to run `make -j #procs`
+FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`.
+
+In the top directory of FlashGraph, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashGraph. If you have multiple processing cores you may prefer to run `make -j #procs`
 
 # Step 3: Get a graph
 Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
