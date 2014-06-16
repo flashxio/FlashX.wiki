@@ -7,7 +7,6 @@ Currently, the only way of getting FlashGraph's source code is to clone it from 
 
 # Step 2: Compile FlashGraph
 FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`.
-
 In the top directory of FlashGraph, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashGraph. If you have multiple processing cores you may prefer to run `make -j #procs`
 
 # Step 3: Get a graph
