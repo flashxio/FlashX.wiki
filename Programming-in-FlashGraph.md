@@ -40,3 +40,13 @@ class bfs_vertex: public vertex
   }
 };
 </pre>
+
+The code below executes the BFS vertex program. 
+
+<pre>
+    graph_index::ptr index = NUMA_graph_index<bfs_vertex>::create(index_file);
+    graph_engine::ptr graph = graph_engine::create(graph_file, index, configs);
+
+    graph->start(&start_vertex, 1);
+    graph->wait4complete();
+</pre>
