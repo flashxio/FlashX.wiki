@@ -2,7 +2,7 @@ FlashGraph provides a flexible vertex-centric programming interface. In this pro
 
 The FlashGraph API provides three `run` methods for users to express graph algorithms, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
 
-<pre>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 class vertex
 {
   // run only on the vertex state.
@@ -14,11 +14,11 @@ class vertex
   // process a message.
   void run_on_message(graph_engine &graph, vertex_message &msg);
 };
-</pre>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Given the programming interface, breadth-first search can be simply expressed as the code below. If a vertex has not been visited, it issues a request to read its neighbor list in `run` and activates its neighbors in `run_on_vertex`. In this example, vertices do not need to send messages to one another so we do not need to implement `run_on_message`.
 
-<pre>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 class bfs_vertex: public vertex
 {
   void run(graph_engine &graph) {
@@ -39,14 +39,15 @@ class bfs_vertex: public vertex
   void run_on_message(graph_engine &graph, vertex_message &msg) {
   }
 };
-</pre>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The code below executes the BFS vertex program. 
 
-<pre>
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 graph_index::ptr index = NUMA_graph_index<bfs_vertex>::create(index_file);
 graph_engine::ptr graph = graph_engine::create(graph_file, index, configs);
 
 graph->start(&start_vertex, 1);
 graph->wait4complete();
-</pre>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
