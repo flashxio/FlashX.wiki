@@ -1,1 +1,67 @@
-SAFS is a filesystem-like abstraction to access an SSD array. The goal of SAFS is to maximize the I/O performance of the SSD array on a NUMA machine while still providing a filesystem interface to users. It provides basic operations on files: create, delete, read and write. A file exposed by SAFS is partitioned and each partition is stored as a physical file on an SSD. SAFSlib is a user-space C++ library that implements SAFS.
+SAFS is user space filesystem designed to access a large SSD array. The goal of SAFS is to maximize the I/O performance of the SSD array on a NUMA machine while still providing a filesystem interface to users. It provides basic operations on files: create, delete, read and write. A file exposed by SAFS is partitioned and each partition is stored as a physical file on an SSD. SAFSlib is a user-space C++ library that implements SAFS.
+
+# Configurations
+
+## System configurations for SAFS:
+
+SAFS requires proper system configurations to get the maximal performance of an SSD array. It includes evenly distributing interrupts to all CPU cores and using the noop I/O scheduler;
+
+The following two scripts automate the process.
+* conf/set_affinity.sh: disable irqbalance and distribute IRQs to CPU cores evenly.
+* conf/set_ssds.pl: mount SSDs to the system, set device files correctly, and create conf/data_files.txt, which is used as the configuration file of the root directories by the library.
+
+## The configurations in SAFS
+
+SAFS defines the following parameters for users to customize SAFS. The parameters have to be passed to SAFS when it is initialized.
+* `root_conf`: specify the directories on SSDs where SAFS files are stored.
+* `RAID_block_size`: define the size of a data block on an SSD. Users can specify the size with the format of x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
+* `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
+* `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
+* `use_flusher`: enable flusher in the page cache.  By default, it’s not enabled.
+* `cache_large_write`: enable large writes from the page cache. By default, it’s not enabled.
+* `numa_num_process_threads`: defines the number of request processing threads per NUMA node in part_global_cached_io. The default number is 1.
+* `num_nodes`: defines the number of NUMA nodes where request processing threads run. The default number is 1.
+* `virt_aio`: enable virtual AIO for debugging and performance evaluation. It is mainly used for testing when SSDs are not available. By default, it’s not enabled.
+
+# Programming interface
+
+
+## A simple example of using the library
+
+The following pseudocode illustrates a simple use case of using the asynchronous I/O interface of reading data from a file.
+
+<pre>
+init_io_system(config);
+file_io_factory *factory = create_io_factory(data_file, access_option);
+io_interface *io = factory->create_io(curr_thread);
+io->init();
+io->set_callback(cb);
+io_request req(buf, off, size, READ, io, io->get_node_id());
+io->access(&req, 1);
+io->wait4complete(1);
+io->cleanup();
+factory->destroy_io(io);
+destroy_io_factory(factory);
+</pre>
+
+The following pseudocode illustrates a simple use case of using the synchronous I/O interface of reading data from a file.
+
+<pre>
+init_io_system(config);
+file_io_factory *factory = create_io_factory(data_file, access_option);
+io_interface *io = factory->create_io(curr_thread);
+io->init();
+io->access(buf, off, size, READ);
+io->cleanup();
+factory->destroy_io(io);
+destroy_io_factory(factory);
+</pre>
+
+## Utility tool in SAFS
+
+SAFS-util is a tool that helps to manage SAFS. It provides a few commands to operate SAFS:
+* create: create a file in SAFS.
+* delete file_name: delete a file in SAFS.
+* list: list all existing files in SAFS.
+* load: load a file from an external filesystem to a file in SAFS.
+* verify: verify the data of a file in SAFS. It’s mainly used for testing.
