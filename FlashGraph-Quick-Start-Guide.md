@@ -1,15 +1,15 @@
-Although FlashGraph is designed to run on top of a high-speed SSD array, it can also run on magnetic disks and completely in memory. Intuitively, FlashGraph runs slower on magnetic disks than on SSDs. The guide below walks you through the steps to run FlashGraph on a magnetic disk and completely in memory for small graphs. In the following steps, we denote the top FlashGraph directory as `FG_TOP` and we assume we are in the top directory throughout this guide.
+Although FlashGraph is designed to run on top of a high-speed SSD array, it can also run on magnetic disks and completely in memory. Intuitively, FlashGraph runs slower on magnetic disks than on SSDs. The guide below walks you through the steps to run FlashGraph on a magnetic disk and completely in memory for small graphs. The steps have been tested in Ubuntu 12.04 and Ubuntu 14.04. In the following steps, we denote the top FlashGraph directory as `FG_TOP` and we assume we are in the top directory throughout this guide.
 
-# Step 1: Get FlashGraph's source code
+## Step 1: Get FlashGraph's source code
 Currently, the only way of getting FlashGraph's source code is to clone it from the [github](https://github.com/icoming/FlashGraph) repository.
 
 `git clone https://github.com/icoming/FlashGraph.git`
 
-# Step 2: Compile FlashGraph
+## Step 2: Compile FlashGraph
 FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`.
 In the top directory of FlashGraph, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashGraph. If you have multiple processing cores you may prefer to run `make -j #procs`
 
-# Step 3: Get a graph
+## Step 3: Get a graph
 Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
 
 Go to the top directory of FlashGraph.
@@ -18,7 +18,7 @@ Go to the top directory of FlashGraph.
 
 ` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz -P flash-graph/data/`
 
-# Step 4: Construct a graph
+## Step 4: Construct a graph
 Many graphs are stored as edge lists in human-readable text format. FlashGraph provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
 
 `gunzip flash-graph/data/wiki-Vote.txt.gz`
@@ -27,22 +27,22 @@ Many graphs are stored as edge lists in human-readable text format. FlashGraph p
 
 It creates two files flash-graph/data/wiki-Vote.adj-v3 flash-graph/data/wiki-Vote.index-v3. **Note:** `el2al` automatically appends "-v3" to the file name specified by users.
 
-# Step 5: Set configuration files
+## Step 5: Set configuration files
 SAFS and FlashGraph require two configuration files: a system config file that sets SAFS and FlashGraph parameters; a data config file that specifies the data directory for storing SAFS files.
 
 For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. The most important parameter in the system config file is `root_conf`, which specifies the location of the data config file. In `data_files.txt`, users need to specify the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
 
-# Step 6: Load graph files to SAFS
+## Step 6: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v3 flash-graph/data/wiki-Vote.adj-v3`
 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v3 flash-graph/data/wiki-Vote.index-v3`
 
-# Step 7: Run graph algorithms
+## Step 7: Run graph algorithms
 The command below demonstrates how to run BFS on wiki-Vote.
 
 `build/flash-graph/graph-bfs/graph-bfs flash-graph/conf/run_test.txt wiki-Vote-v3 wiki-Vote-index-v3 14`
 
-# Step 8: Run FlashGraph in the in-memory mode (optional)
+## Step 8: Run FlashGraph in the in-memory mode (optional)
 It is slow to run FlashGraph on a magnetic disk. But we can also run FlashGraph in the in-memory mode by allocating a large page cache and preloading the graph data to the page cache. Users only need to change two parameters in the system config file: `cache_size` and `preload`. In run_test.txt, `cache_size` is set to 512MB, which is bigger enough for wiki-Vote. Users can uncomment `preload=` to enable FlashGraph to preload the graph data to the page cache.
