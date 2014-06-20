@@ -2,19 +2,19 @@ FlashGraph provides a flexible vertex-centric programming interface. In this pro
 
 A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
 
-The FlashGraph vertex program provides three `run` methods for users to express graph algorithms, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
+In FlashGraph, a user can inherit the `compute_vertex` class and implement three `run` methods to express graph algorithms, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
-class vertex
+class compute_vertex
 {
   // run only on the vertex state.
-  void run(graph_engine &graph);
+  void run(vertex_program &prog);
 
   // run on the edge list of a vertex
-  void run_on_vertex(graph_engine &graph, page_vertex &vertex);
+  void run_on_vertex(vertex_program &prog, page_vertex &vertex);
 
   // process a message.
-  void run_on_message(graph_engine &graph, vertex_message &msg);
+  void run_on_message(vertex_program &prog, vertex_message &msg);
 };
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -23,7 +23,7 @@ Given the programming interface, breadth-first search can be simply expressed as
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 class bfs_vertex: public vertex
 {
-  void run(graph_engine &graph) {
+  void run(vertex_program &prog) {
     if (!has_visited) {
       vertex_id_t id = get_id();
       // Request vertex neighbor list from SAFS
@@ -32,19 +32,18 @@ class bfs_vertex: public vertex
     }
   }
 
-  void run_on_vertex(graph_engine &graph, page_vertex &vertex) {
+  void run_on_vertex(vertex_program &prog, page_vertex &vertex) {
     vertex_id_t dest_buf[];
     vertex.read_edges(dest_buf);
-    graph.activate_vertices(dest_buf, num_dests);
+    prog.activate_vertices(dest_buf, num_dests);
   }
 
-  void run_on_message(graph_engine &graph, vertex_message &msg) {
+  void run_on_message(vertex_program &prog, vertex_message &msg) {
   }
 };
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The code below executes the BFS vertex program. 
-
+The code below executes the BFS program.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 graph_index::ptr index = NUMA_graph_index<bfs_vertex>::create(index_file);
@@ -53,3 +52,4 @@ graph_engine::ptr graph = graph_engine::create(graph_file, index, configs);
 graph->start(&start_vertex, 1);
 graph->wait4complete();
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
