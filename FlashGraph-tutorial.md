@@ -67,7 +67,14 @@ public:
 
 # Interaction with other vertices
 
-There are three ways for a vertex to interact with other vertices: a vertex can send messages to other vertices to change their states; a vertex can read in-memory vertex state of other vertices directly; a vertex can read the adjacency list of other vertices from SSDs.
+There are four ways for a vertex to interact with other vertices.
+* A vertex can send messages to other vertices. FlashGraph provides two methods for message passing: vertex_program::send_msg() and vertex_program::multicast_msg(). The former method is point-to-point communication between two vertices and the second method allows a vertex to send a message to multiple vertices. In most of the cases, multicast is used because multicast has much smaller overhead and most graph algorithms require a vertex to send the same message to all of its neighbors.
+* A vertex can read in-memory vertex state of other vertices directly.
+* A vertex can read the adjacency list of other vertices from SSDs.
+
+# Termination condition
+
+A vertex can activate other vertices.
 
 # Execute vertex program
 
