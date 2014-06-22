@@ -2,7 +2,7 @@ FlashGraph provides a flexible vertex-centric programming interface. In this pro
 
 A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
 
-# Vertex program
+# A simple example
 
 The most commonly way of implementing a graph algorithm in FlashGraph is to define computation vertices by inheriting the `compute_vertex` class . Users define vertex state and implement three `run` methods in the computation vertices, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
 
@@ -25,6 +25,11 @@ Given the programming interface, breadth-first search can be simply expressed as
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 class bfs_vertex: public vertex
 {
+  bool has_visited;
+  bfs_vertex() {
+    has_visited = false;
+  }
+
   void run(vertex_program &prog) {
     if (!has_visited) {
       vertex_id_t id = get_id();
@@ -47,7 +52,9 @@ class bfs_vertex: public vertex
 
 # Initialize vertex state
 
-There are two ways of initializing vertex state. Programmers can initialize vertex state in the constructor of the user-defined computation vertex. For simple graph algorithms, this method is enough. However, some complex graph algorithms require to set some vertices to a certain state. FlashGraph provides another mechanism to initialize vertex state.
+There are two ways of initializing vertex state. Programmers can initialize vertex state in the constructor of the user-defined computation vertex. In the example of BFS, programmers only need to initialize `has_visited` in the constructor of bfs_vertex. For simple graph algorithms, this is usually enough.
+
+In a more complex case, a graph algorithm may require to execute the vertex program multiple times or execute multiple vertex programs. Therefore, it needs to set some vertices to a certain state or reset all vertices. FlashGraph provides another mechanism to initialize vertex state. Programmers need to implement the `vertex_initiator` interface, shown as below. Users can pass a customized vertex initializer to the graph engine by invoking its `init_all_vertices()` or its start function. An example of using a customized vertex initializer can be found in [diameter estimation](https://github.com/icoming/FlashGraph/blob/graph-release/flash-graph/libgraph-algs/diameter_graph.cpp).
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 class vertex_initiator
@@ -57,6 +64,12 @@ public:
     virtual void init(compute_vertex &) = 0;
 };
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# Interaction with other vertices
+
+There are three ways for a vertex to interact with other vertices: a vertex can send messages to other vertices to change their states; a vertex can read in-memory vertex state of other vertices directly; a vertex can read the adjacency list of other vertices from SSDs.
+
+# Execute vertex program
 
 The code below executes the BFS program.
 
@@ -68,3 +81,8 @@ graph->start(&start_vertex, 1);
 graph->wait4complete();
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+# Synchronous execution
+
+By default, FlashGraph executes user-defined vertex computation asynchronously. That is, the update to the vertex state is immediately exposed to all other vertices in the same iteration. The asynchronous execution can accelerate the convergence of many graph algorithms. However, it is not deterministic and some graph algorithms need to be executed synchronously.
+
+FlashGraph also allows synchronous execution. FIXME
