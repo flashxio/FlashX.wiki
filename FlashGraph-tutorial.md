@@ -1,7 +1,5 @@
 FlashGraph provides a flexible vertex-centric programming interface. In this programming model, each vertex performs user-defined tasks independently and interacts with other vertices as defined by program logic. A vertex affects the state of others by sending messages to them as well as activating them. Notably, FlashGraph allows a vertex to send messages to any vertex in the graph. A vertex can also read the vertex information of any vertex from SSDs as well as the state of any vertex in memory.
 
-A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
-
 # A simple example
 
 The most commonly way of implementing a graph algorithm in FlashGraph is to define computation vertices by inheriting the `compute_vertex` class . Users define vertex state and implement three `run` methods in the computation vertices, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
@@ -67,10 +65,22 @@ public:
 
 # Interaction with other vertices
 
-There are four ways for a vertex to interact with other vertices.
-* A vertex can send messages to other vertices. FlashGraph provides two methods for message passing: vertex_program::send_msg() and vertex_program::multicast_msg(). The former method is point-to-point communication between two vertices and the second method allows a vertex to send a message to multiple vertices. In most of the cases, multicast is used because multicast has much smaller overhead and most graph algorithms require a vertex to send the same message to all of its neighbors.
-* A vertex can read in-memory vertex state of other vertices directly.
-* A vertex can read the adjacency list of other vertices from SSDs.
+There are three ways for a vertex to interact with other vertices: a vertex can send messages to other vertices; a vertex can read in-memory vertex state of other vertices directly; a vertex can read the adjacency list of other vertices from SSDs. 
+
+## message passing
+
+FlashGraph provides two methods for message passing: `vertex_program::send_msg()` and `vertex_program::multicast_msg()`. The former method is point-to-point communication between two vertices and the second method allows a vertex to send a message to multiple vertices. In most of the cases, multicast is used because multicast has much smaller overhead and most graph algorithms require a vertex to send the same message to all of its neighbors.
+
+## Directed memory read
+
+We can get a reference to a vertex of a specified ID with `graph_engine::get_vertex()`. This interface only works in a shared-memory machine and may cause significant random memory access. Therefore, this interface is not favored and should be used with caution.
+
+## Access adjacency list from SSDs
+It takes two steps to read adjacency lists from SSDs: a vertex issues read requests; the user-defined computation vertex gets notified through its `run_on_vertex()`. A vertex can read entire adjacency lists with `compute_vertex::request_vertices()`. A directed vertex can read partial adjacency lists with `compute_directed_vertex::request_partial_vertices()`.
+
+# The execution of a graph algorithm
+
+A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
 
 # Termination condition
 
