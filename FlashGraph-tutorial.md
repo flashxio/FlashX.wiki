@@ -69,14 +69,14 @@ There are three ways for a vertex to interact with other vertices: a vertex can 
 
 ## message passing
 
-FlashGraph provides two methods for message passing: `vertex_program::send_msg()` and `vertex_program::multicast_msg()`. The former method is point-to-point communication between two vertices and the second method allows a vertex to send a message to multiple vertices. In most of the cases, multicast is used because multicast has much smaller overhead and most graph algorithms require a vertex to send the same message to all of its neighbors.
+FlashGraph provides two methods for message passing: `vertex_program::send_msg()` and `vertex_program::multicast_msg()`. The former method is point-to-point communication between two vertices and the second method allows a vertex to send a message to multiple vertices. In most of the cases, multicast is used because multicast has much smaller overhead and most graph algorithms require a vertex to send the same message to all of its neighbors. A vertex gets notified of the messages sent from other vertices through `run_on_message()`.
 
 ## Directed memory read
 
 We can get a reference to a vertex of a specified ID with `graph_engine::get_vertex()`. This interface only works in a shared-memory machine and may cause significant random memory access. Therefore, this interface is not favored and should be used with caution.
 
 ## Access adjacency list from SSDs
-It takes two steps to read adjacency lists from SSDs: a vertex issues read requests; the user-defined computation vertex gets notified through its `run_on_vertex()`. A vertex can read entire adjacency lists with `compute_vertex::request_vertices()`. A directed vertex can read partial adjacency lists with `compute_directed_vertex::request_partial_vertices()`.
+It takes two steps to read adjacency lists from SSDs: a vertex issues read requests; the user-defined computation vertex gets notified through its `run_on_vertex()`. A vertex can read entire adjacency lists with `compute_vertex::request_vertices()`. A directed vertex can read partial adjacency lists with `compute_directed_vertex::request_partial_vertices()`. In a partial request, a directed vertex can request an in-edge list or an out-edge list or both.
 
 # The execution of a graph algorithm
 
