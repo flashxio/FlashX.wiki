@@ -1,6 +1,6 @@
 FlashGraph provides a flexible vertex-centric programming interface. In this programming model, each vertex performs user-defined tasks independently and interacts with other vertices as defined by program logic. A vertex affects the state of others by sending messages to them as well as activating them. Notably, FlashGraph allows a vertex to send messages to any vertex in the graph. A vertex can also read the vertex information of any vertex from SSDs as well as the state of any vertex in memory.
 
-# A simple example
+# Vertex program
 
 The most commonly way of implementing a graph algorithm in FlashGraph is to define computation vertices by inheriting the `compute_vertex` class . Users define vertex state and implement three `run` methods in the computation vertices, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
 
@@ -65,11 +65,19 @@ public:
 
 # Interaction with other vertices
 
-There are three ways for a vertex to interact with other vertices: a vertex can send messages to other vertices; a vertex can read in-memory vertex state of other vertices directly; a vertex can read the adjacency list of other vertices from SSDs. 
+There are four ways for a vertex to interact with other vertices: a vertex can send messages to other vertices; a vertex can read in-memory vertex state of other vertices directly; a vertex can read the adjacency list of other vertices from SSDs. 
 
 ## message passing
 
 FlashGraph provides two methods for message passing: `vertex_program::send_msg()` and `vertex_program::multicast_msg()`. The former method is point-to-point communication between two vertices and the second method allows a vertex to send a message to multiple vertices. In most of the cases, multicast is used because multicast has much smaller overhead and most graph algorithms require a vertex to send the same message to all of its neighbors. A vertex gets notified of the messages sent from other vertices through `run_on_message()`.
+
+All messages need to be inherited from the `vertex_message` class. Its constructor takes two arguments: the size of the user-defined message and the `activate` flag. When the `activate` flag is set, the recipient vertices will be activated.
+
+To reduce memory consumption, FlashGraph delivers messages to vertices whenever it receives messages. Therefore, there is no guarantee of the execution order of the three run methods. It is programmers' responsibility of maintaining the correctness of vertex state. By delivering messages to vertices immediately, we enable asynchronous execution of graph algorithms. That is, an update to vertex state can be immediately exposed to other vertices. It has advantage for some graph algorithms because asynchronous execution can accelerate some graph algorithms. This is very different from Pregel, which only delivers messages to vertices at the end of an iteration.
+
+## Vertex activation
+
+A vertex can activate other vertices.
 
 ## Directed memory read
 
@@ -81,10 +89,6 @@ It takes two steps to read adjacency lists from SSDs: a vertex issues read reque
 # The execution of a graph algorithm
 
 A graph algorithm usually progresses in iterations. In each iteration, the graph engine executes a user-defined task on each activated vertex. An iteration ends when there are no more active vertices in the iteration and no vertices have pending requests in the graph engine. An algorithm ends when there aren’t active vertices in the next iteration.
-
-# Termination condition
-
-A vertex can activate other vertices.
 
 # Execute vertex program
 
