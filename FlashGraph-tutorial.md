@@ -103,3 +103,19 @@ graph->wait4complete();
 By default, FlashGraph executes user-defined vertex computation asynchronously. That is, the update to the vertex state is immediately exposed to all other vertices in the same iteration. The asynchronous execution can accelerate the convergence of many graph algorithms. However, it is not deterministic and some graph algorithms need to be executed synchronously.
 
 FlashGraph also allows synchronous execution. FIXME
+
+# Generate graph files
+apps/tools/el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. It generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
+
+el2al [options] adj_list_file index_file edge_list_files (or directories)
+*  -u: undirected graph
+*  -d delimiter: the delimiter to seperate the input edge list
+*  -c: compress the graph (remove duplicated edges)
+*  -p: print adjacency list
+*  -v: verify the created adjacency list
+*  -t type: the type of edge data. Supported type: count, timestamp, 
+*  -m: merge multiple edge lists into a single graph. 
+*  -w: write the graph to a file
+
+An example:
+apps/tools/el2al -w /mnt/nfs1/graph-data/wiki-Vote  /mnt/nfs1/graph-data/wiki-Vote-index /mnt/nfs1/graph-data/wiki-Vote.txt
