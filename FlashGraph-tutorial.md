@@ -79,7 +79,7 @@ To reduce memory consumption, FlashGraph delivers messages to vertices whenever 
 
 ## Vertex activation
 
-A vertex can activate other vertices.
+A vertex can activate other vertices to run in the next iteration. There are two ways of activating other vertices: with the dedicated methods `vertex_program::activate_vertex` and `vertex_program::activate_vertices`; with the activate flag in messages sent to other vertices.
 
 ## Directed memory read
 
