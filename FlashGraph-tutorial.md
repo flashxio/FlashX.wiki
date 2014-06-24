@@ -90,7 +90,7 @@ It takes two steps to read adjacency lists from SSDs: a vertex issues read reque
 
 # Execute vertex program
 
-The code below executes the BFS program.
+The code below executes the BFS program shown above. We create a `graph_index` object that contains the user-defined vertex state for all vertices and create a `graph_engine` object that executes the user code for the graph algorithm. In the case of BFS, the algorithm starts on a single vertex. When a graph engine starts, the user code runs in the worker threads inside the graph engine. We can invoke `wait4complete` to wait the graph algorithm to complete.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 graph_index::ptr index = NUMA_graph_index<bfs_vertex>::create(index_file);
