@@ -107,7 +107,7 @@ By default, FlashGraph executes user-defined vertex computation asynchronously. 
 FlashGraph also allows synchronous execution. FIXME
 
 # Generate graph files
-apps/tools/el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. It generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
+el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. It generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
 
 el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -u: undirected graph
@@ -120,4 +120,7 @@ el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -w: write the graph to a file
 
 An example:
-apps/tools/el2al -w /mnt/nfs1/graph-data/wiki-Vote  /mnt/nfs1/graph-data/wiki-Vote-index /mnt/nfs1/graph-data/wiki-Vote.txt
+
+`el2al -w /mnt/nfs1/graph-data/wiki-Vote.adj  /mnt/nfs1/graph-data/wiki-Vote.index /mnt/nfs1/graph-data/wiki-Vote.txt`
+
+This converts a edge list in /mnt/nfs1/graph-data/wiki-Vote.txt to adjacency list in binary format and write the adjacency list to /mnt/nfs1/graph-data/wiki-Vote.adj-v3 and its index to /mnt/nfs1/graph-data/wiki-Vote.index-v3.
