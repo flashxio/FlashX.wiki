@@ -1,12 +1,14 @@
 Although FlashGraph is designed to run on top of a high-speed SSD array, it can also run on magnetic disks and completely in memory. Intuitively, FlashGraph runs slower on magnetic disks than on SSDs. The guide below walks you through the steps to run FlashGraph on a magnetic disk and completely in memory for small graphs. In the following steps, we denote the top FlashGraph directory as `FG_TOP` and we assume we are in the top directory throughout this guide. The steps have been tested in Ubuntu 12.04 and Ubuntu 14.04.
 
+## Step 0: Library dependency
+FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`.
+
 ## Step 1: Get FlashGraph's source code
 Currently, the only way of getting FlashGraph's source code is to clone it from the [github](https://github.com/icoming/FlashGraph) repository.
 
 `git clone https://github.com/icoming/FlashGraph.git`
 
 ## Step 2: Compile FlashGraph
-FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`.
 In the top directory of FlashGraph, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashGraph. If you have multiple processing cores you may prefer to run `make -j #procs`
 
 ## Step 3: Get a graph
