@@ -12,7 +12,7 @@ The following two scripts automate the process.
 
 ## The configurations in SAFS
 
-SAFS defines the following parameters for users to customize SAFS. The parameters have to be passed to SAFS when it is initialized.
+SAFS defines the following parameters for users to customize SAFS. When SAFS is initialized, users have an opportunity to set them.
 * `root_conf`: specify the directories on SSDs where SAFS files are stored.
 * `RAID_block_size`: define the size of a data block on an SSD. Users can specify the size with the format of x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
 * `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
@@ -31,17 +31,32 @@ SAFS defines the following parameters for users to customize SAFS. The parameter
 The following pseudocode illustrates a simple use case of using the asynchronous I/O interface of reading data from a file.
 
 <pre>
-init_io_system(config);
-file_io_factory *factory = create_io_factory(data_file, access_option);
-io_interface *io = factory->create_io(curr_thread);
-io->init();
-io->set_callback(cb);
-io_request req(buf, off, size, READ, io, io->get_node_id());
-io->access(&req, 1);
-io->wait4complete(1);
-io->cleanup();
-factory->destroy_io(io);
-destroy_io_factory(factory);
+	config_map::ptr configs = config_map::create(conf_file);
+	init_io_system(configs);
+	file_io_factory::shared_ptr graph_factory = create_io_factory(graph_file,
+			REMOTE_ACCESS);
+	io_interface::ptr io = graph_factory->create_io(
+			thread::get_curr_thread());
+
+	char *buf = NULL;
+	size_t buf_capacity = 0;
+	BOOST_FOREACH(task t, tasks) {
+		// This is directed I/O. Memory buffer, I/O offset and I/O size all
+		// need to be aligned to the I/O block size.
+		size_t io_size = ROUNDUP_PAGE(t.get_size());
+		data_loc_t loc(graph_factory->get_file_id(), t.get_offset());
+		if (io_size > buf_capacity) {
+			free(buf);
+			buf_capacity = io_size;
+			buf = (char *) valloc(buf_capacity);
+		}
+		assert(buf_capacity >= io_size);
+		io_request req(buf, loc, io_size, READ);
+		io->access(&req, 1);
+		io->wait4complete(1);
+		run_multiply(buf, t.get_size());
+	}
+	free(buf);
 </pre>
 
 The following pseudocode illustrates a simple use case of using the synchronous I/O interface of reading data from a file.
