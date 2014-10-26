@@ -28,48 +28,94 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 
 ## A simple example of using the library
 
-The following pseudocode illustrates a simple use case of using the asynchronous I/O interface of reading data from a file.
-
-<pre>
-	config_map::ptr configs = config_map::create(conf_file);
-	init_io_system(configs);
-	file_io_factory::shared_ptr graph_factory = create_io_factory(graph_file,
-			REMOTE_ACCESS);
-	io_interface::ptr io = graph_factory->create_io(
-			thread::get_curr_thread());
-
-	char *buf = NULL;
-	size_t buf_capacity = 0;
-	BOOST_FOREACH(task t, tasks) {
-		// This is directed I/O. Memory buffer, I/O offset and I/O size all
-		// need to be aligned to the I/O block size.
-		size_t io_size = ROUNDUP_PAGE(t.get_size());
-		data_loc_t loc(graph_factory->get_file_id(), t.get_offset());
-		if (io_size > buf_capacity) {
-			free(buf);
-			buf_capacity = io_size;
-			buf = (char *) valloc(buf_capacity);
-		}
-		assert(buf_capacity >= io_size);
-		io_request req(buf, loc, io_size, READ);
-		io->access(&req, 1);
-		io->wait4complete(1);
-		run_multiply(buf, t.get_size());
-	}
-	free(buf);
-</pre>
-
 The following pseudocode illustrates a simple use case of using the synchronous I/O interface of reading data from a file.
 
 <pre>
-init_io_system(config);
-file_io_factory *factory = create_io_factory(data_file, access_option);
-io_interface *io = factory->create_io(curr_thread);
-io->init();
-io->access(buf, off, size, READ);
-io->cleanup();
-factory->destroy_io(io);
-destroy_io_factory(factory);
+config_map::ptr configs = config_map::create(conf_file);
+init_io_system(configs);
+file_io_factory::shared_ptr factory = create_io_factory(graph_file,
+		REMOTE_ACCESS);
+io_interface::ptr io = factory->create_io(
+		thread::get_curr_thread());
+
+char *buf = NULL;
+size_t buf_capacity = 0;
+BOOST_FOREACH(task t, tasks) {
+	// This is directed I/O. Memory buffer, I/O offset and I/O size all
+	// need to be aligned to the I/O block size.
+	size_t io_size = ROUNDUP_PAGE(t.get_size());
+	data_loc_t loc(factory->get_file_id(), t.get_offset());
+	if (io_size > buf_capacity) {
+		free(buf);
+		buf_capacity = io_size;
+		buf = (char *) valloc(buf_capacity);
+	}
+	assert(buf_capacity >= io_size);
+	io_request req(buf, loc, io_size, READ);
+	io->access(&req, 1);
+	io->wait4complete(1);
+	run_computation(buf, t.get_size());
+}
+free(buf);
+</pre>
+
+The following pseudocode illustrates a simple use case of using the asynchronous I/O interface of reading data from a file.
+
+<pre>
+class multiply_callback: public callback
+{
+	const std::vector<task> &tasks;
+public:
+	multiply_callback(const std::vector<task> &_tasks): tasks(_tasks) {
+	}
+
+	virtual int invoke(io_request *reqs[], int num);
+};
+
+struct comp_task
+{
+	bool operator()(const task &t1, const task &t2) const {
+		return t1.get_offset() < t2.get_offset();
+	}
+};
+
+int multiply_callback::invoke(io_request *reqs[], int num)
+{
+	for (int i = 0; i < num; i++) {
+		off_t off = reqs[i]->get_offset();
+		ext_mem_vertex_info info(0, off, 0);
+		std::vector<task>::const_iterator it = std::lower_bound(tasks.begin(),
+				tasks.end(), task(info), comp_task());
+		assert(it != tasks.end());
+		assert(it->get_offset() == off);
+		char *buf = reqs[i]->get_buf();
+		run_multiply(buf, it->get_size());
+		free(buf);
+	}
+	return 0;
+}
+
+config_map::ptr configs = config_map::create(conf_file);
+init_io_system(configs);
+file_io_factory::shared_ptr factory = create_io_factory(graph_file,
+		REMOTE_ACCESS);
+io_interface::ptr io = factory->create_io(thread::get_curr_thread());
+io->set_callback(new multiply_callback(tasks));
+
+int max_ios = 20;
+BOOST_FOREACH(task t, tasks) {
+	while (io->num_pending_ios() >= max_ios)
+		io->wait4complete(1);
+
+	// This is directed I/O. Memory buffer, I/O offset and I/O size all
+	// need to be aligned to the I/O block size.
+	size_t io_size = ROUNDUP_PAGE(t.get_size());
+	data_loc_t loc(factory->get_file_id(), t.get_offset());
+	char *buf = (char *) valloc(io_size);
+	io_request req(buf, loc, io_size, READ);
+	io->access(&req, 1);
+}
+io->wait4complete(io->num_pending_ios());
 </pre>
 
 ## Utility tool in SAFS
