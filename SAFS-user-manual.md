@@ -41,8 +41,8 @@ io_interface::ptr io = factory->create_io(
 char *buf = NULL;
 size_t buf_capacity = 0;
 BOOST_FOREACH(task t, tasks) {
-	// This is directed I/O. Memory buffer, I/O offset and I/O size all
-	// need to be aligned to the I/O block size.
+	// This is directed I/O. Memory buffer, I/O offset and I/O size
+	// all need to be aligned to the I/O block size.
 	size_t io_size = ROUNDUP_PAGE(t.get_size());
 	data_loc_t loc(factory->get_file_id(), t.get_offset());
 	if (io_size > buf_capacity) {
@@ -84,8 +84,9 @@ int multiply_callback::invoke(io_request *reqs[], int num)
 	for (int i = 0; i < num; i++) {
 		off_t off = reqs[i]->get_offset();
 		ext_mem_vertex_info info(0, off, 0);
-		std::vector<task>::const_iterator it = std::lower_bound(tasks.begin(),
-				tasks.end(), task(info), comp_task());
+		std::vector<task>::const_iterator it = std::lower_bound(
+				tasks.begin(), tasks.end(),
+				task(info), comp_task());
 		assert(it != tasks.end());
 		assert(it->get_offset() == off);
 		char *buf = reqs[i]->get_buf();
@@ -107,8 +108,8 @@ BOOST_FOREACH(task t, tasks) {
 	while (io->num_pending_ios() >= max_ios)
 		io->wait4complete(1);
 
-	// This is directed I/O. Memory buffer, I/O offset and I/O size all
-	// need to be aligned to the I/O block size.
+	// This is directed I/O. Memory buffer, I/O offset and I/O size
+	// all need to be aligned to the I/O block size.
 	size_t io_size = ROUNDUP_PAGE(t.get_size());
 	data_loc_t loc(factory->get_file_id(), t.get_offset());
 	char *buf = (char *) valloc(io_size);
