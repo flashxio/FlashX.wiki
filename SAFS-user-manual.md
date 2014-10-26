@@ -28,7 +28,7 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 
 ## A simple example of using the library
 
-The following pseudocode illustrates a simple use case of using the synchronous I/O interface of reading data from a file.
+The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
 
 <pre>
 config_map::ptr configs = config_map::create(conf_file);
@@ -59,7 +59,7 @@ BOOST_FOREACH(task t, tasks) {
 free(buf);
 </pre>
 
-The following pseudocode illustrates a simple use case of using the asynchronous I/O interface of reading data from a file.
+The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a callback class and the computation is performed in the callback class.
 
 <pre>
 class multiply_callback: public callback
