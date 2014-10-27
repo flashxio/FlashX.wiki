@@ -33,7 +33,7 @@ Many graphs are stored as edge lists in human-readable text format. FlashGraph p
 
 `build/flash-graph/tools/el2al -w flash-graph/data/wiki-Vote.adj flash-graph/data/wiki-Vote.index flash-graph/data/wiki-Vote.txt`
 
-It creates two files flash-graph/data/wiki-Vote.adj-v3 flash-graph/data/wiki-Vote.index-v3. **Note:** `el2al` automatically appends "-v3" to the file name specified by users.
+It creates two files flash-graph/data/wiki-Vote.adj-v4 flash-graph/data/wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
 
 ## Step 5: Set configuration files
 SAFS and FlashGraph require two configuration files: a system config file that sets SAFS and FlashGraph parameters; a data config file that specifies the data directory for storing SAFS files.
