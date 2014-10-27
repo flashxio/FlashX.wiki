@@ -10,7 +10,7 @@ In Ubuntu, we install all tools and libraries for compiling FlashGraph as follow
 `sudo apt-get install libboost-dev, libboost-system-dev, libboost-filesystem-dev, libnuma-dev, libaio-dev, libeigen3-dev, libstxxl-dev, zlib1g-dev`
 
 ## Step 1: Get FlashGraph's source code
-Currently, the only way of getting FlashGraph's source code is to clone it from the [github](https://github.com/icoming/FlashGraph) repository.
+Users can download FlashGraph's source code from [here](http://www.cs.jhu.edu/~zhengda/FlashGraph/graph-engine-v0.1.0.tar.gz) or clone it from the [github](https://github.com/icoming/FlashGraph) repository.
 
 `git clone https://github.com/icoming/FlashGraph.git`
 
