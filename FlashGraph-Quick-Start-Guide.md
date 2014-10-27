@@ -53,4 +53,4 @@ The command below demonstrates how to run weakly connected components on wiki-Vo
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 wcc`
 
 ## Step 8: Run FlashGraph in the in-memory mode (optional)
-It is slow to run FlashGraph on a magnetic disk. But we can also run FlashGraph in the in-memory mode by allocating a large page cache and preloading the graph data to the page cache. Users only need to change two parameters in the system config file: `cache_size` and `preload`. In run_test.txt, `cache_size` is set to 512MB, which is bigger enough for wiki-Vote. Users can uncomment `preload=` to enable FlashGraph to preload the graph data to the page cache.
+It is slow to run FlashGraph on a magnetic disk. But we can also run FlashGraph in the in-memory mode. Users only need to uncomment the two lines in the system config file (run_test.txt): `in_mem_index=` and `in_mem_graph=`.
