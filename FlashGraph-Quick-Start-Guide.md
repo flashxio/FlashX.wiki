@@ -43,14 +43,14 @@ For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_f
 ## Step 6: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
 
-`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v3 flash-graph/data/wiki-Vote.adj-v3`
+`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v4 flash-graph/data/wiki-Vote.adj-v4`
 
-`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v3 flash-graph/data/wiki-Vote.index-v3`
+`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v4 flash-graph/data/wiki-Vote.index-v4`
 
 ## Step 7: Run graph algorithms
-The command below demonstrates how to run BFS on wiki-Vote.
+The command below demonstrates how to run weakly connected components on wiki-Vote.
 
-`build/flash-graph/graph-bfs/graph-bfs flash-graph/conf/run_test.txt wiki-Vote-v3 wiki-Vote-index-v3 14`
+`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 wcc`
 
 ## Step 8: Run FlashGraph in the in-memory mode (optional)
 It is slow to run FlashGraph on a magnetic disk. But we can also run FlashGraph in the in-memory mode by allocating a large page cache and preloading the graph data to the page cache. Users only need to change two parameters in the system config file: `cache_size` and `preload`. In run_test.txt, `cache_size` is set to 512MB, which is bigger enough for wiki-Vote. Users can uncomment `preload=` to enable FlashGraph to preload the graph data to the page cache.
