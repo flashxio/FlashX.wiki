@@ -1,0 +1,1 @@
+The details of SAFS design is described in the [paper](http://dl.acm.org/citation.cfm?id=2503225) published in SuperComputing'13.
