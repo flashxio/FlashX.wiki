@@ -52,3 +52,6 @@ The command below demonstrates how to run weakly connected components on wiki-Vo
 
 ## Step 8: Run FlashGraph in the in-memory mode (optional)
 It is slow to run FlashGraph on a magnetic disk. But we can also run FlashGraph in the in-memory mode. Users only need to uncomment the two lines in the system config file (run_test.txt): `in_mem_index=` and `in_mem_graph=`.
+
+## Step 9: Run FlashGraph on an SSD array
+Running FlashGraph on an SSD array requires to configure SAFS correctly. It is fairly simple to configure SAFS for an SSD array in an SMP machine. Users only need to mount the SSDs and specify the paths to the mount points. SAFS also provides a script to automate the process. It becomes more complex to configure SAFS for an SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. We refer users to [SAFS configurations](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#system-configurations-for-safs) for more details. Once SAFS is configured correctly, users can use FlashGraph normally as before.
