@@ -16,6 +16,6 @@ We need to change three variables in `flash-graph/Rpkg/src/Makevars` to indicate
 `R CMD INSTALL FlashGraph_0.1-0.tar.gz`
 
 ## Step 3: run FlashGraphR
-Before running FlashGraphR, we need to take the same steps as shown in [FlashGraph Quick Start](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide) to [configure FlashGraph](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide#step-5-set-configuration-files) and [load graph data](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide#step-6-load-graph-files-to-safs).
+Before running FlashGraphR, we need to take Step 3-6 in [FlashGraph Quick Start](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide) to configure FlashGraph, generate graph data and load graph data to FlashGraph.
 
 In the R environment, we load FlashGraphR by invoking `library("FlashGraph")`. We set the configuration of FlashGraph in R by `fg.set.conf("flash-graph/conf/run_test.txt")`. All FlashGraph functions in R are named with the prefix of "fg."
