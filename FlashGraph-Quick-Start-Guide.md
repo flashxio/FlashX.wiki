@@ -22,16 +22,16 @@ Go to the top directory of FlashGraph.
 
 `mkdir flash-graph/data`
 
-` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz -P flash-graph/data/`
+` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz`
 
 ## Step 4: Construct a graph
 Many graphs are stored as edge lists in human-readable text format. FlashGraph provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
 
-`gunzip flash-graph/data/wiki-Vote.txt.gz`
+`gunzip wiki-Vote.txt.gz`
 
-`build/flash-graph/tools/el2al -w flash-graph/data/wiki-Vote.adj flash-graph/data/wiki-Vote.index flash-graph/data/wiki-Vote.txt`
+`build/flash-graph/tools/el2al -w wiki-Vote.adj wiki-Vote.index wiki-Vote.txt`
 
-It creates two files flash-graph/data/wiki-Vote.adj-v4 flash-graph/data/wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
+It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
 
 ## Step 5: Set configuration files
 SAFS and FlashGraph require two configuration files: a system config file that sets SAFS and FlashGraph parameters; a data config file that specifies the data directory for storing SAFS files.
@@ -41,9 +41,9 @@ For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_f
 ## Step 6: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
 
-`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v4 flash-graph/data/wiki-Vote.adj-v4`
+`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v4 wiki-Vote.adj-v4`
 
-`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v4 flash-graph/data/wiki-Vote.index-v4`
+`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v4 wiki-Vote.index-v4`
 
 ## Step 7: Run graph algorithms
 The command below demonstrates how to run weakly connected components on wiki-Vote.
