@@ -25,6 +25,52 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 
 # Programming interface
 
+## io_interface
+`io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` not thread-safe for the sake of performance. An `io_interface` instance is created by [`file_io_factory`]().
+
+    *int init(): initialize the instance in a thread before it is used in the thread.
+    *void cleanup(): clean up the instance after we finish using it.
+    *int get_file_id(): get the file identifier accessed by the instance.
+    *bool support_aio(): indicate whether the instance supports asynchronous I/O interface.
+
+    *void access(io_request *, int, io_status *): the interface of issuing asynchronous I/O requests.
+    *void flush_requests(): an io_interface instance may choose to buffer some I/O requests for the sake of performance. This method guarantees that all buffered I/O requests are sent to I/O threads.
+    *int wait4complete(int): wait for at least the specified number of I/O requests to complete.
+    *int num_pending_ios() const: get the number of pending I/O requests.
+    *bool set_callback(callback *): set the callback function.
+
+    *io_status access(char *, off_t, ssize_t, int): the interface of issuing synchronous I/O requests.
+
+To use the asynchronous I/O interface, users issue I/O requests with the asynchronous version of the access method. If they want to get notification of completion of the I/O requests, they are required to provide a callback object, which will be invoked once a request completes. It is guaranteed that the callback object will be invoked in the same thread where the instance is associated to. The following class defines the callback interface.
+
+<pre>
+class callback
+{
+public:
+    virtual int invoke(io_request *reqs[], int num) = 0;
+};
+</pre>
+
+## Creation and deletion of an io_interface instance
+`file_io_factory` is the only interface of creating io_interface instances. To access a file, a `file_io_factory` instance needs to be created. Then a user can use the `file_io_factory` instance to create `io_interface` instances in the threads where the `io_interface` instances are used.
+
+file_io_factory *create_io_factory(const std::string &file_name, const int access_option): to create a file_io_factory instance for a file. An access option needs to be passed to the function, which decides what type of file_io_factory instance is created. Right now, it supports 
+    REMOTE_ACCESS: this type of file_io_factory instance creates remote_io.
+    GLOBAL_CACHE_ACCESS: this type of file_io_factory instance creates global_cached_io.
+    PART_GLOBAL_ACCESS: this type of file_io_factory instance creates part_global_cached_io.
+
+In addition to the three types, we support a few others, which is mainly used for testing and internal using.
+    READ_ACCESS: to create an io_interface instance for Linux buffered I/O.
+    DIRECT_ACCESS: to create an io_interface instance for Linux direct I/O.
+    AIO_ACCESS: to create an io_interface instance for Linux AIO.
+
+void destroy_io_factory(file_io_factory *factory): to destroy a file_io_factory instance.
+
+The file_io_factory interface has the following methods:
+    const std::string &get_name() const: the name of a file_io_factory instance. It actually returns the file name.
+    virtual io_interface *create_io(thread *): create an io_interface instance.
+    virtual void destroy_io(io_interface *): destroy an io_interface instance.
+    ssize_t get_file_size() const: get the size of the file.
 
 ## A simple example of using the library
 
