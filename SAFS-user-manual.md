@@ -26,7 +26,7 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 # Programming interface
 
 ## io_interface
-`io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` not thread-safe for the sake of performance. An `io_interface` instance is created by [`file_io_factory`]().
+`io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` not thread-safe for the sake of performance. An `io_interface` instance is created by [`file_io_factory`](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#creation-and-deletion-of-an-io_interface-instance).
 
     *int init(): initialize the instance in a thread before it is used in the thread.
     *void cleanup(): clean up the instance after we finish using it.
@@ -54,23 +54,17 @@ public:
 ## Creation and deletion of an io_interface instance
 `file_io_factory` is the only interface of creating io_interface instances. To access a file, a `file_io_factory` instance needs to be created. Then a user can use the `file_io_factory` instance to create `io_interface` instances in the threads where the `io_interface` instances are used.
 
-file_io_factory *create_io_factory(const std::string &file_name, const int access_option): to create a file_io_factory instance for a file. An access option needs to be passed to the function, which decides what type of file_io_factory instance is created. Right now, it supports 
-    REMOTE_ACCESS: this type of file_io_factory instance creates remote_io.
-    GLOBAL_CACHE_ACCESS: this type of file_io_factory instance creates global_cached_io.
-    PART_GLOBAL_ACCESS: this type of file_io_factory instance creates part_global_cached_io.
+`create_io_factory` creates a `file_io_factory` instance for a file. An access option needs to be passed to the function, which decides what type of file_io_factory instance is created. Right now, it supports 
+    *REMOTE_ACCESS: this corresponds to direct I/O in Linux. The `io_interface` instance created by such a `file_io_factory` doesn't use page cache in SAFS.
+    *GLOBAL_CACHE_ACCESS: this corresponds to buffered I/O in Linux. The `io_interface` instance uses page cache in SAFS.
 
-In addition to the three types, we support a few others, which is mainly used for testing and internal using.
-    READ_ACCESS: to create an io_interface instance for Linux buffered I/O.
-    DIRECT_ACCESS: to create an io_interface instance for Linux direct I/O.
-    AIO_ACCESS: to create an io_interface instance for Linux AIO.
+`destroy_io_factory` destroys a `file_io_factory` instance.
 
-void destroy_io_factory(file_io_factory *factory): to destroy a file_io_factory instance.
-
-The file_io_factory interface has the following methods:
-    const std::string &get_name() const: the name of a file_io_factory instance. It actually returns the file name.
-    virtual io_interface *create_io(thread *): create an io_interface instance.
-    virtual void destroy_io(io_interface *): destroy an io_interface instance.
-    ssize_t get_file_size() const: get the size of the file.
+The `file_io_factory` interface has the following methods:
+    *const std::string &get_name() const: the name of a file_io_factory instance. It actually returns the file name.
+    *virtual io_interface *create_io(thread *): create an io_interface instance.
+    *virtual void destroy_io(io_interface *): destroy an io_interface instance.
+    *ssize_t get_file_size() const: get the size of the file.
 
 ## A simple example of using the library
 
