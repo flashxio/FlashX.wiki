@@ -4,7 +4,7 @@ SAFS is user space filesystem designed to access a large SSD array. The goal of 
 
 ## System configurations for SAFS:
 
-SAFS requires proper system configurations to get the maximal performance of an SSD array. It includes evenly distributing interrupts to all CPU cores and using the noop I/O scheduler;
+SAFS requires proper system configurations to get the maximal performance from an SSD array. It includes evenly distributing interrupts to all CPU cores and using the noop I/O scheduler;
 
 The following two scripts automate the process.
 * conf/set_affinity.sh: The script disables irqbalance and distribute IRQs to CPU cores evenly. It is only required when we run SAFS in a NUMA machine, and it is written for LSI host bus adapter (HBA). For other HBA, users need to adapt the script for the specific hardware. 
