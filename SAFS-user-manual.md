@@ -26,7 +26,7 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 # Programming interface
 
 ## io_interface
-`io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` not thread-safe for the sake of performance. An `io_interface` instance is created by [`file_io_factory`](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#creation-and-deletion-of-an-io_interface-instance).
+`io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` **not thread-safe** for the sake of performance. An `io_interface` instance is created by [`file_io_factory`](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#creation-and-deletion-of-an-io_interface-instance).
 
 * int init(): initialize the instance in a thread before it is used in the thread.
 * void cleanup(): clean up the instance after we finish using it.
