@@ -46,7 +46,7 @@ Step D: run any graph algorithms on the graph.
 To compute eigen values and vectors, we can run
 
 <pre>
-multiply \\<- function(x, extra) {
+multiply "<-" function(x, extra) {
     fg.multiply(fg, x)
 }
 res <- arpack(multiply, sym=TRUE, options=list(n=fg.vcount(fg), nev=3, ncv=8))
