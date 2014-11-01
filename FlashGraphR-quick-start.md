@@ -33,4 +33,14 @@ Step B: set the configuration of FlashGraph in R
 
 `>fg.set.conf("flash-graph/conf/run_test.txt")`.
 
-All FlashGraph functions in R are named with the prefix of "fg."
+At this point, we can start to use FlashGraphR. To see how many graphs that have been loaded to FlashGraph, run `fg.list.graphs()`.
+
+Step C: create FlashGraphR object
+
+`> fg <- fg.get.graph("facebook")`
+
+Step D: run any graph algorithms on the graph.
+
+`> res <- fg.clusters(fg, "weak")`
+
+All FlashGraph functions in R are named with the prefix of "fg.".
