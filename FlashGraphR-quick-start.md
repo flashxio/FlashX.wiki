@@ -29,7 +29,7 @@ Step A: load FlashGraphR in R
 `>library("FlashGraph")`.
 
 
-Step B: set the configuration of FlashGraph in R
+Step B: set the configuration of FlashGraphR.
 
 `>fg.set.conf("flash-graph/conf/run_test.txt")`.
 
