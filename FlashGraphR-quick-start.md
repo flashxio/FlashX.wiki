@@ -43,4 +43,13 @@ Step D: run any graph algorithms on the graph.
 
 `> res <- fg.clusters(fg, "weak")`
 
+To compute eigen values and vectors, we can run
+
+<prev>
+multiply <- function(x, extra) {
+fg.multiply(fg, x)
+}
+res <- arpack(multiply, sym=TRUE, options=list(n=fg.vcount(fg), nev=3, ncv=8))
+</prev>
+
 All FlashGraph functions in R are named with the prefix of "fg.".
