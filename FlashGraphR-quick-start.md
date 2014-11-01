@@ -24,10 +24,13 @@ Before running FlashGraphR, we need to take Step 3-6 in [FlashGraph Quick Start]
 
 To use FlashGraphR, we need to follow the steps below:
 
-### Step A: load FlashGraphR in R
+Step A: load FlashGraphR in R
+
 `>library("FlashGraph")`.
 
-### Step B: set the configuration of FlashGraph in R
+
+Step B: set the configuration of FlashGraph in R
+
 `>fg.set.conf("flash-graph/conf/run_test.txt")`.
 
 All FlashGraph functions in R are named with the prefix of "fg."
