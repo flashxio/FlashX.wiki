@@ -125,3 +125,4 @@ To convert a directed graph in the edge list format to the FlashGraph format, we
 
 This converts a edge list in `/mnt/nfs1/graph-data/wiki-Vote.txt` to the FlashGraph format and generate two files: `/mnt/nfs1/graph-data/wiki-Vote.adj-v4` and `/mnt/nfs1/graph-data/wiki-Vote.index-v4`. `/mnt/nfs1/graph-data/wiki-Vote.adj-v4` contains the graph data and `/mnt/nfs1/graph-data/wiki-Vote.index-v4` contains the index to the graph data.
 
+el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
