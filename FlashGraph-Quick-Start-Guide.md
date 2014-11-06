@@ -31,7 +31,7 @@ Many graphs are stored as edge lists in human-readable text format. FlashGraph p
 
 `build/flash-graph/tools/el2al -w wiki-Vote.adj wiki-Vote.index wiki-Vote.txt`
 
-It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
+It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. More details on el2al can be find [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#generate-graph-files).
 
 ## Step 5: Run FlashGraph in the standalone mode.
 Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
