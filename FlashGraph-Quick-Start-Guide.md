@@ -33,7 +33,19 @@ Many graphs are stored as edge lists in human-readable text format. FlashGraph p
 
 It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
 
-## Step 5: Set configuration files
+## Step 5: Run FlashGraph in the standalone mode.
+Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
+
+FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
+
+For example, the command below runs WCC (weakly connected components) on the wiki graph generated in Step 4.
+
+`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki.adj-v4 wiki.index-v4 wcc`
+
+## Step 6: Run FlashGraph with SAFS.
+FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. To run FlashGraph with SAFS, we need to configure SAFS properly.
+
+## Step 6.1: Set the configuration file
 SAFS and FlashGraph require two configuration files: a system config file that sets SAFS and FlashGraph parameters; a data config file that specifies the data directory for storing SAFS files.
 
 For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. The most important parameter in the system config file is `root_conf`, which specifies the location of the data config file. In `data_files.txt`, users need to specify the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
