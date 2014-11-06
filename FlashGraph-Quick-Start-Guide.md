@@ -36,34 +36,33 @@ It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` auto
 ## Step 5: Run FlashGraph in the standalone mode.
 Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
 
-FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
+FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
+
+For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test.txt`. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
 
 For example, the command below runs WCC (weakly connected components) on the wiki graph generated in Step 4.
 
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki.adj-v4 wiki.index-v4 wcc`
 
 ## Step 6: Run FlashGraph with SAFS.
-FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. To run FlashGraph with SAFS, we need to configure SAFS properly.
+FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. When running FlashGraph with SAFS, we get the full power of FlashGraph. It requires us to configure SAFS properly.
 
-## Step 6.1: Set the configuration file
-SAFS and FlashGraph require two configuration files: a system config file that sets SAFS and FlashGraph parameters; a data config file that specifies the data directory for storing SAFS files.
+## Step 6.1: Configure SAFS
+It is fairly simple to configure SAFS for an SSD array in an SMP machine. Users only need to mount the SSDs and specify the paths to the mount points. SAFS also provides a script to automate the process. It becomes more complex to configure SAFS for an SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. We refer users to [SAFS configurations](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#system-configurations-for-safs) for more details.
 
-For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. The most important parameter in the system config file is `root_conf`, which specifies the location of the data config file. In `data_files.txt`, users need to specify the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
+To run SAFS, users need to provide a data config file that indicates the paths of the directories where SAFS files are stored. Users need to set up the SAFS parameter `root_conf` to specify the data config file.
 
-## Step 6: Load graph files to SAFS
+To run FlashGraph with SAFS, we need to specify `root_conf` in the FlashGraph configuration file.
+For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. `data_files.txt` specifies the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
+
+## Step 6.2: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v4 wiki-Vote.adj-v4`
 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v4 wiki-Vote.index-v4`
 
-## Step 7: Run graph algorithms
+## Step 6.3: Run graph algorithms
 The command below demonstrates how to run weakly connected components on wiki-Vote.
 
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 wcc`
-
-## Step 8: Run FlashGraph in the in-memory mode (optional)
-It is slow to run FlashGraph on a magnetic disk. But we can also run FlashGraph in the in-memory mode. Users only need to uncomment the two lines in the system config file (run_test.txt): `in_mem_index=` and `in_mem_graph=`.
-
-## Step 9: Run FlashGraph on an SSD array
-Running FlashGraph on an SSD array requires to configure SAFS correctly. It is fairly simple to configure SAFS for an SSD array in an SMP machine. Users only need to mount the SSDs and specify the paths to the mount points. SAFS also provides a script to automate the process. It becomes more complex to configure SAFS for an SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. We refer users to [SAFS configurations](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#system-configurations-for-safs) for more details. Once SAFS is configured correctly, users can use FlashGraph normally as before.
