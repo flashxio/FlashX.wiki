@@ -11,13 +11,7 @@ The steps of compiling FlashGraph is shown in [FlashGraph Quick Start](https://g
 ## Step 2: Compile FlashGraphR (the R bindings of FlashGraph)
 To compile FlashGraphR, we run the following two commands in the top directory of FlashGraph.
 
-`R CMD build flash-graph/Rpkg`
-
-`R CMD INSTALL FlashGraphR_0.1-0.tar.gz`
-
-When installing FlashGraphR, we might need to specify three environment variables to indicate the location of  FlashGraph and Rcpp. `RCPP_INCLUDE` is the path of the header file of Rcpp. `FG_DIR` is the path of the source code of FlashGraph. `FG_LIB` is the path of the directory where FlashGraph was build. All of the paths have to be the **absolute paths**. Therefore, the second command should run as follow:
-
-`RCPP_INCLUDE=/path/to/rcpp/header/files FG_DIR=/path/to/FlashGraph/source/file FG_LIB=/path/to/FlashGraph/build R CMD INSTALL FlashGraph_0.1-0.tar.gz`
+`./install_FlashGraphR.sh`
 
 ## Step 3: run FlashGraphR
 Before running FlashGraphR, we need to take Step 3-6 in [FlashGraph Quick Start](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide) to configure FlashGraph, generate graph data and load graph data to FlashGraph.
@@ -26,7 +20,7 @@ To use FlashGraphR, we need to follow the steps below:
 
 Step A: load FlashGraphR in R
 
-`>library("FlashGraph")`.
+`>library("FlashGraphR")`.
 
 
 Step B: set the configuration of FlashGraphR.
