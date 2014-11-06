@@ -111,16 +111,17 @@ el2al takes a file of an edge list in the text format and converts it to adjacen
 
 el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -u: undirected graph
-*  -d delimiter: the delimiter to seperate the input edge list
-*  -c: compress the graph (remove duplicated edges)
-*  -p: print adjacency list
 *  -v: verify the created adjacency list
 *  -t type: the type of edge data. Supported type: count, timestamp, 
 *  -m: merge multiple edge lists into a single graph. 
 *  -w: write the graph to a file
+*  -T: the number of threads to process in parallel
 
 An example:
 
+To convert a directed graph in the edge list format to the FlashGraph format, we can run the following command:
+
 `el2al -w /mnt/nfs1/graph-data/wiki-Vote.adj  /mnt/nfs1/graph-data/wiki-Vote.index /mnt/nfs1/graph-data/wiki-Vote.txt`
 
-This converts a edge list in /mnt/nfs1/graph-data/wiki-Vote.txt to adjacency list in binary format and write the adjacency list to /mnt/nfs1/graph-data/wiki-Vote.adj-v3 and its index to /mnt/nfs1/graph-data/wiki-Vote.index-v3.
+This converts a edge list in `/mnt/nfs1/graph-data/wiki-Vote.txt` to the FlashGraph format and generate two files: `/mnt/nfs1/graph-data/wiki-Vote.adj-v4` and `/mnt/nfs1/graph-data/wiki-Vote.index-v4`. `/mnt/nfs1/graph-data/wiki-Vote.adj-v4` contains the graph data and `/mnt/nfs1/graph-data/wiki-Vote.index-v4` contains the index to the graph data.
+
