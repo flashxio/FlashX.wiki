@@ -13,7 +13,7 @@ To compile FlashGraphR, we run the following two commands in the top directory o
 
 `R CMD build flash-graph/Rpkg`
 
-`R CMD INSTALL FlashGraph_0.1-0.tar.gz`
+`R CMD INSTALL FlashGraphR_0.1-0.tar.gz`
 
 When installing FlashGraphR, we might need to specify three environment variables to indicate the location of  FlashGraph and Rcpp. `RCPP_INCLUDE` is the path of the header file of Rcpp. `FG_DIR` is the path of the source code of FlashGraph. `FG_LIB` is the path of the directory where FlashGraph was build. All of the paths have to be the **absolute paths**. Therefore, the second command should run as follow:
 
