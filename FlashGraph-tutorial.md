@@ -121,8 +121,12 @@ An example:
 
 To convert a directed graph in the edge list format to the FlashGraph format, we can run the following command:
 
-`el2al -w ./wiki-Vote.adj  ./wiki-Vote.index ./wiki-Vote.txt`
+`flash-graph/tools/el2al -w wiki-Vote.adj  wiki-Vote.index wiki-Vote.txt`
 
-This converts a edge list in `./wiki-Vote.txt` to the FlashGraph format and generate two files: `./wiki-Vote.adj-v4` and `./wiki-Vote.index-v4`. `./wiki-Vote.adj-v4` contains the graph data and `./wiki-Vote.index-v4` contains the index to the graph data.
+This converts a edge list in `wiki-Vote.txt` to the FlashGraph format and generate two files: `wiki-Vote.adj-v4` and `wiki-Vote.index-v4`. `wiki-Vote.adj-v4` contains the graph data and `wiki-Vote.index-v4` contains the index to the graph data.
+
+To convert an undirected graph in the edge list format to the FlashGraph format, we run:
+
+`flash-graph/tools/el2al -w -u facebook.adj facebook.index facebook_combined.txt`
 
 el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
