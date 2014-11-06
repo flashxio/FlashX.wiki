@@ -36,7 +36,7 @@ It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` auto
 ## Step 5: Run FlashGraph in the standalone mode.
 Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
 
-FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
+FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
 
 For example, the command below runs WCC (weakly connected components) on the wiki graph generated in Step 4.
 
