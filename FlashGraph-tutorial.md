@@ -130,3 +130,6 @@ To convert an undirected graph in the edge list format to the FlashGraph format,
 `flash-graph/tools/el2al -w -u facebook.adj facebook.index facebook_combined.txt`
 
 el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
+
+# FlashGraph configuration parameters
+
