@@ -107,7 +107,7 @@ By default, FlashGraph executes user-defined vertex computation asynchronously. 
 FlashGraph also allows synchronous execution. FIXME
 
 # Generate graph files
-el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. It generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
+el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. The edge list file can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
 
 el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -u: undirected graph
