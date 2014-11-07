@@ -17,10 +17,7 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 * `RAID_block_size`: defines the size of a data block on an SSD. Users can specify the size with the format x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
 * `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
 * `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
-* `use_flusher`: enable flusher in the page cache.  By default, it’s not enabled.
-* `cache_large_write`: enable large writes from the page cache. By default, it’s not enabled.
-* `numa_num_process_threads`: defines the number of request processing threads per NUMA node in part_global_cached_io. The default number is 1.
-* `num_nodes`: defines the number of NUMA nodes where request processing threads run. The default number is 1.
+* `num_nodes`: defines the number of NUMA nodes where the page cache is allocated. The default number is 1.
 * `virt_aio`: enable virtual AIO for debugging and performance evaluation. It is mainly used for testing when SSDs are not available. By default, it’s not enabled.
 
 # Programming interface
