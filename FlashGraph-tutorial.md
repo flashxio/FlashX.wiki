@@ -106,8 +106,8 @@ By default, FlashGraph executes user-defined vertex computation asynchronously. 
 
 FlashGraph also allows synchronous execution. FIXME
 
-# Generate graph files
-el2al takes a file of an edge list in the text format and converts it to the adjacency list in the binary format supported by FlashGraph. The edge list file can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file. By default, el2al keeps all intermediate data in memory.
+# Convert graph format
+el2al takes a file or multiple files of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency lists of the graph and an index file that contains the locations of vertices in the graph file. By default, el2al keeps all intermediate data in memory.
 
 el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -u: undirected graph
@@ -124,7 +124,7 @@ To convert a directed graph in the edge list format to the FlashGraph format, we
 
 `flash-graph/tools/el2al -w wiki-Vote.adj  wiki-Vote.index wiki-Vote.txt`
 
-This converts a edge list in `wiki-Vote.txt` to the FlashGraph format and generate two files: `wiki-Vote.adj-v4` and `wiki-Vote.index-v4`. `wiki-Vote.adj-v4` contains the graph data and `wiki-Vote.index-v4` contains the index to the graph data.
+This converts an edge list in `wiki-Vote.txt` to the FlashGraph format and generate two files: `wiki-Vote.adj-v4` and `wiki-Vote.index-v4`. `wiki-Vote.adj-v4` contains the graph data and `wiki-Vote.index-v4` contains the index to the graph data.
 
 To convert an undirected graph in the edge list format to the FlashGraph format, we run:
 
