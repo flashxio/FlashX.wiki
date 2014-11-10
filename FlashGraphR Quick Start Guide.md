@@ -9,7 +9,7 @@ Install Rcpp in R. In R environment, run `install.packages("Rcpp")`.
 The steps of compiling FlashGraph is shown in [FlashGraph Quick Start](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide).
 
 ## Step 2: Compile FlashGraphR (the R bindings of FlashGraph)
-To compile FlashGraphR, we run the following two commands in the top directory of FlashGraph.
+To compile FlashGraphR, we run the following command in the top directory of FlashGraph.
 
 `./install_FlashGraphR.sh`
 
