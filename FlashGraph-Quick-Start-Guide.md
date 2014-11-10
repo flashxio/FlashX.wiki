@@ -42,7 +42,7 @@ For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test
 
 For example, the command below runs WCC (weakly connected components) on the wiki graph generated in Step 4.
 
-`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki.adj-v4 wiki.index-v4 wcc`
+`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote.adj-v4 wiki-Vote.index-v4 wcc`
 
 ## Step 6: Run FlashGraph with SAFS.
 FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. When running FlashGraph with SAFS, we get the full power of FlashGraph. It requires us to configure SAFS properly.
