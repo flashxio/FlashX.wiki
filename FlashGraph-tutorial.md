@@ -116,6 +116,7 @@ el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -m: merge multiple edge lists into a single graph. 
 *  -w: write the graph to a file
 *  -T: the number of threads to process in parallel
+*  -d: store intermediate data on disks
 
 An example:
 
