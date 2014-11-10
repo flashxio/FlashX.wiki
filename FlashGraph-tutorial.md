@@ -107,7 +107,7 @@ By default, FlashGraph executes user-defined vertex computation asynchronously. 
 FlashGraph also allows synchronous execution. FIXME
 
 # Generate graph files
-el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. The edge list file can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file.
+el2al takes a file of an edge list in the text format and converts it to adjacency lists in the binary format. The edge list file can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency list of vertices and an index file that contains the locations of vertices in the graph file. By default, el2al keeps all intermediate data in memory.
 
 el2al [options] adj_list_file index_file edge_list_files (or directories)
 *  -u: undirected graph
@@ -130,7 +130,7 @@ To convert an undirected graph in the edge list format to the FlashGraph format,
 
 `flash-graph/tools/el2al -w -u facebook.adj facebook.index facebook_combined.txt`
 
-el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl.
+When converting a large graph, el2al uses a lot of memory if it keeps all intermediate data in memory, and takes a long time to convert a graph. el2al can keep intermediate data on disks and run in parallel. When `-d` flag is used, el2al uses stxxl to store intermediate data on disks. Users need to create .stxxl in the current directory where they run el2al. The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl. `-T` flag specifies the number of threads used for graph format conversion.
 
 # FlashGraph configuration parameters
 
