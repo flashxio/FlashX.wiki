@@ -40,22 +40,21 @@ res  &lt;- arpack(multiply, sym=TRUE, options=list(n=fg.vcount(fg), nev=3, ncv=8
 Another example of using FlashGraphR is to perform spectral clustering on the normalized Laplacian matrix of a graph.
 
 <pre>
-    d <- fg.degree(fg)
-    d_.5 <- 1/sqrt(d)
+    d &lt;- fg.degree(fg)
+    d_.5 &lt;- 1/sqrt(d)
     # multiply function for eigen on the normalized laplacian matrix.
-    multiply <- function(x, extra)
+    multiply &lt;- function(x, extra)
     {
-        print("multiply on the normalized Laplacian matrix")
         # D^(-1/2) * L * D^(-1/2) * x
         x - d_.5 * fg.multiply(fg, d_.5 * x)
     }
 
-    eigen <- arpack(multiply, sym=TRUE,
+    eigen &lt;- arpack(multiply, sym=TRUE,
                     options=list(n=fg.vcount(fg), which=which.eigen,
                                  nev=num.eigen, ncv=2 * num.eigen))
 
-    vectors <- eigen$vectors
-    vectors[abs(vectors) < 1e-15] <- 0
+    vectors &lt;- eigen$vectors
+    vectors[abs(vectors) < 1e-15] &lt;- 0
     kmeans(vectors, num.clusters)
 </pre>
 
