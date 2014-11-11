@@ -8,14 +8,14 @@ Install Rcpp in R. In R environment, run `install.packages("Rcpp")`.
 ## Step 1: Compile FlashGraph
 The steps of compiling FlashGraph is shown in [FlashGraph Quick Start](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide).
 
+**NOTE** The following libraries have to be installed in order to install FlashGraphR.
+
+`sudo apt-get install libeigen3-dev, libstxxl-dev, zlib1g-dev`
+
 ## Step 2: Compile FlashGraphR (the R bindings of FlashGraph)
 To compile FlashGraphR, we run the following command in the top directory of FlashGraph.
 
 `./install_FlashGraphR.sh`
-
-**NOTE** The following libraries have to be installed in order to install FlashGraphR.
-
-`sudo apt-get install libeigen3-dev, libstxxl-dev, zlib1g-dev`
 
 ## Step 3: run FlashGraphR
 Before running FlashGraphR, we need to take Step 3-6 in [FlashGraph Quick Start](https://github.com/icoming/FlashGraph/wiki/FlashGraph-Quick-Start-Guide) to configure FlashGraph, generate graph data and load graph data to FlashGraph.
