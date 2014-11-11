@@ -22,28 +22,14 @@ Step A: load FlashGraphR in R
 
 `>library("FlashGraphR")`.
 
+FlashGraphR runs in a standalone mode if SAFS isn't configured. Users can load graphs in graph data in the FlashGraph format or in text edge list format directly from Linux filesystem.
 
-Step B: set the configuration of FlashGraphR.
+Step B: load a graph from Linux filesystem.
 
-`>fg.set.conf("flash-graph/conf/run_test.txt")`.
+`> fg <- fg.load.graph("wiki-Vote.txt")`
 
-At this point, we can start to use FlashGraphR. To see how many graphs that have been loaded to FlashGraph, run `fg.list.graphs()`.
-
-Step C: create FlashGraphR object
-
-`> fg <- fg.get.graph("facebook")`
-
-Step D: run any graph algorithms on the graph.
+Step C: run any graph algorithms on the graph.
 
 `> res <- fg.clusters(fg, "weak")`
-
-To compute eigen values and vectors, we can run
-
-<pre>
-multiply  &lt;- function(x, extra) {
-    fg.multiply(fg, x)
-}
-res  &lt;- arpack(multiply, sym=TRUE, options=list(n=fg.vcount(fg), nev=3, ncv=8))
-</pre>
 
 All FlashGraph functions in R are named with the prefix of "fg.".
