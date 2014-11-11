@@ -50,7 +50,7 @@ Another example of using FlashGraphR is to perform spectral clustering on the no
     }
 
     eigen &lt;- arpack(multiply, sym=TRUE,
-                    options=list(n=fg.vcount(fg), which=which.eigen,
+                    options=list(n=fg.vcount(fg), which="LM",
                                  nev=num.eigen, ncv=2 * num.eigen))
 
     vectors &lt;- eigen$vectors
