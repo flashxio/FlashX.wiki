@@ -1,3 +1,12 @@
+# Load a graph to FlashGraphR
+
+Before running any graph algorithms on a graph, users need to first load the graph to FlashGraphR. There are multiple ways of loading a graph to FlashGraphR.
+
+* Load a graph from a file that contains an edge list in the text format in Linux filesystem.
+* Load a graph from a file that contains a graph in the FlashGraph format.
+* Load a graph from iGraph.
+* Load a graph in the FlashGraph format to SAFS.
+
 The current graph algorithms provided by FlashGraphR:
 
 FIXME
