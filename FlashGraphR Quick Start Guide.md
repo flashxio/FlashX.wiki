@@ -13,7 +13,7 @@ To compile FlashGraphR, we run the following command in the top directory of Fla
 
 `./install_FlashGraphR.sh`
 
-**NOTE** The following libraries need to be installed in order to install FlashGraphR.
+**NOTE** The following libraries have to be installed in order to install FlashGraphR.
 
 `sudo apt-get install libeigen3-dev, libstxxl-dev, zlib1g-dev`
 
