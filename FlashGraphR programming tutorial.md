@@ -42,7 +42,7 @@ Another example of using FlashGraphR is to perform spectral clustering on the no
 <pre>
     d &lt;- fg.degree(fg)
     d_.5 &lt;- 1/sqrt(d)
-    # multiply function for eigen on the normalized laplacian matrix.
+    # multiply function on the normalized laplacian matrix.
     multiply &lt;- function(x, extra)
     {
         # D^(-1/2) * L * D^(-1/2) * x
