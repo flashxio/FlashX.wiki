@@ -5,13 +5,13 @@ FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt
 Users need to install these libraries before compiling the code of FlashGraph.
 In Ubuntu, we install all tools and libraries for compiling FlashGraph as follows:
 
-`sudo apt-get install git, cmake, g++`
+`sudo apt-get install git cmake g++`
 
-`sudo apt-get install libboost-dev, libboost-system-dev, libboost-filesystem-dev, libnuma-dev, libaio-dev`
+`sudo apt-get install libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev`
 
 In addition, users should install the following libraries to the full functionality of FlashGraph.
 
-`sudo apt-get install libeigen3-dev, libstxxl-dev, zlib1g-dev`
+`sudo apt-get install libeigen3-dev libstxxl-dev zlib1g-dev`
 
 ## Step 1: Get FlashGraph's source code
 Users can download FlashGraph's source code from [here](https://github.com/icoming/FlashGraph/releases) or clone it from the [github](https://github.com/icoming/FlashGraph.git) repository.
