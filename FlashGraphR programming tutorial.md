@@ -54,7 +54,7 @@ Another example of using FlashGraphR is to perform spectral clustering on the no
                                  nev=num.eigen, ncv=2 * num.eigen))
 
     vectors &lt;- eigen$vectors
-    vectors[abs(vectors) < 1e-15] &lt;- 0
+    vectors[abs(vectors) &lt; 1e-15] &lt;- 0
     kmeans(vectors, num.clusters)
 </pre>
 
