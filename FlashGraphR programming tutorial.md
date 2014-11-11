@@ -28,7 +28,7 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 
 ## Examples of using FlashGraphR
 
-Some of the graph algorithms are implemented in R by using other graph algorithms in FlashGraphR. Below show two examples of how to use existing graph algorithms in FlashGraphR to implement other graph algorithms.
+Some of the graph algorithms in FlashGraphR are implemented in R by using other graph algorithms in FlashGraphR. Below show two examples of how to use existing graph algorithms in FlashGraphR to implement other graph algorithms.
 
 One example is to compute graph transitivity. The code below computes both global and local graph transitivity for both directed and undirected graphs.
 <pre>
