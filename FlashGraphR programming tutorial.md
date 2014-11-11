@@ -28,13 +28,24 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 
 ## Examples of using FlashGraphR
 
-To compute eigen values and vectors, we can run
-
 <pre>
-multiply  &lt;- function(x, extra) {
-    fg.multiply(fg, x)
-}
-res  &lt;- arpack(multiply, sym=TRUE, options=list(n=fg.vcount(fg), nev=3, ncv=8))
+    deg &lt;- fg.degree(graph)
+    if (type == "local") {
+        if (graph$directed) {
+            (fg.local.scan(graph) - deg) / (deg * (deg - 1))
+        }
+        else {
+            2 * fg.undirected.triangles(graph) / (deg * (deg - 1))
+        }
+    }
+    else {
+        if (graph$directed) {
+            sum(fg.local.scan(graph) - deg) / sum(deg * (deg - 1))
+        }
+        else {
+            2 * sum(fg.undirected.triangles(graph)) / sum(deg * (deg - 1))
+        }
+    }
 </pre>
 
 Another example of using FlashGraphR is to perform spectral clustering on the normalized Laplacian matrix of a graph.
