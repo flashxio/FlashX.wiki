@@ -3,13 +3,12 @@
 Before running any graph algorithms on a graph, users need to first load the graph to FlashGraphR. There are multiple ways of loading a graph to FlashGraphR.
 
 * Load a graph from a file that contains an edge list in the text format in Linux filesystem:
-`g <- fg.load.graph("edge_list_file")`. While loading 
+`g <- fg.load.graph("edge_list_file")`. FlashGraphR reads the graph in the edge list file and converts it into the FlashGraph format. The graph is kept in memory.
 * Load a graph from a file that contains a graph in the FlashGraph format:
-`g <- fg.load.graph("adj_list_file", index="index_file")`
+`g <- fg.load.graph("adj_list_file", index="index_file")`. A graph in the FlashGraph format has two parts: the graph file and the index file. When users specify an index file, FlashGraphR assumes that the input graph file is in the FlashGraph format. FlashGraphR reads the graph and its index and keeps them in memory.
 * Load a graph from iGraph.
-`g <- fg.load.igraph(ig)`
-* Load a graph in the FlashGraph format to SAFS.
-
+`g <- fg.load.igraph(ig)`. FlashGraphR converts the iGraph object into the FlashGraph format and keeps it in memory.
+* Load a graph in the FlashGraph format to SAFS. Users need to use a SAFS tool [SAFS-util](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#utility-tool-in-safs) to load a graph in the FlashGraph format to SAFS. Later, FlashGraphR can perform graph algorithms on the graph without loading it to memory. Right now, this is the only way of realizing the full power of FlashGraph to perform graph analysis.
 
 The current graph algorithms provided by FlashGraphR:
 
