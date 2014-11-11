@@ -12,7 +12,18 @@ Before running any graph algorithms on a graph, users need to first load the gra
 
 # The graph algorithms
 
-Once a graph is loaded 
+Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the graph. The graph applications supported by FlashGraph are listed below:
+* weakly connected components,
+* strongly connected components,
+* graph transitivity,
+* PageRank,
+* triangle counting,
+* scan statistics,
+* coreness,
+* diameter estimation,
+* sparse matrix vector multiplication,
+* eigensolver / SVD,
+* spectral clustering.
 
 FIXME
 
