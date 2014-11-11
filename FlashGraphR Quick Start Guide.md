@@ -10,7 +10,7 @@ The steps of compiling FlashGraph is shown in [FlashGraph Quick Start](https://g
 
 **NOTE** The following libraries have to be installed in order to install FlashGraphR.
 
-`sudo apt-get install libeigen3-dev, libstxxl-dev, zlib1g-dev`
+`sudo apt-get install libeigen3-dev libstxxl-dev zlib1g-dev`
 
 ## Step 2: Compile FlashGraphR (the R bindings of FlashGraph)
 To compile FlashGraphR, we run the following command in the top directory of FlashGraph.
