@@ -28,6 +28,9 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 
 ## Examples of using FlashGraphR
 
+Some of the graph algorithms are implemented in R by using other graph algorithms in FlashGraphR. Below show two examples of how to use existing graph algorithms in FlashGraphR to implement other graph algorithms.
+
+One example is to compute graph transitivity. The code below computes both global and local graph transitivity for both directed and undirected graphs.
 <pre>
     deg &lt;- fg.degree(graph)
     if (type == "local") {
@@ -48,8 +51,7 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
     }
 </pre>
 
-Another example of using FlashGraphR is to perform spectral clustering on the normalized Laplacian matrix of a graph.
-
+Another example is to perform spectral clustering on the normalized Laplacian matrix of a graph.
 <pre>
     d &lt;- fg.degree(fg)
     d_.5 &lt;- 1/sqrt(d)
@@ -63,9 +65,7 @@ Another example of using FlashGraphR is to perform spectral clustering on the no
     eigen &lt;- arpack(multiply, sym=TRUE,
                     options=list(n=fg.vcount(fg), which="LM",
                                  nev=num.eigen, ncv=2 * num.eigen))
-
-    vectors &lt;- eigen$vectors
-    kmeans(vectors, num.clusters, algorithm="MacQueen")
+    kmeans(eigen$vectors, num.clusters, algorithm="MacQueen")
 </pre>
 
 # Other functions
