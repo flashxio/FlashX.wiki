@@ -13,19 +13,18 @@ Before running any graph algorithms on a graph, users need to first load the gra
 # The graph algorithms
 
 Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the graph. The graph applications supported by FlashGraph are listed below:
-* weakly connected components,
-* strongly connected components,
-* graph transitivity,
-* PageRank,
-* triangle counting,
-* scan statistics,
-* coreness,
-* diameter estimation,
-* sparse matrix vector multiplication,
-* eigensolver / SVD,
-* spectral clustering.
-
-FIXME
+* weakly connected components: `fg.clusters(g, mode="weak")`
+* strongly connected components: `fg.clusters(g, mode="strong")`
+* graph transitivity: `fg.transitivity(g)`
+* PageRank: `fg.page.rank(g)`
+* triangle counting: `fg.directed.triangles(g)` and `fg.undirected.triangles(g)`
+* scan statistics: `fg.topK.scan(g)` and `fg.local.scan(g)`
+* coreness: `fg.coreness(g)`
+* diameter estimation: `fg.diameter(g)`
+* sparse matrix vector multiplication: `fg.multiply(g, input.vec)` and `fg.multiply(g, input.vec, transpose=TRUE)`
+* eigensolver: `fg.eigen(g)`
+* SVD: `fg.SVD(g)`
+* spectral clustering: `fg.spectral.clusters(g, num.clusters, which="adj")`. It supports performing spectral clustering on adjacency matrix, Laplacian matrix and normalized Laplacian matrix.
 
 Some examples of using FlashGraphR
 
@@ -37,3 +36,14 @@ multiply  &lt;- function(x, extra) {
 }
 res  &lt;- arpack(multiply, sym=TRUE, options=list(n=fg.vcount(fg), nev=3, ncv=8))
 </pre>
+
+# Other functions
+
+* `fg.list.graphs`: list all graphs loaded to FlashGraphR.
+* `fg.exist.graph`: test if a graph has been loaded to FlashGraphR.
+* `fg.vcount`: get the number of vertices in a graph.
+* `fg.ecount`: get the number of edges in a graph.
+* `fg.in.mem`: whether a graph is stored in memory or on disks.
+* `fg.is.directed`: whether a graph is directed.
+* `fg.degree`: get the degrees of all vertices.
+* `fg.fetch.subgraph`: extract an induced subgraph.
