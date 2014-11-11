@@ -26,7 +26,7 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 * SVD: `fg.SVD(g)`
 * spectral clustering: `fg.spectral.clusters(g, num.clusters, which="adj")`. It supports performing spectral clustering on adjacency matrix, Laplacian matrix and normalized Laplacian matrix.
 
-Some examples of using FlashGraphR
+## Examples of using FlashGraphR
 
 To compute eigen values and vectors, we can run
 
