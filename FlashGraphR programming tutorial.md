@@ -10,7 +10,7 @@ Before running any graph algorithms on a graph, users need to first load the gra
 `g <- fg.load.igraph(ig)`. FlashGraphR converts the iGraph object into the FlashGraph format and keeps it in memory.
 * Load a graph in the FlashGraph format to SAFS. Users need to use a SAFS tool [SAFS-util](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#utility-tool-in-safs) to load a graph in the FlashGraph format to SAFS. Later, FlashGraphR can perform graph algorithms on the graph without loading it to memory. Right now, this is the only way of realizing the full power of FlashGraph to perform graph analysis.
 
-The current graph algorithms provided by FlashGraphR:
+# The graph algorithms in FlashGraphR:
 
 FIXME
 
