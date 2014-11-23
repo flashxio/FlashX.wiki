@@ -24,7 +24,7 @@ To use FlashGraphR, we need to follow the steps below:
 
 Step A: load FlashGraphR in R
 
-`>library("FlashGraphR")`.
+`>library(FlashGraphR)`.
 
 FlashGraphR runs in a standalone mode if SAFS isn't configured. Users can load graphs in graph data in the FlashGraph format or in text edge list format directly from Linux filesystem.
 
