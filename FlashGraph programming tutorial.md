@@ -4,7 +4,7 @@ A graph algorithm usually progresses in iterations. In each iteration, the graph
 
 # Vertex program
 
-The most commonly way of implementing a graph algorithm in FlashGraph is to define computation vertices by inheriting the `compute_vertex` class . Users define vertex state and implement three `run` methods in the computation vertices, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration.
+The most commonly way of implementing a graph algorithm in FlashGraph is to define computation vertices by inheriting the `compute_vertex` class . Users define vertex state and implement three `run` methods in the computation vertices, as shown below. FlashGraph executes the `run` method exactly once for each active vertex in an iteration; the order of execution of this method on vertices is subject to scheduling by FlashGraph. The execution of the `run_on_vertex` and `run_on_message` methods is event-driven. FlashGraph executes `run_on_vertex` when the edge list of a vertex requested by the current vertex is ready in the page cache. FlashGraph executes `run_on_message` if the vertex receives messages from other vertices. The `run_on_message` method may be executed even if a vertex is inactive in an iteration. All examples assume `using namespace fg;` is declared.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
 class compute_vertex
@@ -87,6 +87,57 @@ We can get a reference to a vertex of a specified ID with `graph_engine::get_ver
 
 ## Access adjacency list from SSDs
 It takes two steps to read adjacency lists from SSDs: a vertex issues read requests; the user-defined computation vertex gets notified through its `run_on_vertex()`. A vertex can read entire adjacency lists with `compute_vertex::request_vertices()`. A directed vertex can read partial adjacency lists with `compute_directed_vertex::request_partial_vertices()`. In a partial request, a directed vertex can request an in-edge list or an out-edge list or both.
+
+## Data iterators
+FlashGraph defines very useful iterators for neighbor lists and edge attributes (for graphs that contain them).
+FlashGraph implements both sequential (Java-style) iterators and traditional STL-style iterators. Java-style iterators will improve performance in sequential access tasks and can be parameterized with a `start` and `end` positions for partial edge list numeration. For both examples assume the vertex has requested it's edge list in the `run(vertex_program &prog)` method.
+
+### Java-style iterators
+The code below shows how the Java-style iterators can be used to iterate an edge list and access a data item in an attributed graph.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
+typedef safs::page_byte_array::const_iterator<edge_data_type> data_iterator;
+typedef safs::page_byte_array::seq_const_iterator<edge_count> data_seq_iterator;
+
+void nmf_vertex::run(vertex_program &prog, const page_vertex &vertex) {
+    // Iterator for neighbor IDs
+    edge_seq_iterator neigh_it = vertex.get_neigh_seq_it(IN_EDGE);
+    // Iterator for egde count (weight) attribute
+    data_seq_iterator count_it =
+        ((const page_directed_vertex&)vertex).get_data_seq_it<edge_count>(IN_EDGE);
+
+    while (neigh_it.has_next()) {
+        vertex_id_t nid = neigh_it.next();
+        edge_count e = count_it.next();
+
+        // Make use of `nid` and `e`
+        std::cout << "Neighbor = " << nid << " Edge count = " << e.get_count() << std::endl;
+    }
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+### STL-style iterators
+The code below shows how the STL-style iterators can be used to iterate an edge list and access a data item in an attributed graph.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~{.cpp}
+void nmf_vertex::run(vertex_program &prog, const page_vertex &vertex) {
+    // Iterator for neighbor IDs
+    edge_iterator neigh_it = vertex.get_neigh_begin(edge_type::OUT_EDGE);
+    edge_iterator neigh_end = vertex.get_neigh_end(edge_type::OUT_EDGE);
+
+    // Iterator for edge count (weight) attribute
+    data_iterator count_it = ((const page_directed_vertex&)vertex).get_data_begin(OUT_EDGE);
+    data_iterator count_end = ((const page_directed_vertex&)vertex).get_data_end(OUT_EDGE);
+
+    for (; neigh_it != neigh_end; ++neigh_it) {
+        vertex_id_t nid = *it;
+        ++count_it;
+        edge_count e = *count_it;
+
+        // Make use of `nid` and `e`
+        std::cout << "Neighbor = " << nid << " Edge count = " << e.get_count() << std::endl;
+    }
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Execute vertex program
 
