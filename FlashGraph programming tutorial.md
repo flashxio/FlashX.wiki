@@ -32,7 +32,8 @@ class bfs_vertex: public vertex
 
   void run(vertex_program &prog) {
     if (!has_visited) {
-      vertex_id_t id = get_id();
+      vertex_id_t id = prog.get_vertex_id(*this);
+
       // Request vertex neighbor list from SAFS
       request_vertices(&id, 1);
       set_visited = true;
