@@ -112,7 +112,8 @@ void nmf_vertex::run(vertex_program &prog, const page_vertex &vertex) {
         edge_count e = count_it.next();
 
         // Make use of `nid` and `e`
-        std::cout << "Neighbor = " << nid << " Edge count = " << e.get_count() << std::endl;
+        std::cout << "Neighbor = " << nid << " Edge count = "
+                      << e.get_count() << std::endl;
     }
 }
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -135,7 +136,8 @@ void nmf_vertex::run(vertex_program &prog, const page_vertex &vertex) {
         edge_count e = *count_it;
 
         // Make use of `nid` and `e`
-        std::cout << "Neighbor = " << nid << " Edge count = " << e.get_count() << std::endl;
+        std::cout << "Neighbor = " << nid << " Edge count = "
+                              << e.get_count() << std::endl;
     }
 }
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
