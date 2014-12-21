@@ -127,8 +127,10 @@ void nmf_vertex::run(vertex_program &prog, const page_vertex &vertex) {
     edge_iterator neigh_end = vertex.get_neigh_end(edge_type::OUT_EDGE);
 
     // Iterator for edge count (weight) attribute
-    data_iterator count_it = ((const page_directed_vertex&)vertex).get_data_begin(OUT_EDGE);
-    data_iterator count_end = ((const page_directed_vertex&)vertex).get_data_end(OUT_EDGE);
+    data_iterator count_it = 
+          ((const page_directed_vertex&)vertex).get_data_begin(OUT_EDGE);
+    data_iterator count_end = 
+             ((const page_directed_vertex&)vertex).get_data_end(OUT_EDGE);
 
     for (; neigh_it != neigh_end; ++neigh_it) {
         vertex_id_t nid = *it;
