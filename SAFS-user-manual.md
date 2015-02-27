@@ -27,7 +27,11 @@ public:
 };
 </pre>
 
+SAFS does not support directories. The function `get_all_safs_files` returns all files in SAFS.
+
+<pre>
 size_t get_all_safs_files(std::set<std::string> &files);
+</pre>
 
 ### File open
 
