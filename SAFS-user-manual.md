@@ -1,7 +1,41 @@
-SAFS is user space filesystem designed to access a large SSD array. The goal of SAFS is to maximize the I/O performance of the SSD array on a NUMA machine while still providing a filesystem interface to users. It provides basic operations on files: create, delete, read and write. A file exposed by SAFS is partitioned and each partition is stored as a physical file on an SSD. SAFSlib is a user-space C++ library that implements SAFS.
+SAFS is user space filesystem designed to access a large SSD array. The goal of SAFS is to maximize the I/O performance of the SSD array on a NUMA machine while still providing a filesystem interface to users. It provides basic operations on files: create, delete, read and write. A file exposed by SAFS is partitioned and each partition is stored as a physical file on an SSD. SAFS currently does not support directory operations. SAFSlib is a user-space C++ library that implements SAFS.
 
 # Programming interface
 
+## File operations
+
+### File metadata operations
+
+The class `safs_file` represents an SAFS file and provides a few methods for some metadata operations such as creating a file, deleting a file and renaming a file.
+
+<pre>
+class safs_file
+{
+public:
+    /* The constructor method. The file doesn't need to exist. */
+    safs_file(const RAID_config &conf, const std::string &file_name);
+    /* Test whether the SAFS file exists. */
+    bool exist() const;
+    /* Get the size of the SAFS file. */
+    ssize_t get_size() const;
+    /* Create the SAFS file with the specified size. */
+    bool create_file(size_t file_size);
+    /* Delete the SAFS file. */
+    bool delete_file();
+    /* Rename the SAFS file to a new name. */
+    bool rename(const std::string &new_name);
+};
+</pre>
+
+size_t get_all_safs_files(std::set<std::string> &files);
+
+### File open
+
+### File close
+
+### File read
+
+### File write
 ## io_interface
 `io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` **not thread-safe** for the sake of performance. An `io_interface` instance is created by [`file_io_factory`](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#creation-and-deletion-of-an-io_interface-instance).
 
