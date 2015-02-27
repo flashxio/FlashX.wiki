@@ -33,7 +33,7 @@ size_t get_all_safs_files(std::set<std::string> &files);
 
 ## File access
 
-Two classes (`file_io_factory` and `io_interface`) are used for accessing data in a file. The class `file_io_factory` creates and destroys `io_interface` objects, which provides methods to read and write a file.
+Two classes (`file_io_factory` and `io_interface`) are used for accessing data in a file. The class `file_io_factory` creates and destroys `io_interface` objects, which provides methods to read and write an SAFS file. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` **not thread-safe** for the sake of performance. 
 
 ### File open and close
 
@@ -43,22 +43,20 @@ The function `create_io_factory` creates a `file_io_factory` instance for a file
 
 Opening a file involves in two steps: invoking `create_io_factory` to create a `file_io_factory` object; invoking the `create_io` method of `file_io_factory` to create an `io_interface` object. Files are closed implicitly when the `file_io_factory` object is destroyed.
 
-### File read and write
+### Synchronous read and write
 
-`io_interface` defines the interface of accessing files in SAFS. It provides both synchronous and asynchronous programming interface. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` **not thread-safe** for the sake of performance. An `io_interface` instance is created by `file_io_factory`.
+A user can use the following method of `io_interface` to issue synchronous I/O requests. `access_method` determines whether it is a read or write request: 0 indicates read and 1 indicates write.
+<pre>
+io_status access(char *buf, off_t off, ssize_t size, int access_method)
+</pre>
 
-* int init(): initialize the instance in a thread before it is used in the thread.
-* void cleanup(): clean up the instance after we finish using it.
-* int get_file_id(): get the file identifier accessed by the instance.
-* bool support_aio(): indicate whether the instance supports asynchronous I/O interface.
+### Asynchronous read and write
 
 * void access(io_request *, int, io_status *): the interface of issuing asynchronous I/O requests.
 * void flush_requests(): an io_interface instance may choose to buffer some I/O requests for the sake of performance. This method guarantees that all buffered I/O requests are sent to I/O threads.
 * int wait4complete(int): wait for at least the specified number of I/O requests to complete.
 * int num_pending_ios() const: get the number of pending I/O requests.
 * bool set_callback(callback *): set the callback function.
-
-* io_status access(char *, off_t, ssize_t, int): the interface of issuing synchronous I/O requests.
 
 To use the asynchronous I/O interface, users issue I/O requests with the asynchronous version of the access method. If they want to get notification of completion of the I/O requests, they are required to provide a callback object, which will be invoked once a request completes. It is guaranteed that the callback object will be invoked in the same thread where the instance is associated to. The following class defines the callback interface.
 
