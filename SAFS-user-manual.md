@@ -1,25 +1,5 @@
 SAFS is user space filesystem designed to access a large SSD array. The goal of SAFS is to maximize the I/O performance of the SSD array on a NUMA machine while still providing a filesystem interface to users. It provides basic operations on files: create, delete, read and write. A file exposed by SAFS is partitioned and each partition is stored as a physical file on an SSD. SAFSlib is a user-space C++ library that implements SAFS.
 
-# Configurations
-
-## System configurations for SAFS:
-
-SAFS requires proper system configurations to get the maximal performance from an SSD array. It includes evenly distributing interrupts to all CPU cores and using the noop I/O scheduler;
-
-The following two scripts automate the process.
-* `conf/set_affinity.sh`: The script disables irqbalance and distributes IRQs (Interrupt Requests) to CPU cores evenly. It is only required when we run SAFS on a NUMA machine, and it is written for an LSI host bus adapter (HBA). For other HBAs, users need to adapt the script for their specific hardware. 
-* `conf/set_ssds.pl`: The script takes an input file that contains device files to run SAFS on. The input file has a device file on each line. The script identifies the SSDs that connect to the same HBA controller, and assigns all SSDs in the same HBA to the same NUMA node. It sets I/O request affinity for each device file to `2` to force the request completion on the requesting CPU core. It configures each device file to use the noop I/O scheduler. Then it mounts SSDs to the system, and creates conf/data_files.txt, which is used as the configuration file of the root directories by the library. In conf/data_files.txt, each line has the format: `node_id:path_to_mountpoint`.
-
-## The configurations in SAFS
-
-SAFS defines the following parameters for users to customize SAFS. When SAFS is initialized, users have the opportunity to set them.
-* `root_conf`: specify the directories on SSDs where SAFS files are stored.
-* `RAID_block_size`: defines the size of a data block on an SSD. Users can specify the size with the format x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
-* `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
-* `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
-* `num_nodes`: defines the number of NUMA nodes where the page cache is allocated. The default number is 1.
-* `virt_aio`: enable virtual AIO for debugging and performance evaluation. It is mainly used for testing when SSDs are not available. By default, it’s not enabled.
-
 # Programming interface
 
 ## io_interface
@@ -164,3 +144,24 @@ SAFS-util is a tool that helps to manage SAFS. It provides a few commands to ope
 * list: list all existing files in SAFS.
 * load: load a file from an external filesystem to a file in SAFS.
 * verify: verify the data of a file in SAFS. It’s mainly used for testing.
+
+
+# Configurations
+
+## System configurations for SAFS:
+
+SAFS requires proper system configurations to get the maximal performance from an SSD array. It includes evenly distributing interrupts to all CPU cores and using the noop I/O scheduler;
+
+The following two scripts automate the process.
+* `conf/set_affinity.sh`: The script disables irqbalance and distributes IRQs (Interrupt Requests) to CPU cores evenly. It is only required when we run SAFS on a NUMA machine, and it is written for an LSI host bus adapter (HBA). For other HBAs, users need to adapt the script for their specific hardware. 
+* `conf/set_ssds.pl`: The script takes an input file that contains device files to run SAFS on. The input file has a device file on each line. The script identifies the SSDs that connect to the same HBA controller, and assigns all SSDs in the same HBA to the same NUMA node. It sets I/O request affinity for each device file to `2` to force the request completion on the requesting CPU core. It configures each device file to use the noop I/O scheduler. Then it mounts SSDs to the system, and creates conf/data_files.txt, which is used as the configuration file of the root directories by the library. In conf/data_files.txt, each line has the format: `node_id:path_to_mountpoint`.
+
+## The configurations in SAFS
+
+SAFS defines the following parameters for users to customize SAFS. When SAFS is initialized, users have the opportunity to set them.
+* `root_conf`: specify the directories on SSDs where SAFS files are stored.
+* `RAID_block_size`: defines the size of a data block on an SSD. Users can specify the size with the format x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
+* `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
+* `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
+* `num_nodes`: defines the number of NUMA nodes where the page cache is allocated. The default number is 1.
+* `virt_aio`: enable virtual AIO for debugging and performance evaluation. It is mainly used for testing when SSDs are not available. By default, it’s not enabled.
