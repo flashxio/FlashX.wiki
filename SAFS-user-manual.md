@@ -2,9 +2,7 @@ SAFS is user space filesystem designed to access a large SSD array. The goal of 
 
 # Programming interface
 
-## File operations
-
-### File metadata operations
+## File metadata operations
 
 The class `safs_file` represents an SAFS file and provides a few methods for some metadata operations such as creating a file, deleting a file and renaming a file.
 
@@ -32,6 +30,10 @@ SAFS does not support directories. The function `get_all_safs_files` returns all
 <pre>
 size_t get_all_safs_files(std::set<std::string> &files);
 </pre>
+
+## File access
+
+Two classes are used for accessing data in a file. The class `file_io_factory`
 
 ### File open
 
