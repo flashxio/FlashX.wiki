@@ -47,7 +47,12 @@ Opening a file involves in two steps: invoking `create_io_factory` to create a `
 
 A user can use the following method of `io_interface` to issue synchronous I/O requests. `access_method` determines whether it is a read or write request: 0 indicates read and 1 indicates write.
 <pre>
-io_status access(char *buf, off_t off, ssize_t size, int access_method)
+class io_interface
+{
+public:
+    io_status access(char *buf, off_t off, ssize_t size, int access_method);
+    ...
+};
 </pre>
 
 ### Asynchronous read and write
@@ -55,16 +60,21 @@ io_status access(char *buf, off_t off, ssize_t size, int access_method)
 Users can use the following set of methods to use asynchronous I/O. First, users need to implement the `callback` interface and register it to an `io_interface` object to get notification of completion of I/O requests before issuing any I/O requests. Then, they use the asynchronous version of the `access` method to issue I/O requests. When a request completes, the `callback` is invoked. It is guaranteed that the `callback` object will be invoked in the same thread where the object is associated to. An `io_interface` instance does not limit the number of parallel I/O requests that can be issued to it. Users need to monitor and limit the number of incomplete I/O requests themselves.
 
 <pre>
-/* Issue asynchronous I/O requests. */
-void access(io_request *, int, io_status *);
-/* Flash I/O requests buffered by the io_interface instance. */
-void flush_requests();
-/* Wait for at least the specified number of I/O requests to complete. */
-int wait4complete(int);
-/* Get the number of pending I/O requests. */
-int num_pending_ios() const;
-/* set the callback function. */
-bool set_callback(callback *);
+class io_interface
+{
+public:
+    ...
+    /* Issue asynchronous I/O requests. */
+    void access(io_request *, int, io_status *);
+    /* Flash I/O requests buffered by the io_interface instance. */
+    void flush_requests();
+    /* Wait for at least the specified number of I/O requests to complete. */
+    int wait4complete(int);
+    /* Get the number of pending I/O requests. */
+    int num_pending_ios() const;
+    /* set the callback function. */
+    bool set_callback(callback *);
+};
 </pre>
 
 <pre>
