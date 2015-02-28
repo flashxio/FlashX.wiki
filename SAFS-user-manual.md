@@ -201,9 +201,11 @@ The following two scripts automate the process.
 ## The configurations in SAFS
 
 SAFS defines the following parameters for users to customize SAFS. When SAFS is initialized, users have the opportunity to set them.
-* `root_conf`: specify the directories on SSDs where SAFS files are stored.
+* `root_conf`: a config file that specifies the directories on SSDs where SAFS files are stored. The config file has a line for each directory and the format of each line is `node_id:path_of_directory`.
 * `RAID_block_size`: defines the size of a data block on an SSD. Users can specify the size with the format x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
 * `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
 * `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
 * `num_nodes`: defines the number of NUMA nodes where the page cache is allocated. The default number is 1.
 * `virt_aio`: enable virtual AIO for debugging and performance evaluation. It is mainly used for testing when SSDs are not available. By default, it’s not enabled.
+
+The config file to specify the directories for storing SAFS files 
