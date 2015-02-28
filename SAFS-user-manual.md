@@ -207,5 +207,3 @@ SAFS defines the following parameters for users to customize SAFS. When SAFS is 
 * `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
 * `num_nodes`: defines the number of NUMA nodes where the page cache is allocated. The default number is 1.
 * `virt_aio`: enable virtual AIO for debugging and performance evaluation. It is mainly used for testing when SSDs are not available. By default, it’s not enabled.
-
-The config file to specify the directories for storing SAFS files 
