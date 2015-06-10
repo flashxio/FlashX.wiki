@@ -29,18 +29,21 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 ## Examples of using FlashGraphR
 
 Users can use R to further process the results returned from FlashGraph. Here are some examples how users can process the results of the strongly connected components.
-    # Get the strongly connected components.
-    # It returns an array whose elements are the component Ids of the vertices.
-    cc <- fg.cluster(fg, "strong")
-    # Get the size of each component
-    counts <- as.data.frame(table(cc[cc >= 0]))
-    # Get the largest component ID
-    lcc.id <- as.integer(levels(counts$Var1)[which.max(counts$Freq)])
-    # Get all vertices in the largest component
-    lcc.v <- which(cc == lcc.id)
-    # Get the induced subgraph with all vertices in the largest components
-    # Right now, this function is implemented with all data in memory, so run this function with caution.
-    sub.fg <- fg.fetch.subgraph(fg, vertices=lcc.v - 1, compress=FALSE)
+
+<pre>
+# Get the strongly connected components.
+# It returns an array whose elements are the component Ids of the vertices.
+cc &lt;- fg.cluster(fg, "strong")
+# Get the size of each component
+counts &lt;- as.data.frame(table(cc[cc >= 0]))
+# Get the largest component ID
+lcc.id &lt;- as.integer(levels(counts$Var1)[which.max(counts$Freq)])
+# Get all vertices in the largest component
+lcc.v &lt;- which(cc == lcc.id)
+# Get the induced subgraph with all vertices in the largest components
+# Right now, this function is implemented with all data in memory, so run this function with caution.
+sub.fg &lt;- fg.fetch.subgraph(fg, vertices=lcc.v - 1, compress=FALSE)
+</pre>
 
 Some of the graph algorithms in FlashGraphR are implemented in R by using other graph algorithms in FlashGraphR. Below show two examples of how to use existing graph algorithms in FlashGraphR to implement other graph algorithms.
 
