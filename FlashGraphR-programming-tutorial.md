@@ -28,7 +28,7 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 
 ## Examples of using FlashGraphR
 
-Users can use R to further process the results returned from FlashGraph. Here are some examples how users can process the results of the strongly connected components.
+Users can use R to further process the results returned from FlashGraph. Here are some examples how users process the results of the strongly connected components.
 
 <pre>
 # Get the strongly connected components.
