@@ -26,6 +26,17 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 * SVD: `fg.SVD(g)`
 * spectral clustering: `fg.spectral.clusters(g, num.clusters, which="adj")`. It supports performing spectral clustering on adjacency matrix, Laplacian matrix and normalized Laplacian matrix.
 
+# Other functions
+
+* `fg.list.graphs`: list all graphs loaded to FlashGraphR.
+* `fg.exist.graph`: test if a graph has been loaded to FlashGraphR.
+* `fg.vcount`: get the number of vertices in a graph.
+* `fg.ecount`: get the number of edges in a graph.
+* `fg.in.mem`: whether a graph is stored in memory or on disks.
+* `fg.is.directed`: whether a graph is directed.
+* `fg.degree`: get the degrees of all vertices.
+* `fg.fetch.subgraph`: extract an induced subgraph.
+
 ## Examples of using FlashGraphR
 
 Users can use R to further process the results returned from FlashGraph. Here are some examples how users process the results of the strongly connected components.
@@ -84,14 +95,3 @@ Another example is to perform spectral clustering on the normalized Laplacian ma
                                  nev=num.eigen, ncv=2 * num.eigen))
     kmeans(eigen$vectors, num.clusters, algorithm="MacQueen")
 </pre>
-
-# Other functions
-
-* `fg.list.graphs`: list all graphs loaded to FlashGraphR.
-* `fg.exist.graph`: test if a graph has been loaded to FlashGraphR.
-* `fg.vcount`: get the number of vertices in a graph.
-* `fg.ecount`: get the number of edges in a graph.
-* `fg.in.mem`: whether a graph is stored in memory or on disks.
-* `fg.is.directed`: whether a graph is directed.
-* `fg.degree`: get the degrees of all vertices.
-* `fg.fetch.subgraph`: extract an induced subgraph.
