@@ -9,7 +9,7 @@ In Ubuntu, we install all tools and libraries for compiling FlashGraph as follow
 
 `sudo apt-get install libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev`
 
-In addition, users should install the following libraries to the full functionality of FlashGraph.
+In addition, users should install the following libraries to get the full functionality of FlashGraph.
 
 `sudo apt-get install libeigen3-dev libstxxl-dev zlib1g-dev`
 
