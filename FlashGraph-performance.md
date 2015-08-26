@@ -10,7 +10,6 @@ Here are some performance results comparing FlashGraph and [PowerGraph](http://g
 
 FlashGraph enables us to process very large graphs in a single machine. Here we demonstrate that FlashGraph can process a real-world [hyperlink page graph](http://webdatacommons.org/hyperlinkgraph/) (3.4B vertices and 129B edges) in a single machine. The table below show the performance of the same graph applications as above, as well as diameter estimation (DE) on the page graph.
 
-![runtime on page graph](http://www.cs.jhu.edu/~zhengda/FlashGraph/perf3.png)
 
 ## Comparison to other graph engines on large graphs
 
