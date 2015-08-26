@@ -8,7 +8,7 @@ Here are some performance results comparing FlashGraph and [PowerGraph](http://g
 
 ## FlashGraph on a billion-node graph
 
-FlashGraph enables us to process very large graphs in a single machine. Here we demonstrate that FlashGraph can process a real-world [hyperlink page graph](http://webdatacommons.org/hyperlinkgraph/) (3.4B vertices and 129B edges) in a single machine. The table below show the performance of the same graph applications as above, as well as diameter estimation (DE) on the page graph.
+FlashGraph enables us to process very large graphs in a single machine. Here we demonstrate that FlashGraph can process a real-world [hyperlink page graph](http://webdatacommons.org/hyperlinkgraph/) (3.4B vertices and 129B edges) in a single machine. The table below shows the performance of the same graph applications as above. It also includes the performance of Betweenness centrality (BC) from a single vertex.
 
 ![runtime on page graph](http://www.cs.jhu.edu/~zhengda/FlashGraph/pg-perf.png)
 
