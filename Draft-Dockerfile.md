@@ -42,6 +42,7 @@ cd /FlashGraph
 
 git checkout dev
 
+apt-get install -y libhwloc-dev
 mkdir build; cd build; cmake ../; make
 
 
