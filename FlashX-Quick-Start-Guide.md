@@ -46,7 +46,6 @@ This tool takes a configuration file, a graph file in text edge list and a user-
 For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test.txt`. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
 
 FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
-
 For example, the command below runs WCC (weakly connected components) on the wiki graph.
 
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote.adj-v4 wiki-Vote.index-v4 wcc`
