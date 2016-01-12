@@ -45,9 +45,11 @@ Generalized operators
 Generalized operators (GenOp) are the core of FlashR. There are a very small number of GenOps in FlashR. Each operator accepts a user-defined operator (UDO) or the name of a UDO to perform users' tasks. Currently, there are four GenOps, but some of them have multiple forms. There are many UDOs in FlashR such as addition and subtraction (see ?fm.basic.op for details). Below lists all GenOps currently supported by FlashR.
 
 **Inner product**: a generalized matrix multiplication. It replaces multiplication and addition in matrix multiplication with two user-defined functions, respectively. As such, we can define many operations with inner product. For example, we can use inner product to compute various pair-wise distance matrics of data points such as Euclidean distance and Hamming distance.
+```
 fm.inner.prod(fm, mat, FUN1, FUN2)
+```
 
-One example of using fm.inner.prod is to compute a pair-wise distance between every data point. fm.bo.euclidean and fm.bo.add are some UDOs written in C++. fm.bo.euclidean computes (x-y)2. fm.bo.add computes x + y.
+One example of using fm.inner.prod is to compute a pair-wise distance between every data point. `fm.bo.euclidean` and `fm.bo.add` are some UDOs written in C++. `fm.bo.euclidean` computes $$(x-y)^2$$. fm.bo.add computes x + y.
 fm.inner.prod(data, t(data), fm.bo.euclidean, fm.bo.add)
 
 **Apply**: a generalized form of element-wise operations and has multiple variants.
