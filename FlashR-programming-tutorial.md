@@ -139,7 +139,7 @@ while (converge < N) {
 
 Non-negative Matrix Factorization (NMF) factorizes a matrix to two non-negative matrices. The following code implements the algorithm described in the Lee's paper.
 The update rules described in Lee's paper are implemented as follow
-```
+```R
 den <- (t(W) %*% W) %*% H
 H <- fm.pmax2(H * t(tA %*% W), eps) / (den + eps)
 den <- W %*% (H %*% t(H))
@@ -147,7 +147,7 @@ W <- fm.pmax2(W * (A %*% t(H)), eps) / (den + eps)
 ```
 
 One of the convergence condition is ||A - WH||2. It is computationally expensive to compute the Frobenius norm of (A-WH) directly. Suppose A is a n×m matrix, W is a n×k matrix and H is a k×m matrix. The computation complexity is O(n×k×m). Therefore, instead of computing the Frobenius norm, we compute trace((A-WH)T(A-WH)) = trace(ATA) -2*trace((ATW)H)+trace((HT(WTW))H). We need to order the matrix multiplication in a certain way to reduce computation complexity. The computation complexity of (ATW)H is O(l*k), where l is the number of non-zero entries in A. The computation complexity of (HT(WTW))H is O(k2×n+k2×m).
-```
+```R
 # trace of W %*% H
 trace.MM <- function(W, H) {
  X <- W * t(H)
@@ -162,13 +162,17 @@ Fnorm <- function(A, W, H) {
 
 KMeans is another iterative algorithm that cluster data pointers. In an iteration, it has three steps and below are the steps and the corresponding FlashR code.
 Step 1: calculate distances between all data points to all cluster centers.
-`m <- fm.inner.prod(data, t(centers), fm.bo.euclidean, fm.bo.add)`
+```R
+m <- fm.inner.prod(data, t(centers), fm.bo.euclidean, fm.bo.add)
+```
 
 Step 2: find the closest cluster center for each data point.
-`parts <- fm.as.integer(fm.agg.mat(m, 1, agg.which.min) - 1)`
+```R
+parts <- fm.as.integer(fm.agg.mat(m, 1, agg.which.min) - 1)
+```
 
 Step 3: update all cluster centers.
-```
+```R
 centers <- as.matrix(fm.groupby(data, 2, parts, agg.sum))
 cnts <- fm.table(parts)
 centers <- diag(1/cnts$Freq) %*% centers
