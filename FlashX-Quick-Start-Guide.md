@@ -90,3 +90,17 @@ v4037: 13.684291
 ```
 
 ### Step 4.3 Run FlashGraph in R
+
+The other way of running graph algorithms provided by FlashGraph is to use its R interface. Here shows an example of using FlashGraph in R.
+```
+> library(FlashR)
+> fg.set.conf("flash-graph/conf/run_test.txt")
+> g <- fg.load.graph("wiki.adj", "wiki.index")
+> res <- fg.page.rank(g)
+> res <- sort(res, decreasing=FALSE, index.return=TRUE)
+> tail(res$x, n=10)
+ [1]  6.354546  6.411633  6.703026  7.396998  7.483035  7.702387  9.680690
+ [8] 10.584648 10.879063 13.640081
+> tail(res$ix, n=10)-1
+ [1] 5254 7553 4191 2237 2470 2398 2625 6634   15 4037
+```
