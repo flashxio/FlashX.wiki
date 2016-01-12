@@ -15,26 +15,34 @@ Users can download FlashX's source code from [here](https://github.com/icoming/F
 ## Step 2: Compile FlashX
 In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashX. If you have multiple processing cores you may prefer to run `make -j #procs`
 
-## Step 3: Get a graph
-Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
+## Step 3: compile and install FlashR
+
+If users don't have R installed, they can follow the instruction to install R in Ubuntu.
+
+`sudo apt-get install r-base-dev`
+
+FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs to install igraph, which installs the Rcpp package automatically. Users should install the latest R in order to install igraph. In the R environment, run
+
+`> install.packages("igraph")`
+
+In the top directory of FlashX, run ./install_FlashR.sh to install FlashR.
+
+## Step 4: Run FlashGraph in the standalone mode
+Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
+
+To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
 
 Go to the top directory of FlashX.
 
-`mkdir flash-graph/data`
-
 ` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz`
 
-## Step 4: Construct a graph
-Many graphs are stored as edge lists in human-readable text format. FlashX provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
+FlashX provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
 
 `gunzip wiki-Vote.txt.gz`
 
 `build/matrix/test/el2al conf/run_test.txt wiki-Vote.txt wiki-Vote`
 
 This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. It creates two files wiki-Vote.adj wiki-Vote.index.
-
-## Step 5: Run FlashGraph in the standalone mode.
-Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashX can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashX.
 
 FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
 
