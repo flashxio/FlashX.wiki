@@ -125,7 +125,8 @@ Some of them have slightly different interface and semantics. These slightly dif
 PageRank is the classical algorithm to rank Web pages originally used by Google search engine. PageRank is an iterative algorithm. In each iteration, the PageRank value of a vertex is updated as follow:
 PR(p_i) = \frac{1-d}{N} + d \sum_{p_j \in M(p_i)} \frac{PR (p_j)}{L(p_j)}
 As such, the PageRank algorithm is implemented as follows:
-///
+
+```R
 pr1 <- fm.rep.int(1/N, N)
 converge <- 0
 while (converge < N) {
@@ -134,7 +135,7 @@ while (converge < N) {
  converge <- sum(diff < epsilon)
  pr1 <- pr2
 }
-///
+```
 
 Non-negative Matrix Factorization (NMF) factorizes a matrix to two non-negative matrices. The following code implements the algorithm described in the Lee's paper.
 The update rules described in Lee's paper are implemented as follow
