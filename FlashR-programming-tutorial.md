@@ -11,23 +11,31 @@ Although FlashR tries to provide a familiar environment for R users, some operat
 # How to start
 
 Users can follow the instructions here to install FlashR in Ubuntu. To load FlashR to R, run
+```
 > library(FlashR)
+```
 
 # Construct FlashR vectors and matrices
 
 A set of functions generate FlashR vectors and matrices.
+```
 fm.rep.int, fm.seq.int, fm.runif
 fm.matrix
+```
 These functions interact with the filesystem.
+```
 fm.read.obj, fm.write.obj
 fm.get.matrix, fm.load.matrix
+```
 
 # Interact with native R
 
 We further provide some functions to interact with the original R system.
+```
 fm.as.vector, fm.as.matrix
 fm.is.vector, fm.is.matrix
 as.vector, as.matrix
+```
 
 # Programming interface
 
@@ -36,38 +44,42 @@ Generalized operators
 
 Generalized operators (GenOp) are the core of FlashR. There are a very small number of GenOps in FlashR. Each operator accepts a user-defined operator (UDO) or the name of a UDO to perform users' tasks. Currently, there are four GenOps, but some of them have multiple forms. There are many UDOs in FlashR such as addition and subtraction (see ?fm.basic.op for details). Below lists all GenOps currently supported by FlashR.
 
-Inner product: a generalized matrix multiplication. It replaces multiplication and addition in matrix multiplication with two user-defined functions, respectively. As such, we can define many operations with inner product. For example, we can use inner product to compute various pair-wise distance matrics of data points such as Euclidean distance and Hamming distance.
+**Inner product**: a generalized matrix multiplication. It replaces multiplication and addition in matrix multiplication with two user-defined functions, respectively. As such, we can define many operations with inner product. For example, we can use inner product to compute various pair-wise distance matrics of data points such as Euclidean distance and Hamming distance.
 fm.inner.prod(fm, mat, FUN1, FUN2)
 
 One example of using fm.inner.prod is to compute a pair-wise distance between every data point. fm.bo.euclidean and fm.bo.add are some UDOs written in C++. fm.bo.euclidean computes (x-y)2. fm.bo.add computes x + y.
 fm.inner.prod(data, t(data), fm.bo.euclidean, fm.bo.add)
 
-Apply: a generalized form of element-wise operations and has multiple variants.
-sapply:  a generalized element-wise unary operation whose UDO takes an element in a vector or a matrix at a time and outputs an element.
-mapply2: a generalized element-wise binary operation whose UDO takes an element from each vector or matrix and outputs a single element.
-fm.mapply.row and fm.mapply.col are two variants of fm.mapply2. They are similar to sweep() in R and the broadcasting mechanism in Numpy. They are equivalent to mapply2 on every row or column of the matrix (in the first argument) with the vector (in the second argument). Currently, fm.mapply.row and fm.mapply.col only accept the cases that the vector has the same length as a row or a column of the matrix.
+**Apply**: a generalized form of element-wise operations and has multiple variants.
+* sapply:  a generalized element-wise unary operation whose UDO takes an element in a vector or a matrix at a time and outputs an element.
+* mapply2: a generalized element-wise binary operation whose UDO takes an element from each vector or matrix and outputs a single element.
+* fm.mapply.row and fm.mapply.col are two variants of fm.mapply2. They are similar to sweep() in R and the broadcasting mechanism in Numpy. They are equivalent to mapply2 on every row or column of the matrix (in the first argument) with the vector (in the second argument). Currently, fm.mapply.row and fm.mapply.col only accept the cases that the vector has the same length as a row or a column of the matrix.
+```
 fm.sapply(o, FUN)
 fm.mapply2(o1, o2, FUN)
 fm.mapply.row(o1, o2, FUN)
 fm.mapply.col(o1, o2, FUN)
+```
 
 Many matrix operations in FlashR are implemented with fm.sapply and fm.mapply2.
 Example 1: compute m1 + m2
-fm.mapply2.fm(m1, m2, fm.bo.add)
+`fm.mapply2.fm(m1, m2, fm.bo.add)`
 Example 2: compute -m1
-fm.sapply(m1, fm.buo.neg)
+`fm.sapply(m1, fm.buo.neg)`
 These are some examples of using fm.sapply and fm.mapply2. Both matrix addition and matrix negation have been implemented in FlashR.
 
 Aggregation takes multiple elements and outputs a single element.
-agg_arr: aggregates over the entire vector or matrix.
-agg_mat: aggregates over each individual row or column of a matrix.
+* agg_arr: aggregates over the entire vector or matrix.
+* agg_mat: aggregates over each individual row or column of a matrix.
+```
 fm.agg(fm, FUN)
 fm.agg.mat(fm, margin, FUN)
+```
 
 Example 1: compute sum(m)
-fm.agg(x, fm.bo.add)
+`fm.agg(x, fm.bo.add)`
 Example 2: compute rowSums(m)
-fm.agg.mat(x, 1, fm.bo.add)
+`fm.agg.mat(x, 1, fm.bo.add)`
 Again, both sum() and rowSums() have been implemented in FlashR.
 
 Groupby is similar to groupby in SQL. It groups multiple elements by their values and perform some computation on the elements.
