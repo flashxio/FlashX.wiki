@@ -70,6 +70,21 @@ We need to load graph files to SAFS before we run FlashGraph. We provide a tool 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v4 wiki-Vote.index-v4`
 
 #### Step 4.2.3: Run graph algorithms
-The command below demonstrates how to run weakly connected components on wiki-Vote.
+The command below demonstrates how to run PageRank on wiki-Vote.
 
-`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 wcc`
+`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 pagerank2`
+
+The test program outputs the following results.
+> The sum of pagerank of all vertices: 3146.831787
+> v5254: 6.384571
+> v7553: 6.444084
+> v4191: 6.734981
+> v2237: 7.413904
+> v2470: 7.496633
+> v2398: 7.745999
+> v2625: 9.750073
+> v6634: 10.646951
+> v15: 10.923159
+> v4037: 13.684291
+
+### Step 4.3 Run FlashGraph in R
