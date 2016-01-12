@@ -17,16 +17,15 @@ Users can follow the instructions here to install FlashR in Ubuntu. To load Flas
 
 # Construct FlashR vectors and matrices
 
-A set of functions generate FlashR vectors and matrices.
-```
-fm.rep.int, fm.seq.int, fm.runif
-fm.matrix
-```
-These functions interact with the filesystem.
-```
-fm.read.obj, fm.write.obj
-fm.get.matrix, fm.load.matrix
-```
+FlashR provides a set of functions to generate FlashR vectors and matrices. These functions have very similar interface as the R counterparts that generate vectors and matrices.
+* `fm.rep.int`: Create a vector with replicated elements.
+* `fm.seq.int`: Create a vector with a sequence of numbers.
+* `fm.runif`: Create a vector with uniformly random numbers.
+* `fm.matrix`: Create a matrix from a FlashR vector.
+
+FlashR also provides functions to access vectors and matrices from the filesystem.
+* `fm.read.obj`: Read a FlashR object (vector/matrix) from a Linux file.
+* `fm.write.obj`: Write a FlashR object (vector/matrix) to a Linux file.
 
 # Interact with native R
 
