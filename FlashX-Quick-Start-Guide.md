@@ -1,44 +1,40 @@
-Although FlashGraph is designed to run on top of a high-speed SSD array, it can also run on magnetic disks and completely in memory. Intuitively, FlashGraph runs slower on magnetic disks than on SSDs. The guide below walks you through the steps to run FlashGraph on a magnetic disk and completely in memory for small graphs. In the following steps, we denote the top FlashGraph directory as `FG_TOP` and we assume we are in the top directory throughout this guide. The steps have been tested in Ubuntu 12.04 and Ubuntu 14.04.
+Although FlashX is designed to run on top of a high-speed SSD array, it can also run on magnetic disks and completely in memory. Intuitively, FlashX runs slower on magnetic disks than on SSDs. The guide below walks you through the steps to run FlashX on a magnetic disk and completely in memory for small graphs. In the following steps, we denote the top FlashX directory as `FG_TOP` and we assume we are in the top directory throughout this guide. The steps have been tested in Ubuntu 12.04 and Ubuntu 14.04.
 
 ## Step 0: Library dependency
-FlashGraph requires the following libraries: `libpthread, libaio, libnuma, librt, Eigen3, boost`.
-Users need to install these libraries before compiling the code of FlashGraph.
-In Ubuntu, we install all tools and libraries for compiling FlashGraph as follows:
+FlashX requires the following libraries: `libpthread, libaio, libnuma, librt, boost`.
+Users need to install these libraries before compiling the code of FlashX.
+In Ubuntu, we install all tools and libraries for compiling FlashX as follows:
 
 `sudo apt-get install -y git cmake g++`
 
-`sudo apt-get install -y libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev libhwloc-dev `
+`sudo apt-get install -y libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev libhwloc-dev libatlas-base-dev zlib1g-dev`
 
-In addition, users should install the following libraries to get the full functionality of FlashGraph.
+## Step 1: Get FlashX's source code
+Users can download FlashX's source code from [here](https://github.com/icoming/FlashX/releases) or clone it from the [github](https://github.com/icoming/FlashX.git) repository.
 
-`sudo apt-get install -y libeigen3-dev libstxxl-dev zlib1g-dev cblas.h`
-
-## Step 1: Get FlashGraph's source code
-Users can download FlashGraph's source code from [here](https://github.com/icoming/FlashGraph/releases) or clone it from the [github](https://github.com/icoming/FlashGraph.git) repository.
-
-## Step 2: Compile FlashGraph
-In the top directory of FlashGraph, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashGraph. If you have multiple processing cores you may prefer to run `make -j #procs`
+## Step 2: Compile FlashX
+In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashX. If you have multiple processing cores you may prefer to run `make -j #procs`
 
 ## Step 3: Get a graph
 Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
 
-Go to the top directory of FlashGraph.
+Go to the top directory of FlashX.
 
 `mkdir flash-graph/data`
 
 ` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz`
 
 ## Step 4: Construct a graph
-Many graphs are stored as edge lists in human-readable text format. FlashGraph provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
+Many graphs are stored as edge lists in human-readable text format. FlashX provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
 
 `gunzip wiki-Vote.txt.gz`
 
-`build/flash-graph/tools/el2al -w wiki-Vote.adj wiki-Vote.index wiki-Vote.txt`
+`build/matrix/test/el2al conf/run_test.txt wiki-Vote.txt wiki-Vote`
 
-It creates two files wiki-Vote.adj-v4 wiki-Vote.index-v4. **Note:** `el2al` automatically appends "-v4" to the file name specified by users. More details on el2al can be find [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#generate-graph-files).
+This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. It creates two files wiki-Vote.adj wiki-Vote.index.
 
 ## Step 5: Run FlashGraph in the standalone mode.
-Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
+Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashX can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashX.
 
 FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
 
