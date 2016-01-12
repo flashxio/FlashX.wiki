@@ -109,7 +109,7 @@ The other way of running graph algorithms provided by FlashGraph is to use its R
 
 # Run FlashEigen in R
 
-One way of running FlashEigen is to run it in R. `fm.eigen` is the R wrapper for the eigensolver, which is designed to have a very similar interface to arpack in iGraph. Below shows an example of using fm.eigen to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
+One way of running FlashEigen is to run it in R. `fm.eigen` is the R wrapper for the eigensolver, which is designed to have a very similar interface to ARPACK in iGraph. Below shows an example of using `fm.eigen` to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
 ```
 > library(FlashR)
 > fg.set.conf("matrix/conf/run_test.txt")
