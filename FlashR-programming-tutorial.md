@@ -18,10 +18,10 @@ Users can follow the instructions here to install FlashR in Ubuntu. To load Flas
 # Construct FlashR vectors and matrices
 
 FlashR provides a set of functions to generate FlashR vectors and matrices. These functions have very similar interface as the R counterparts that generate vectors and matrices.
-* `fm.rep.int`: Create a vector with replicated elements.
-* `fm.seq.int`: Create a vector with a sequence of numbers.
-* `fm.runif`: Create a vector with uniformly random numbers.
-* `fm.matrix`: Create a matrix from a FlashR vector.
+* `fm.rep.int`: Create a vector with replicated elements. e.g., `fm.rep.int(1, 10)` creates a FlashR vector with 10 elements and each element is 1.
+* `fm.seq.int`: Create a vector with a sequence of numbers. e.g., `fm.seq.int(1, 10, 1)` creates a FlashR vector with a sequence of numbers between [1:10].
+* `fm.runif`: Create a vector with uniformly random numbers. e.g., `fm.runif(10, 0, 1)` creates a FlashR vector with 10 uniformly random values between 0 and 1.
+* `fm.matrix`: Create a matrix from a FlashR vector. e.g., `fm.matrix(vec, 10, 2)` creates a 10x2 FlashR matrix from a FlashR vector.
 
 FlashR also provides functions to access vectors and matrices from the filesystem.
 * `fm.read.obj`: Read a FlashR object (vector/matrix) from a Linux file.
@@ -36,15 +36,15 @@ FlashR also provides functions to interact with the original R system.
 * `as.matrix`: convert a FlashR matrix to a R matrix.
 
 FlashR has the following functions for users to test if an object is a FlashR vector or matrix.
-* `fm.is.vector`
-* `fm.is.matrix`
+* `fm.is.vector`: test if an object is a FlashR vector.
+* `fm.is.matrix`: test if an object is a FlashR matrix.
 
 # Programming interface
 
 FlashR has two sets of programming API. It provides users a set of generalized operators, with which users can implement varieties of data mining and machine learning algorithms. On top of them, FlashR implements many commonly used "small" R functions with the generalized operators to mimic the original R programming environment.
 Generalized operators
 
-Generalized operators (GenOp) are the core of FlashR. There are a very small number of GenOps in FlashR. Each operator accepts a user-defined operator (UDO) or the name of a UDO to perform users' tasks. Currently, there are four GenOps, but some of them have multiple forms. There are many UDOs in FlashR such as addition and subtraction (see ?fm.basic.op for details). Below lists all GenOps currently supported by FlashR.
+Generalized operators (GenOp) are the core of FlashR. There are a very small number of GenOps in FlashR. Each operator accepts a user-defined operator (UDO) or the name of a UDO to perform users' tasks. Currently, there are four GenOps, but some of them have multiple forms. There are many UDOs in FlashR such as addition and subtraction (see `?fm.basic.op` for details). Below lists all GenOps currently supported by FlashR.
 
 **Inner product**: a generalized matrix multiplication. It replaces multiplication and addition in matrix multiplication with two user-defined functions, respectively. As such, we can define many operations with inner product. For example, we can use inner product to compute various pair-wise distance matrics of data points such as Euclidean distance and Hamming distance.
 ```
