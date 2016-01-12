@@ -75,8 +75,8 @@ The command below demonstrates how to run PageRank on wiki-Vote.
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 pagerank2`
 
 The test program outputs the following results.
-> The sum of pagerank of all vertices: 3146.831787
-
+> `The sum of pagerank of all vertices:`
+> 3146.831787
 > v5254: 6.384571
 > v7553: 6.444084
 > v4191: 6.734981
