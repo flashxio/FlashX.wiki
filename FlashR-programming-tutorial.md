@@ -139,7 +139,7 @@ while (converge < N) {
 
 Non-negative Matrix Factorization (NMF) factorizes a matrix to two non-negative matrices. The following code implements the algorithm described in the Lee's paper.
 The update rules described in Lee's paper are implemented as follow
-///
+```
 den <- (t(W) %*% W) %*% H
 H <- fm.pmax2(H * t(tA %*% W), eps) / (den + eps)
 den <- W %*% (H %*% t(H))
