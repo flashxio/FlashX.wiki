@@ -29,12 +29,15 @@ FlashR also provides functions to access vectors and matrices from the filesyste
 
 # Interact with native R
 
-We further provide some functions to interact with the original R system.
-```
-fm.as.vector, fm.as.matrix
-fm.is.vector, fm.is.matrix
-as.vector, as.matrix
-```
+FlashR also provides functions to interact with the original R system.
+* `fm.as.vector`: convert an R vector to a FlashR vector.
+* `fm.as.matrix`: convert an R matrix to a FlashR matrix.
+* `as.vector`: convert a FlashR vector to a R vector.
+* `as.matrix`: convert a FlashR matrix to a R matrix.
+
+FlashR has the following functions for users to test if an object is a FlashR vector or matrix.
+* `fm.is.vector`
+* `fm.is.matrix`
 
 # Programming interface
 
