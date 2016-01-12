@@ -49,13 +49,13 @@ Generalized operators (GenOp) are the core of FlashR. There are a very small num
 fm.inner.prod(fm, mat, FUN1, FUN2)
 ```
 
-One example of using fm.inner.prod is to compute a pair-wise distance between every data point. `fm.bo.euclidean` and `fm.bo.add` are some UDOs written in C++. `fm.bo.euclidean` computes $$(x-y)^2$$. fm.bo.add computes x + y.
-fm.inner.prod(data, t(data), fm.bo.euclidean, fm.bo.add)
+One example of using `fm.inner.prod` is to compute a pair-wise distance between every data point. `fm.bo.euclidean` and `fm.bo.add` are some UDOs written in C++. `fm.bo.euclidean` computes `(x-y)*(x-y)`. `fm.bo.add` computes `x + y`.
+`fm.inner.prod(data, t(data), fm.bo.euclidean, fm.bo.add)`
 
 **Apply**: a generalized form of element-wise operations and has multiple variants.
-* sapply:  a generalized element-wise unary operation whose UDO takes an element in a vector or a matrix at a time and outputs an element.
-* mapply2: a generalized element-wise binary operation whose UDO takes an element from each vector or matrix and outputs a single element.
-* fm.mapply.row and fm.mapply.col are two variants of fm.mapply2. They are similar to sweep() in R and the broadcasting mechanism in Numpy. They are equivalent to mapply2 on every row or column of the matrix (in the first argument) with the vector (in the second argument). Currently, fm.mapply.row and fm.mapply.col only accept the cases that the vector has the same length as a row or a column of the matrix.
+* `fm.sapply`:  a generalized element-wise unary operation whose UDO takes an element in a vector or a matrix at a time and outputs an element.
+* `fm.mapply2`: a generalized element-wise binary operation whose UDO takes an element from each vector or matrix and outputs a single element.
+* `fm.mapply.row` and `fm.mapply.col` are two variants of `fm.mapply2`. They are similar to `sweep()` in R and the broadcasting mechanism in Numpy. They are equivalent to mapply2 on every row or column of the matrix (in the first argument) with the vector (in the second argument). Currently, `fm.mapply.row` and `fm.mapply.col` only accept the cases that the vector has the same length as a row or a column of the matrix.
 ```
 fm.sapply(o, FUN)
 fm.mapply2(o1, o2, FUN)
@@ -63,16 +63,18 @@ fm.mapply.row(o1, o2, FUN)
 fm.mapply.col(o1, o2, FUN)
 ```
 
-Many matrix operations in FlashR are implemented with fm.sapply and fm.mapply2.
+Many matrix operations in FlashR are implemented with `fm.sapply` and `fm.mapply2`.
 Example 1: compute m1 + m2
 `fm.mapply2.fm(m1, m2, fm.bo.add)`
+
 Example 2: compute -m1
 `fm.sapply(m1, fm.buo.neg)`
-These are some examples of using fm.sapply and fm.mapply2. Both matrix addition and matrix negation have been implemented in FlashR.
+
+These are some examples of using `fm.sapply` and `fm.mapply2`. Both matrix addition and matrix negation have been implemented in FlashR.
 
 Aggregation takes multiple elements and outputs a single element.
-* agg_arr: aggregates over the entire vector or matrix.
-* agg_mat: aggregates over each individual row or column of a matrix.
+* `fm.agg`: aggregates over the entire vector or matrix.
+* `fm.agg.mat`: aggregates over each individual row or column of a matrix.
 ```
 fm.agg(fm, FUN)
 fm.agg.mat(fm, margin, FUN)
@@ -80,15 +82,19 @@ fm.agg.mat(fm, margin, FUN)
 
 Example 1: compute sum(m)
 `fm.agg(x, fm.bo.add)`
+
 Example 2: compute rowSums(m)
 `fm.agg.mat(x, 1, fm.bo.add)`
-Again, both sum() and rowSums() have been implemented in FlashR.
+
+Again, both `sum()` and `rowSums()` have been implemented in FlashR.
 
 Groupby is similar to groupby in SQL. It groups multiple elements by their values and perform some computation on the elements.
-groupby:  groups elements by their values in a vector and invokes UDO on the elements associated with the same value
-groupby_mat: takes a matrix and a vector of categorical values, groups rows/columns of the matrix based on the corresponding categorical value and runs UDO on the rows/columns with the same categorical value.
+`fm.sgroupby`:  groups elements by their values in a vector and invokes UDO on the elements associated with the same value
+`fm.groupby`: takes a matrix and a vector of categorical values, groups rows/columns of the matrix based on the corresponding categorical value and runs UDO on the rows/columns with the same categorical value.
+```
 fm.sgroupby(o, FUN)
 fm.groupby(fm, margin, factor, FUN)
+```
 The function passed to a groupby function can be a UDO or an aggregation operator. The current implementation only supports aggregation over the elements in the same group.
 
 In practice, groupby requires an aggregation operation over some of the original elements in a group and combine operation over the aggregation results. The reason is that groupby runs in parallel and each time it can only aggregate over some of the elements in a group. Essentially, the combine operation is an aggregation. Usually, it is sufficient to pass a UDO to a groupby function because a UDO can work as both aggregation and combine. In some cases, however, we need these operations to be different. As such, users can pass an aggregation operator to groupby. A user can create an aggregation operator themselves by calling fm.create.agg.op() and specify two UDOs for the aggregation and combine operation.
@@ -99,23 +105,27 @@ fm.create.agg.op(agg, combine, name)
 FlashR provides many "small" R functions to mimic the R programming environment. Although we have a goal of having these functions as similar as possible to the original R functions, we do not provide 100% compatibility with the original R version for some functions. Overall, we try to provide similarity under the condition of not sacrificing performance. Below shows a list of "small" R functions currently supported by FlashR. In the future, more functions will be provided.
 
 The following functions have exactly the same interface as the original R function.
-dim, nrow, ncol, length, typeof, t
-abs, sqrt, ceiling, floor, round, log, log2, log10, exp
+* dim, nrow, ncol, length, typeof, t
+* abs, sqrt, ceiling, floor, round, log, log2, log10, exp
+
 The following functions have exactly the same interface as the original R functions. When they are applied to a matrix and a vector, it requires the vector has the same length as the columns in the matrix.
-+, -, *, /, %*%
-==, !=, >, >=, <, <=, !
+* +, -, *, /, %*%
+* ==, !=, >, >=, <, <=, !
+
 The following functions have exactly the same interface as the original R functions, but currently we don't support some functionality such as removing missing values.
-sum, min, max, mean, sd, pmin, pmax
-rowSums, colSums, rowMeans, colMeans
+* sum, min, max, mean, sd, pmin, pmax
+* rowSums, colSums, rowMeans, colMeans
+
 Some of them have slightly different interface and semantics. These slightly different functions always start with "fm." to indicate that they are actually FlashR functions. In the future, we will provide implementations with exactly the same interface and semantics as the original R functions.
-fm.table
-fm.as.integer, fm.as.numeric
+* fm.table
+* fm.as.integer, fm.as.numeric
 
 # Some examples of using FlashR
 
 PageRank is the classical algorithm to rank Web pages originally used by Google search engine. PageRank is an iterative algorithm. In each iteration, the PageRank value of a vertex is updated as follow:
 PR(p_i) = \frac{1-d}{N} + d \sum_{p_j \in M(p_i)} \frac{PR (p_j)}{L(p_j)}
 As such, the PageRank algorithm is implemented as follows:
+///R
 pr1 <- fm.rep.int(1/N, N)
 converge <- 0
 while (converge < N) {
@@ -124,6 +134,7 @@ while (converge < N) {
  converge <- sum(diff < epsilon)
  pr1 <- pr2
 }
+///
 
 Non-negative Matrix Factorization (NMF) factorizes a matrix to two non-negative matrices. The following code implements the algorithm described in the Lee's paper.
 The update rules described in Lee's paper are implemented as follow
