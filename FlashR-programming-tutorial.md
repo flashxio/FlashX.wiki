@@ -125,7 +125,7 @@ Some of them have slightly different interface and semantics. These slightly dif
 PageRank is the classical algorithm to rank Web pages originally used by Google search engine. PageRank is an iterative algorithm. In each iteration, the PageRank value of a vertex is updated as follow:
 PR(p_i) = \frac{1-d}{N} + d \sum_{p_j \in M(p_i)} \frac{PR (p_j)}{L(p_j)}
 As such, the PageRank algorithm is implemented as follows:
-///R
+///
 pr1 <- fm.rep.int(1/N, N)
 converge <- 0
 while (converge < N) {
@@ -138,12 +138,15 @@ while (converge < N) {
 
 Non-negative Matrix Factorization (NMF) factorizes a matrix to two non-negative matrices. The following code implements the algorithm described in the Lee's paper.
 The update rules described in Lee's paper are implemented as follow
+///
 den <- (t(W) %*% W) %*% H
 H <- fm.pmax2(H * t(tA %*% W), eps) / (den + eps)
 den <- W %*% (H %*% t(H))
 W <- fm.pmax2(W * (A %*% t(H)), eps) / (den + eps)
+```
 
 One of the convergence condition is ||A - WH||2. It is computationally expensive to compute the Frobenius norm of (A-WH) directly. Suppose A is a n×m matrix, W is a n×k matrix and H is a k×m matrix. The computation complexity is O(n×k×m). Therefore, instead of computing the Frobenius norm, we compute trace((A-WH)T(A-WH)) = trace(ATA) -2*trace((ATW)H)+trace((HT(WTW))H). We need to order the matrix multiplication in a certain way to reduce computation complexity. The computation complexity of (ATW)H is O(l*k), where l is the number of non-zero entries in A. The computation complexity of (HT(WTW))H is O(k2×n+k2×m).
+```
 # trace of W %*% H
 trace.MM <- function(W, H) {
  X <- W * t(H)
@@ -154,17 +157,23 @@ trace.MM <- function(W, H) {
 Fnorm <- function(A, W, H) {
  sum(A*A) - 2 * trace.MM(t(A) %*% W, H) + trace.MM(t(H) %*% (t(W) %*% W), H)
 }
+```
 
 KMeans is another iterative algorithm that cluster data pointers. In an iteration, it has three steps and below are the steps and the corresponding FlashR code.
 Step 1: calculate distances between all data points to all cluster centers.
-m <- fm.inner.prod(data, t(centers), fm.bo.euclidean, fm.bo.add)
+`m <- fm.inner.prod(data, t(centers), fm.bo.euclidean, fm.bo.add)`
+
 Step 2: find the closest cluster center for each data point.
-parts <- fm.as.integer(fm.agg.mat(m, 1, agg.which.min) - 1)
+`parts <- fm.as.integer(fm.agg.mat(m, 1, agg.which.min) - 1)`
+
 Step 3: update all cluster centers.
+```
 centers <- as.matrix(fm.groupby(data, 2, parts, agg.sum))
 cnts <- fm.table(parts)
 centers <- diag(1/cnts$Freq) %*% centers
-Requirements for FlashR users
+```
+
+# Requirements for FlashR users
 
 There are two requirements for FlashR users to get the best performance out of FlashR:
 Array-oriented programming
