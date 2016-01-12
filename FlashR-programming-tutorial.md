@@ -7,11 +7,13 @@ FlashR is designed with goals in four aspects:
 * Productivity: the same productivity as R.
 
 Although FlashR tries to provide a familiar environment for R users, some operations in the traditional R are not supported in FlashR. The biggest difference is that FlashR does not allow users to modify individual elements in a vector or a matrix. FlashR intentionally chooses so for the sake of performance. FlashR stores vectors and matrices on SSDs. Modifying individual elements results in read-modify-write to SSDs, which causes many small random I/O. It causes efficiency issues and these operations are harmful to SSDs. By forbidding modifying individual elements, FlashR advocates array-oriented programming to achieve superior efficiency.
-How to start
+
+# How to start
 
 Users can follow the instructions here to install FlashR in Ubuntu. To load FlashR to R, run
 > library(FlashR)
-Construct FlashR vectors and matrices
+
+# Construct FlashR vectors and matrices
 
 A set of functions generate FlashR vectors and matrices.
 fm.rep.int, fm.seq.int, fm.runif
@@ -20,14 +22,14 @@ These functions interact with the filesystem.
 fm.read.obj, fm.write.obj
 fm.get.matrix, fm.load.matrix
 
-Interact with native R
+# Interact with native R
 
 We further provide some functions to interact with the original R system.
 fm.as.vector, fm.as.matrix
 fm.is.vector, fm.is.matrix
 as.vector, as.matrix
 
-Programming interface
+# Programming interface
 
 FlashR has two sets of programming API. It provides users a set of generalized operators, with which users can implement varieties of data mining and machine learning algorithms. On top of them, FlashR implements many commonly used "small" R functions with the generalized operators to mimic the original R programming environment.
 Generalized operators
@@ -77,7 +79,8 @@ The function passed to a groupby function can be a UDO or an aggregation operato
 
 In practice, groupby requires an aggregation operation over some of the original elements in a group and combine operation over the aggregation results. The reason is that groupby runs in parallel and each time it can only aggregate over some of the elements in a group. Essentially, the combine operation is an aggregation. Usually, it is sufficient to pass a UDO to a groupby function because a UDO can work as both aggregation and combine. In some cases, however, we need these operations to be different. As such, users can pass an aggregation operator to groupby. A user can create an aggregation operator themselves by calling fm.create.agg.op() and specify two UDOs for the aggregation and combine operation.
 fm.create.agg.op(agg, combine, name)
-"Small" R functions
+
+# "Small" R functions
 
 FlashR provides many "small" R functions to mimic the R programming environment. Although we have a goal of having these functions as similar as possible to the original R functions, we do not provide 100% compatibility with the original R version for some functions. Overall, we try to provide similarity under the condition of not sacrificing performance. Below shows a list of "small" R functions currently supported by FlashR. In the future, more functions will be provided.
 
@@ -93,7 +96,8 @@ rowSums, colSums, rowMeans, colMeans
 Some of them have slightly different interface and semantics. These slightly different functions always start with "fm." to indicate that they are actually FlashR functions. In the future, we will provide implementations with exactly the same interface and semantics as the original R functions.
 fm.table
 fm.as.integer, fm.as.numeric
-Some examples of using FlashR
+
+# Some examples of using FlashR
 
 PageRank is the classical algorithm to rank Web pages originally used by Google search engine. PageRank is an iterative algorithm. In each iteration, the PageRank value of a vertex is updated as follow:
 PR(p_i) = \frac{1-d}{N} + d \sum_{p_j \in M(p_i)} \frac{PR (p_j)}{L(p_j)}
