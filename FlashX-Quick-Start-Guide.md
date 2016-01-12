@@ -1,5 +1,7 @@
 Although FlashX is designed to run on top of a high-speed SSD array, it can also run on magnetic disks and completely in memory. Intuitively, FlashX runs slower on magnetic disks than on SSDs. The guide below walks you through the steps to run FlashX on a magnetic disk and completely in memory for small graphs. In the following steps, we denote the top FlashX directory as `FG_TOP` and we assume we are in the top directory throughout this guide. The steps have been tested in Ubuntu 12.04 and Ubuntu 14.04.
 
+# Install FlashX
+
 ## Step 0: Library dependency
 FlashX requires the following libraries: `libpthread, libaio, libnuma, librt, boost`.
 Users need to install these libraries before compiling the code of FlashX.
@@ -27,7 +29,7 @@ FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs
 
 In the top directory of FlashX, run ./install_FlashR.sh to install FlashR.
 
-## Step 4: Run FlashGraph
+# Run FlashGraph
 To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
 
 Go to the top directory of FlashX.
@@ -43,7 +45,7 @@ FlashX provides a tool `el2al` to convert an edge list file in text format to th
 This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. It creates two files wiki-Vote.adj wiki-Vote.index.
 For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test.txt`. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
 
-### Step 4.1 Run FlashGraph in the standalone mode
+## Run FlashGraph in the standalone mode
 Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
 
 FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
@@ -51,10 +53,10 @@ For example, the command below runs WCC (weakly connected components) on the wik
 
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote.adj wiki-Vote.index wcc`
 
-### Step 4.2: Run FlashGraph with SAFS.
+## Run FlashGraph with SAFS.
 FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. When running FlashGraph with SAFS, we get the full power of FlashGraph. It requires us to configure SAFS properly.
 
-#### Step 4.2.1: Configure SAFS
+### Step 1: Configure SAFS
 It is fairly simple to configure SAFS for an SSD array in an SMP machine. Users only need to mount the SSDs and specify the paths to the mount points. SAFS also provides a script to automate the process. It becomes more complex to configure SAFS for an SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. We refer users to [SAFS configurations](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#system-configurations-for-safs) for more details.
 
 To run SAFS, users need to provide a data config file that indicates the paths of the directories where SAFS files are stored. Users need to set up the SAFS parameter `root_conf` to specify the data config file.
@@ -62,14 +64,14 @@ To run SAFS, users need to provide a data config file that indicates the paths o
 To run FlashGraph with SAFS, we need to specify `root_conf` in the FlashGraph configuration file.
 For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_files.txt` in `flash-graph/conf/`. `data_files.txt` specifies the directory where SAFS files are stored. Replace `FG_TOP` in the two configuration files with the location of the top directory of FlashGraph.
 
-#### Step 4.2.2: Load graph files to SAFS
+### Step 2: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-v4 wiki-Vote.adj-v4`
 
 `build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index-v4 wiki-Vote.index-v4`
 
-#### Step 4.2.3: Run graph algorithms
+### Step 3: Run graph algorithms
 The command below demonstrates how to run PageRank on wiki-Vote.
 
 `build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote-v4 wiki-Vote-index-v4 pagerank2`
@@ -89,7 +91,7 @@ v15: 10.923159
 v4037: 13.684291
 ```
 
-### Step 4.3 Run FlashGraph in R
+## Run FlashGraph in R
 
 The other way of running graph algorithms provided by FlashGraph is to use its R interface. Here shows an example of using FlashGraph in R.
 ```
@@ -103,4 +105,17 @@ The other way of running graph algorithms provided by FlashGraph is to use its R
  [8] 10.584648 10.879063 13.640081
 > tail(res$ix, n=10)-1
  [1] 5254 7553 4191 2237 2470 2398 2625 6634   15 4037
+```
+
+# Run FlashEigen in R
+
+One way of running FlashEigen is to run it in R. `fm.eigen` is the R wrapper for the eigensolver, which is designed to have a very similar interface to arpack in iGraph. Below shows an example of using fm.eigen to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
+```
+> library(FlashR)
+> fg.set.conf("matrix/conf/run_test.txt")
+> m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
+> multiply <- function(x, extra) t(m) %*% (m %*% x)
+> res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=2))
+> res$vals
+[1] 10647.683  4489.172
 ```
