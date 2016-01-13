@@ -127,9 +127,23 @@ v15: 10.923159
 v4037: 13.684291
 ```
 
-## Run FlashGraph in R
+# Run FlashR
+FlashR contains functions that call graph algorithms in FlashGraph, the eigensolvers in FlashEigen and matrix operations in FlashMatrix.
 
-The other way of running graph algorithms provided by FlashGraph is to use its R interface. Here shows an example of using FlashGraph in R.
+## Configure FlashR
+FlashR uses the same configuration file as FlashGraph. Both FlashGraph and FlashMatrix provides a default configuration file: `flash-graph/conf/run_test.txt` and `matrix/conf/run_test.txt`.
+
+The important parameters that users need to configure for a specific machine are:
+* `num_nodes`: the number of NUMA nodes that FlashR can run on.
+* `threads`: the number of threads that FlashR uses.
+* `root_conf`: the data config file as explained above.
+In addition, users also need to specify the following parameters for FlashGraph.
+* `cache_size`: the page cache size in SAFS.
+* `num_io_threads`: the number of I/O threads per NUMA node.
+
+## Run FlashGraph in FlashR
+
+Users can run graph algorithms provided by FlashGraph in FlashR. Here shows an example of running PageRank.
 ```
 > library(FlashR)
 > fg.set.conf("flash-graph/conf/run_test.txt")
