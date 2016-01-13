@@ -19,7 +19,7 @@ In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to 
 
 ## Step 3: compile and install FlashR
 
-If users don't have R installed, they can follow the instruction to install R in Ubuntu.
+If users don't have R installed, they can follow the [instruction](https://cran.r-project.org/bin/linux/ubuntu/README) to install R in Ubuntu.
 
 `sudo apt-get install r-base-dev`
 
