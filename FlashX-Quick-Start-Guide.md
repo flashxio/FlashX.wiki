@@ -43,7 +43,7 @@ cmake \
 Make the script executable.
 `chmod u+x do-configure`
 
-1. Create a directory named `build` in the top directory and compile the Trilinos source code in the build directory.
+Create a directory named `build` in the top directory and compile the Trilinos source code in the build directory.
 ```
 mkdir build
 cd build/
@@ -65,7 +65,7 @@ FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs
 
 `> install.packages("igraph")`
 
-In the top directory of FlashX, run ./install_FlashR.sh to install FlashR.
+In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR without FlashEigen or run `` to install FlashR with FlashEigen.
 
 # Run FlashGraph
 To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
