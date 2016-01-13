@@ -3,7 +3,7 @@ Although FlashX is designed to run on top of a high-speed SSD array, it can also
 # Install FlashX
 
 ## Step 0: Library dependency
-FlashX requires the following libraries: `libpthread, libaio, libnuma, librt, boost`.
+FlashX requires the following libraries: `libpthread, libaio, libnuma, librt, boost, libhwloc, BLAS, zlib`.
 Users need to install these libraries before compiling the code of FlashX.
 In Ubuntu, we install all tools and libraries for compiling FlashX as follows:
 ```
