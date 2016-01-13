@@ -6,10 +6,10 @@ Although FlashX is designed to run on top of a high-speed SSD array, it can also
 FlashX requires the following libraries: `libpthread, libaio, libnuma, librt, boost`.
 Users need to install these libraries before compiling the code of FlashX.
 In Ubuntu, we install all tools and libraries for compiling FlashX as follows:
-
-`sudo apt-get install -y git cmake g++`
-
-`sudo apt-get install -y libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev libhwloc-dev libatlas-base-dev zlib1g-dev`
+```
+sudo apt-get install -y git cmake g++
+sudo apt-get install -y libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev libhwloc-dev libatlas-base-dev zlib1g-dev
+```
 
 ## Step 1: Get FlashX's source code
 Users can download FlashX's source code from [here](https://github.com/icoming/FlashX/releases) or clone it from the [github](https://github.com/icoming/FlashX.git) repository.
@@ -37,10 +37,10 @@ Go to the top directory of FlashX.
 ` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz`
 
 FlashX provides a tool `el2al` to convert an edge list file in text format to the graph format supported by FlashGraph.
-
-`gunzip wiki-Vote.txt.gz`
-
-`build/matrix/test/el2al conf/run_test.txt wiki-Vote.txt wiki-Vote`
+```
+gunzip wiki-Vote.txt.gz
+build/matrix/test/el2al conf/run_test.txt wiki-Vote.txt wiki-Vote
+```
 
 This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. It creates two files wiki-Vote.adj wiki-Vote.index.
 For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test.txt`. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
@@ -66,18 +66,16 @@ For the purpose of demonstration, FlashGraph provides `run_test.txt` and `data_f
 
 ### Step 2: Load graph files to SAFS
 We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
-
-`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote wiki-Vote.adj`
-
-`build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index wiki-Vote.index`
+```
+build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote wiki-Vote.adj
+build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote-index wiki-Vote.index
+```
 
 ### Step 3: Run graph algorithms
 The command below demonstrates how to run PageRank on wiki-Vote.
-
-`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote wiki-Vote-index pagerank2`
-
-The test program outputs the following results.
 ```
+build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote wiki-Vote-index pagerank2
+...
 The sum of pagerank of all vertices: 3146.831787
 v5254: 6.384571
 v7553: 6.444084
