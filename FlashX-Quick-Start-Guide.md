@@ -17,7 +17,7 @@ Users can download FlashX's source code from [here](https://github.com/icoming/F
 ## Step 2: Compile FlashX
 In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashX. If you have multiple processing cores you may prefer to run `make -j #procs`
 
-By default, FlashEigen is disabled because it requires users to install Trilinos in advance. FlashEigen was designed to compute eigenvalues of a graph with hundreds of millions of vertices or even billions of vertices. For smaller graphs, we can use [FlashR with ARPACK](https://github.com/icoming/FlashX/wiki/Use-FlashR-with-ARPACK) to compute eigenvalues of graphs of multiple million vertices. As such, users who don't need to compute eigenvalues of very large graphs can skip Step 2.1.
+By default, FlashEigen is disabled because it requires users to install Trilinos in advance. FlashEigen was designed to compute eigenvalues of a graph with hundreds of millions of vertices or even billions of vertices. For smaller graphs, we can use [FlashR with ARPACK](https://github.com/icoming/FlashX/wiki/Use-FlashR-with-ARPACK) to compute eigenvalues of graphs of multiple million vertices. As such, users who don't need to compute eigenvalues of very large graphs can just to Step 3.
 
 ### Step 2.1 Install Trilinos
 To compile FlashX with FlashEigen, users need to install the Anasazi eigensolver in Trilinos first.
