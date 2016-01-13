@@ -21,7 +21,7 @@ In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to 
 
 If users don't have R installed, they can follow the [instruction](https://cran.r-project.org/bin/linux/ubuntu/README) to install R in Ubuntu.
 
-`sudo apt-get install -y r-base-dev`
+`sudo apt-get install r-base-dev`
 
 FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs to install igraph, which installs the Rcpp package automatically. Users should install the latest R in order to install igraph. In the R environment, run
 
