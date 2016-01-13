@@ -158,6 +158,16 @@ There are multiple ways of loading a sparse matrix in FlashR.
 > m <- fm.load.matrix("./wiki.mat", "./wiki.mat_idx", "./wiki_t.mat", "./wiki_t.mat_idx")
 ```
 
+Users can construct a sparse matrix image from a graph image in FlashGraph format.
+```
+build/matrix/test/al22d matrix/conf/run_test.txt ./wiki.adj ./wiki.index wiki
+```
+The wiki graph is directed, so `al22d` outputs four files.
+```
+$ ls wiki*
+wiki.mat  wiki.mat_idx  wiki_t.mat  wiki_t.mat_idx
+```
+
 ## Run FlashEigen
 `fm.eigen` is the R wrapper of FlashEigen. It is designed to have a very similar interface to ARPACK in iGraph. Below shows an example of using `fm.eigen` to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
 ```
