@@ -146,6 +146,17 @@ The other way of running graph algorithms provided by FlashGraph is to use its R
 # Compute eigenvalues in FlashR
 There are two ways of computing eigenvalues on a large sparse graph. Users can compute eigenvalues with FlashEigen in FlashR if FlashEigen is installed. Otherwise, users can compute eigenvalues with ARPACK and FlashR for relatively smaller graphs (millions of vertices).
 
+## Construct a sparse matrix
+Users can construct a sparse matrix image from a graph image in FlashGraph format.
+```
+build/matrix/test/al22d matrix/conf/run_test.txt ./wiki.adj ./wiki.index wiki
+```
+The wiki graph is directed, so `al22d` outputs four files.
+```
+$ ls wiki*
+wiki.mat  wiki.mat_idx  wiki_t.mat  wiki_t.mat_idx
+```
+
 ## Load a sparse matrix in FlashR
 There are multiple ways of loading a sparse matrix in FlashR.
 * Users can load a graph image in FlashGraph format and get a sparse matrix.
@@ -156,16 +167,6 @@ There are multiple ways of loading a sparse matrix in FlashR.
 * Users can load a sparse matrix image directly.
 ```
 > m <- fm.load.matrix("./wiki.mat", "./wiki.mat_idx", "./wiki_t.mat", "./wiki_t.mat_idx")
-```
-
-Users can construct a sparse matrix image from a graph image in FlashGraph format.
-```
-build/matrix/test/al22d matrix/conf/run_test.txt ./wiki.adj ./wiki.index wiki
-```
-The wiki graph is directed, so `al22d` outputs four files.
-```
-$ ls wiki*
-wiki.mat  wiki.mat_idx  wiki_t.mat  wiki_t.mat_idx
 ```
 
 ## Run FlashEigen
