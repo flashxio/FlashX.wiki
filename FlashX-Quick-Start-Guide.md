@@ -23,6 +23,7 @@ By default, FlashEigen is disabled because it requires users to install Trilinos
 To compile FlashX with FlashEigen, users need to install the Anasazi eigensolver in Trilinos first.
 The Trilinos packages require a Fortran compiler and a BLAS and LAPACK package.
 `sudo apt-get install gfortran libatlas-dev liblapack-dev`
+
 Follow the [instructions](https://trilinos.org/oldsite/TrilinosBuildQuickRef.html#configuring-makefile-generator) in Trilinos' website to compile it. Here summaries the steps:
 
 1. Inside the top directory of the Trilinos source code, create the following script named `do-configure`:
