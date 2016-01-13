@@ -27,7 +27,7 @@ The Trilinos packages require a Fortran compiler and a BLAS and LAPACK package.
 
 Follow the [instructions](https://trilinos.org/oldsite/TrilinosBuildQuickRef.html#configuring-makefile-generator) in Trilinos' website to compile it. Here summaries the steps:
 
-1. Inside the top directory of the Trilinos source code, create the following script named `do-configure`:
+Inside the top directory of the Trilinos source code, create the following script named `do-configure`:
 ```
 #!/bin/sh
 EXTRA_ARGS=$@
@@ -65,7 +65,7 @@ FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs
 
 `> install.packages("igraph")`
 
-In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR without FlashEigen or run `` to install FlashR with FlashEigen.
+In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR. The script tests if FlashEigen is compiled in Step 2. If FlashEigen is compiled, the script will compile FlashR with FlashEigen automatically.
 
 # Run FlashGraph
 To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
