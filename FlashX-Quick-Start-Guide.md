@@ -141,6 +141,11 @@ In addition, users also need to specify the following parameters for FlashGraph.
 * `cache_size`: the page cache size in SAFS.
 * `num_io_threads`: the number of I/O threads per NUMA node.
 
+Users can use the following function to configure FlashR.
+```
+> fg.set.conf("flash-graph/conf/run_test.txt")
+```
+
 ## Run FlashGraph in FlashR
 
 Users can run graph algorithms provided by FlashGraph in FlashR. Here shows an example of running PageRank.
