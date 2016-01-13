@@ -143,9 +143,10 @@ The other way of running graph algorithms provided by FlashGraph is to use its R
  [1] 5254 7553 4191 2237 2470 2398 2625 6634   15 4037
 ```
 
-# Run FlashEigen in R
+# Compute eigenvalues in FlashR
+There are two ways of computing eigenvalues on a large sparse graph. Users can compute eigenvalues with FlashEigen in FlashR if FlashEigen is installed. Otherwise, users can compute eigenvalues with ARPACK and FlashR for relatively smaller graphs (millions of vertices).
 
-One way of running FlashEigen is to run it in R. `fm.eigen` is the R wrapper for the eigensolver, which is designed to have a very similar interface to ARPACK in iGraph. Below shows an example of using `fm.eigen` to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
+`fm.eigen` is the R wrapper of FlashEigen. It is designed to have a very similar interface to ARPACK in iGraph. Below shows an example of using `fm.eigen` to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
 ```
 > library(FlashR)
 > fg.set.conf("matrix/conf/run_test.txt")
@@ -154,4 +155,16 @@ One way of running FlashEigen is to run it in R. `fm.eigen` is the R wrapper for
 > res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=2))
 > res$vals
 [1] 10647.683  4489.172
+```
+
+To compute eigenvalues with ARPACK and FlashR,
+```
+> library(FlashR)
+> fg.set.conf("matrix/conf/run_test.txt")
+> m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
+> multiply <- function(x, extra) as.vector(t(m) %*% (m %*% fm.as.vector(x)))
+> res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
+> res$values
+ [1] 10647.6830  4489.1724  2999.1288  2272.7854  1608.5572  1285.5764
+ [7]  1149.1096   921.1726   826.9480   758.7215
 ```
