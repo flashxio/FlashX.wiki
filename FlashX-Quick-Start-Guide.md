@@ -19,7 +19,7 @@ In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to 
 
 By default, FlashEigen is disabled because it requires users to install Trilinos in advance. FlashEigen was designed to compute eigenvalues of a graph with hundreds of millions of vertices or even billions of vertices. For smaller graphs, we can use [FlashR with ARPACK](https://github.com/icoming/FlashX/wiki/Use-FlashR-with-ARPACK) to compute eigenvalues of graphs of multiple million vertices. As such, users who don't need to compute eigenvalues of very large graphs can just to Step 3.
 
-### Step 2.1 Install Trilinos
+### Step 2.1 Install Trilinos (optional)
 To compile FlashX with FlashEigen, users need to install the Anasazi eigensolver in Trilinos first.
 The Trilinos packages require a Fortran compiler and a BLAS and LAPACK package.
 
@@ -52,7 +52,7 @@ make -j32
 make install
 ```
 
-### Step 2.2: compile FlashX with FlashEigen
+### Step 2.2: compile FlashX with FlashEigen (optional)
 In the top directory of FlashX, run `mkdir build; cd build; cmake -D ENABLE_TRILINOS:BOOL=ON ..; make`
 
 ## Step 3: compile and install FlashR
