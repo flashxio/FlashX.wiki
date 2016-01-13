@@ -162,10 +162,10 @@ Users can run graph algorithms provided by FlashGraph in FlashR. Here shows an e
  [1] 5254 7553 4191 2237 2470 2398 2625 6634   15 4037
 ```
 
-# Compute eigenvalues in FlashR
+## Compute eigenvalues in FlashR
 There are two ways of computing eigenvalues on a large sparse graph. Users can compute eigenvalues with FlashEigen in FlashR if FlashEigen is installed. Otherwise, users can compute eigenvalues with ARPACK and FlashR for relatively smaller graphs (millions of vertices).
 
-## Construct a sparse matrix
+### Construct a sparse matrix
 Users can construct a sparse matrix image from a graph image in FlashGraph format.
 ```
 build/matrix/test/al22d matrix/conf/run_test.txt ./wiki.adj ./wiki.index wiki
@@ -176,7 +176,7 @@ $ ls wiki*
 wiki.mat  wiki.mat_idx  wiki_t.mat  wiki_t.mat_idx
 ```
 
-## Load a sparse matrix in FlashR
+### Load a sparse matrix in FlashR
 There are multiple ways of loading a sparse matrix in FlashR.
 * Users can load a graph image in FlashGraph format and get a sparse matrix.
 ```
@@ -188,7 +188,7 @@ There are multiple ways of loading a sparse matrix in FlashR.
 > m <- fm.load.matrix("./wiki.mat", "./wiki.mat_idx", "./wiki_t.mat", "./wiki_t.mat_idx")
 ```
 
-## Run FlashEigen
+### Run FlashEigen
 `fm.eigen` is the R wrapper of FlashEigen. It is designed to have a very similar interface to ARPACK in iGraph. Below shows an example of using `fm.eigen` to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
 ```
 > library(FlashR)
@@ -200,7 +200,7 @@ There are multiple ways of loading a sparse matrix in FlashR.
 [1] 10647.683  4489.172
 ```
 
-## Run FlashR + ARPACK
+### Run FlashR + ARPACK
 To compute eigenvalues with ARPACK and FlashR,
 ```
 > library(FlashR)
