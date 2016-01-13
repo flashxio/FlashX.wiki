@@ -195,9 +195,10 @@ There are multiple ways of loading a sparse matrix in FlashR.
 > fg.set.conf("matrix/conf/run_test.txt")
 > m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
 > multiply <- function(x, extra) t(m) %*% (m %*% x)
-> res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=2))
+> res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
 > res$vals
-[1] 10647.683  4489.172
+ [1] 10647.6830  4489.1724  2999.1288  2272.7854  1608.5572  1285.5764
+ [7]  1149.1096   921.1726   826.9480   758.7215
 ```
 
 ### Run FlashR + ARPACK
