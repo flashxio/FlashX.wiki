@@ -17,6 +17,44 @@ Users can download FlashX's source code from [here](https://github.com/icoming/F
 ## Step 2: Compile FlashX
 In the top directory of FlashX, run `mkdir build; cd build; cmake ../; make` to create a new directory, enter the new directory and compile all code of FlashX. If you have multiple processing cores you may prefer to run `make -j #procs`
 
+By default, FlashEigen is disabled because it requires users to install Trilinos in advance. FlashEigen was designed to compute eigenvalues of a graph with hundreds of millions of vertices or even billions of vertices. For smaller graphs, we can use [FlashR with ARPACK](https://github.com/icoming/FlashX/wiki/Use-FlashR-with-ARPACK) to compute eigenvalues of graphs of multiple million vertices. As such, users who don't need to compute eigenvalues of very large graphs can skip Step 2.1.
+
+### Step 2.1 Install Trilinos
+To compile FlashX with FlashEigen, users need to install the Anasazi eigensolver in Trilinos first.
+
+The Trilinos packages require a Fortran compiler and a BLAS and LAPACK package.
+sudo apt-get install gfortran libatlas-dev liblapack-dev
+
+Follow the [instructions](https://trilinos.org/oldsite/TrilinosBuildQuickRef.html#configuring-makefile-generator) in Trilinos' website to compile it. Here summaries the steps:
+
+1. Inside the top directory of the Trilinos source code, create the following script named `do-configure`:
+```
+#!/bin/sh
+EXTRA_ARGS=$@
+SOURCE_BASE=..
+cmake \
+    -D CMAKE_BUILD_TYPE:STRING=RELEASE \
+    -D BUILD_SHARED_LIBS:BOOL=ON \
+    -D Trilinos_ENABLE_TESTS=OFF \
+    $EXTRA_ARGS \
+    ${SOURCE_BASE}
+```
+
+Make the script executable.
+`chmod u+x do-configure`
+
+2. create a directory named `build` in the top directory and compile the Trilinos source code in the build directory.
+```
+mkdir build
+cd build/
+../do-configure -DTrilinos_ENABLE_Anasazi=ON
+make -j32
+make install
+```
+
+### Step 2.2: compile FlashX with FlashEigen
+In the top directory of FlashX, run `mkdir build; cd build; cmake -D ENABLE_TRILINOS:BOOL=ON ..; make`
+
 ## Step 3: compile and install FlashR
 
 If users don't have R installed, they can follow the [instruction](https://cran.r-project.org/bin/linux/ubuntu/README) to install R in Ubuntu.
