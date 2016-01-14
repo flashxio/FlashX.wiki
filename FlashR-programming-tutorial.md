@@ -10,7 +10,7 @@ Although FlashR tries to provide a familiar environment for R users, some operat
 
 # How to start
 
-Users can follow the instructions here to install FlashR in Ubuntu. To load FlashR to R, run
+Users can follow the [instructions](https://github.com/icoming/FlashX/wiki/FlashX-Quick-Start-Guide) to install FlashR in Ubuntu. To load FlashR to R, run
 ```
 > library(FlashR)
 ```
