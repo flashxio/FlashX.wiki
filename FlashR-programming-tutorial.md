@@ -46,7 +46,7 @@ Generalized operators
 
 Generalized operators (GenOp) are the core of FlashR. There are a very small number of GenOps in FlashR. Each operator accepts a user-defined operator (UDO) or the name of a UDO to perform users' tasks. Currently, there are four GenOps, but some of them have multiple forms. There are many UDOs in FlashR such as addition and subtraction (see `?fm.basic.op` for details). Below lists all GenOps currently supported by FlashR.
 
-**Inner product**: a generalized matrix multiplication. It replaces multiplication and addition in matrix multiplication with two user-defined functions, respectively. As such, we can define many operations with inner product. For example, we can use inner product to compute various pair-wise distance matrics of data points such as Euclidean distance and Hamming distance.
+**Inner product**: a generalized matrix multiplication. It replaces multiplication and addition in matrix multiplication with two UDOs, respectively. As such, we can define many operations with inner product. For example, we can use inner product to compute various pair-wise distance matrics of data points such as Euclidean distance and Hamming distance.
 ```
 fm.inner.prod(fm, mat, FUN1, FUN2)
 ```
@@ -56,7 +56,7 @@ One example of using `fm.inner.prod` is to compute a pair-wise distance between 
 
 **Apply**: a generalized form of element-wise operations and has multiple variants.
 * `fm.sapply`:  a generalized element-wise unary operation whose UDO takes an element in a vector or a matrix at a time and outputs an element.
-* `fm.mapply2`: a generalized element-wise binary operation whose UDO takes an element from each vector or matrix and outputs a single element.
+* `fm.mapply2`: a generalized element-wise binary operation whose UDO takes an element from each vector or matrix and outputs an element.
 * `fm.mapply.row` and `fm.mapply.col` are two variants of `fm.mapply2`. They are similar to `sweep()` in R and the broadcasting mechanism in Numpy. They are equivalent to mapply2 on every row or column of the matrix (in the first argument) with the vector (in the second argument). Currently, `fm.mapply.row` and `fm.mapply.col` only accept the cases that the vector has the same length as a row or a column of the matrix.
 ```
 fm.sapply(o, FUN)
@@ -76,7 +76,7 @@ These are some examples of using `fm.sapply` and `fm.mapply2`. Both matrix addit
 
 Aggregation takes multiple elements and outputs a single element.
 * `fm.agg`: aggregates over the entire vector or matrix.
-* `fm.agg.mat`: aggregates over each individual row or column of a matrix.
+* `fm.agg.mat`: aggregates over each individual row or column of a matrix and outputs a vector.
 ```
 fm.agg(fm, FUN)
 fm.agg.mat(fm, margin, FUN)
@@ -88,16 +88,16 @@ Example 1: compute sum(m)
 Example 2: compute rowSums(m)
 `fm.agg.mat(x, 1, fm.bo.add)`
 
-Again, both `sum()` and `rowSums()` have been implemented in FlashR.
+Again, both `sum()` and `rowSums()` have been implemented with aggregation in FlashR.
 
 Groupby is similar to groupby in SQL. It groups multiple elements by their values and perform some computation on the elements.
-`fm.sgroupby`:  groups elements by their values in a vector and invokes UDO on the elements associated with the same value
-`fm.groupby`: takes a matrix and a vector of categorical values, groups rows/columns of the matrix based on the corresponding categorical value and runs UDO on the rows/columns with the same categorical value.
+`fm.sgroupby`:  groups elements by their values in a vector and invokes UDO on the elements associated with the same value. It outputs a vector.
+`fm.groupby`: takes a matrix and a vector of categorical values, groups rows/columns of the matrix based on the corresponding categorical value and runs UDO on the rows/columns with the same categorical value. It outputs a matrix.
 ```
 fm.sgroupby(o, FUN)
 fm.groupby(fm, margin, factor, FUN)
 ```
-The function passed to a groupby function can be a UDO or an aggregation operator. The current implementation only supports aggregation over the elements in the same group.
+Currently, the function passed to a groupby function has to be an aggregation UDO.
 
 In practice, groupby requires an aggregation operation over some of the original elements in a group and combine operation over the aggregation results. The reason is that groupby runs in parallel and each time it can only aggregate over some of the elements in a group. Essentially, the combine operation is an aggregation. Usually, it is sufficient to pass a UDO to a groupby function because a UDO can work as both aggregation and combine. In some cases, however, we need these operations to be different. As such, users can pass an aggregation operator to groupby. A user can create an aggregation operator themselves by calling fm.create.agg.op() and specify two UDOs for the aggregation and combine operation.
 fm.create.agg.op(agg, combine, name)
