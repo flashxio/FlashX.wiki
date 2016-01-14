@@ -90,21 +90,20 @@ Example 2: compute rowSums(m)
 
 Again, both `sum()` and `rowSums()` have been implemented with aggregation in FlashR.
 
-Groupby is similar to groupby in SQL. It groups multiple elements by their values and perform some computation on the elements.
+Groupby is similar to groupby in SQL. It groups multiple elements by their values and perform some computation on the elements. Currently, the function passed to a groupby function has to aggregate values.
 `fm.sgroupby`:  groups elements by their values in a vector and invokes UDO on the elements associated with the same value. It outputs a vector.
 `fm.groupby`: takes a matrix and a vector of categorical values, groups rows/columns of the matrix based on the corresponding categorical value and runs UDO on the rows/columns with the same categorical value. It outputs a matrix.
 ```
 fm.sgroupby(o, FUN)
 fm.groupby(fm, margin, factor, FUN)
 ```
-Currently, the function passed to a groupby function has to be an aggregation UDO.
 
 In practice, groupby requires an aggregation operation over some of the original elements in a group and combine operation over the aggregation results. The reason is that groupby runs in parallel and each time it can only aggregate over some of the elements in a group. Essentially, the combine operation is an aggregation. Usually, it is sufficient to pass a UDO to a groupby function because a UDO can work as both aggregation and combine. In some cases, however, we need these operations to be different. As such, users can pass an aggregation operator to groupby. A user can create an aggregation operator themselves by calling fm.create.agg.op() and specify two UDOs for the aggregation and combine operation.
 fm.create.agg.op(agg, combine, name)
 
-# "Small" R functions
+# "Base" R functions
 
-FlashR provides many "small" R functions to mimic the R programming environment. Although we have a goal of having these functions as similar as possible to the original R functions, we do not provide 100% compatibility with the original R version for some functions. Overall, we try to provide similarity under the condition of not sacrificing performance. Below shows a list of "small" R functions currently supported by FlashR. In the future, more functions will be provided.
+FlashR implements many R functions in the base package to mimic the R programming environment. Although we have a goal of having these functions as similar as possible to the original R functions, we do not provide 100% compatibility with the original R version for some functions. Overall, we try to provide similarity under the condition of not sacrificing performance. Below shows a list of R functions in the base package currently supported by FlashR. In the future, more functions will be provided.
 
 The following functions have exactly the same interface as the original R function.
 * dim, nrow, ncol, length, typeof, t
