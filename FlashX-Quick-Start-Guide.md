@@ -179,7 +179,7 @@ There are two ways of computing eigenvalues on a large sparse graph. Users can c
 ### Construct a sparse matrix
 FlashX provides a tool called `fg2fm' to construct a sparse matrix image from a FlashGraph image. Currently, this is the only way of constructing a sparse matrix for FlashR.
 ```
-build/matrix/utils/fg2fm matrix/conf/run_test.txt ./wiki.adj ./wiki.index wiki
+build/matrix/utils/fg2fm matrix/conf/run_test.txt ./wiki-Vote.adj ./wiki-Vote.index wiki
 ```
 The wiki graph is directed, so `fg2fm` outputs four files.
 ```
