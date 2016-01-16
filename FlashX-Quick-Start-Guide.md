@@ -147,12 +147,19 @@ Users can use the following function to configure FlashR.
 ```
 
 ## Run FlashGraph in FlashR
+Users can run graph algorithms provided by FlashGraph in FlashR.
 
-Users can run graph algorithms provided by FlashGraph in FlashR. Here shows an example of running PageRank.
+Users can load a graph in both text edge list format and the FlashGraph format. If users provide a the text edge list format, FlashR will construct the FlashGraph format directly. e.g., both of the following commands loads the wiki-Vote graph to FlashR (assume the text edge list and the FlashGraph image are both in the current directory).
+```
+g <- fg.load.graph("./wiki-Vote.txt", directed=TRUE)
+g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
+```
+
+Here shows an example of running PageRank.
 ```
 > library(FlashR)
 > fg.set.conf("flash-graph/conf/run_test.txt")
-> g <- fg.load.graph("wiki.adj", "wiki.index")
+> g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
 > res <- fg.page.rank(g)
 > res <- sort(res, decreasing=FALSE, index.return=TRUE)
 > tail(res$x, n=10)
