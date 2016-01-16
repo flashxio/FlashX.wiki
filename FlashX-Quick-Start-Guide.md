@@ -88,8 +88,12 @@ Although FlashGraph is designed to work with SAFS, it can also run in the standa
 
 FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
 For example, the command below runs WCC (weakly connected components) on the wiki graph.
-
-`build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote.adj wiki-Vote.index wcc`
+```
+build/flash-graph/test-algs/test_algs flash-graph/conf/run_test.txt wiki-Vote.adj wiki-Vote.index wcc
+...
+There are 1183 empty vertices
+There are 24 components (exclude empty vertices), and largest comp has 7066 vertices
+```
 
 ## Run FlashGraph with SAFS.
 FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. When running FlashGraph with SAFS, we get the full power of FlashGraph. It requires us to configure SAFS properly.
