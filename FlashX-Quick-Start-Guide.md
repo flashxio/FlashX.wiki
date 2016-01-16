@@ -191,7 +191,7 @@ wiki.mat  wiki.mat_idx  wiki_t.mat  wiki_t.mat_idx
 There are multiple ways of loading a sparse matrix in FlashR.
 * Users can load a graph image in FlashGraph format and get a sparse matrix.
 ```
-> g <- fg.load.graph("./wiki.adj", "./wiki.index")
+> g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
 > m <- fm.get.sparse.matrix(g)
 ```
 * Users can load a sparse matrix image directly.
