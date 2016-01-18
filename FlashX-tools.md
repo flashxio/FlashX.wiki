@@ -1,26 +1,25 @@
-# Interact with SAFS
+## Interact with SAFS
 utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS. It provides a few commands to operate SAFS:
-* `create file_name size`: create an SAFS file with the specified size
-* `delete file_name`: delete an SAFS file
-* `help`: print this help info
-* `list`: list existing files in SAFS
-* `load safs_file [linux_file]`: load data to the SAFS file `safs_file`. `linux_file` is a file in Linux filesystem. If `linux_file` is provided, the data in `linux_file` is loaded to `safs_file`. Otherwise, `safs_file` is filled with 0.
-* `verify safs_file [linux_file]`: verify data in the SAFS file `safs_file`. If `linux_file` is provided, the tool verifies data in the SAFS file against `linux_file`. Otherwise, the tool checks if `safs_file` is filled with 0.
-* `export safs_file linux_file`: export an SAFS file to Linux filesystem
-* `info file_name`: show the information of an SAFS file
-* `rename file_name new_name`: rename an SAFS file
+* create file_name size: create an SAFS file with the specified size
+* delete file_name: delete an SAFS file
+* help: print this help info
+* list: list existing files in SAFS
+* load safs_file [linux_file]: load data to the SAFS file `safs_file`. `linux_file` is a file in Linux filesystem. If `linux_file` is provided, the data in `linux_file` is loaded to `safs_file`. Otherwise, `safs_file` is filled with 0.
+* verify safs_file [linux_file]: verify data in the SAFS file `safs_file`. If `linux_file` is provided, the tool verifies data in the SAFS file against `linux_file`. Otherwise, the tool checks if `safs_file` is filled with 0.
+* export safs_file linux_file: export an SAFS file to Linux filesystem
+* info file_name: show the information of an SAFS file
+* rename file_name new_name: rename an SAFS file
 
-# Convert graph format
-el2al takes a file or multiple files of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency lists of the graph and an index file that contains the locations of vertices in the graph file. By default, el2al keeps all intermediate data in memory.
+## Construct FlashGraph graphs
+el2fg takes a file of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2fg generates two binary files: a graph file that contains the adjacency lists of the graph and an index file that contains the locations of vertices in the graph file. By default, el2fg keeps all intermediate data in memory.
 
-el2al [options] adj_list_file index_file edge_list_files (or directories)
-*  -u: undirected graph
-*  -v: verify the created adjacency list
-*  -t type: the type of edge data. Supported type: count, timestamp, 
-*  -m: merge multiple edge lists into a single graph. 
-*  -w: write the graph to a file
-*  -T: the number of threads to process in parallel
-*  -d: store intermediate data on disks
+el2al [options] conf_file edge_file graph_name
+* -u: undirected graph
+* -U: unqiue edges
+* -e: use external memory
+* -s size: sort buffer size
+* -g size: groupby buffer size
+* -t type: the edge attribute type
 
 An example:
 
@@ -40,6 +39,4 @@ For example, the following command converts a twitter graph with around 60 milli
 
 `el2al -w -T 32 -d twitter.adj twitter.index twitter_rv.net.gz`
 
-# FlashGraph configuration parameters
-
-FIXME
+## Construct FlashMatrix sparse matrices
