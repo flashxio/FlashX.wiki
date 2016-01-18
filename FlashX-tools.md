@@ -51,19 +51,10 @@ The most important flags are shown as follows:
 An example:
 
 To convert a directed graph in the edge list format to the FlashGraph format, we can run the following command:
-
-`flash-graph/tools/el2al -w wiki-Vote.adj  wiki-Vote.index wiki-Vote.txt`
-
-This converts an edge list in `wiki-Vote.txt` to the FlashGraph format and generate two files: `wiki-Vote.adj-v4` and `wiki-Vote.index-v4`. `wiki-Vote.adj-v4` contains the graph data and `wiki-Vote.index-v4` contains the index to the graph data.
+`matrix/utils/el2fg matrix/conf/run_test.txt wiki-Vote.txt wiki-Vote`
+This converts an edge list in `wiki-Vote.txt` to the FlashGraph format and generate two files: `wiki-Vote.adj` and `wiki-Vote.index`.
 
 To convert an undirected graph in the edge list format to the FlashGraph format, we run:
-
-`flash-graph/tools/el2al -w -u facebook.adj facebook.index facebook_combined.txt`
-
-When converting a large graph, el2al uses a lot of memory if it keeps all intermediate data in memory, and takes a long time to convert a graph. el2al can keep intermediate data on disks and run in parallel. When `-d` flag is used, el2al uses stxxl to store intermediate data on disks. **Note: users may need to create .stxxl in the current directory to configure the stxxl library where running el2al with -d flag.** The [page](http://stxxl.sourceforge.net/tags/master/install_config.html) describes how to configure stxxl. `-T` flag specifies the number of threads used for graph format conversion.
-
-For example, the following command converts a twitter graph with around 60 million vertices in the text edge list format to the adjacency list format out of core and in parallel.
-
-`el2al -w -T 32 -d twitter.adj twitter.index twitter_rv.net.gz`
+`matrix/utils/el2fg matrix/conf/run_test.txt -u facebook_combined.txt facebook`
 
 ## Construct FlashMatrix sparse matrices
