@@ -40,8 +40,6 @@ FlashGraph enables us to process very large graphs in a single machine. Here we 
 
 ![runtime on page graph](http://www.cs.jhu.edu/~zhengda/FlashGraph/pg-perf.png)
 
-## Comparison to other graph engines on large graphs
-
 FlashGraph takes only eight minutes to traverse the page graph (3.5B vertices and 128B edges) with a cache size of 4GB and less than six minutes with a cache size of 256 GB.
 [Pregel](http://dl.acm.org/citation.cfm?id=1807184) used 300 multicore machines to
 run the shortest path algorithm on their largest random graph (1B vertices and 127B edges)
