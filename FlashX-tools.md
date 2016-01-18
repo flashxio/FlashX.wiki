@@ -1,3 +1,8 @@
+FlashX provides three tools:
+* `utils/SAFS-util`
+* `matrix/utils/el2fg`
+* `matrix/utils/fg2fm`
+
 ## Interact with SAFS
 utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS. It provides a set of commands to access SAFS.
 ```
