@@ -1,5 +1,5 @@
 ## Interact with SAFS
-utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS.
+utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS. It provides a set of commands to access SAFS.
 ```
 SAFS-util conf_file command ...
 The supported commands are
@@ -14,16 +14,13 @@ The supported commands are
 	info file_name: show the information of an SAFS file
 	rename file_name new_name: rename an SAFS file
 ```
-
-It provides a few commands to operate SAFS:
-* create file_name size: create an SAFS file with the specified size
-* delete file_name: delete an SAFS file
-* help: print this help info
-* list: list existing files in SAFS
-* load safs_file [linux_file]: load data to the SAFS file `safs_file`. `linux_file` is a file in Linux filesystem. If `linux_file` is provided, the data in `linux_file` is loaded to `safs_file`. Otherwise, `safs_file` is filled with 0.
-* verify safs_file [linux_file]: verify data in the SAFS file `safs_file`. If `linux_file` is provided, the tool verifies data in the SAFS file against `linux_file`. Otherwise, the tool checks if `safs_file` is filled with 0.
-* export safs_file linux_file: export an SAFS file to Linux filesystem
-* info file_name: show the information of an SAFS file
+The most useful commands are:
+* create: create an SAFS file with the specified size
+* delete: delete an SAFS file
+* list: list all files in SAFS
+* load: load data to a SAFS file named `file_name`. Users can load data from a Linux file to the SAFS file by providing a second argument. If a Linux file isn't provided, the SAFS file is filled with 0.
+* export: export an SAFS file to Linux filesystem
+* info file_name: show the metadata information of an SAFS file
 * rename file_name new_name: rename an SAFS file
 
 ## Construct FlashGraph graphs
