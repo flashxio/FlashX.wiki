@@ -1,3 +1,4 @@
+# FlashX tools
 FlashX provides three tools:
 * `utils/SAFS-util`: helps users to access files in SAFS.
 * `matrix/utils/el2fg`: constructs a FlashGraph graph from the text edge list.
