@@ -1,7 +1,7 @@
 FlashX provides three tools:
-* `utils/SAFS-util`
-* `matrix/utils/el2fg`
-* `matrix/utils/fg2fm`
+* `utils/SAFS-util`: helps users to access files in SAFS.
+* `matrix/utils/el2fg`: constructs a FlashGraph graph from the text edge list.
+* `matrix/utils/fg2fm`: constructs a FlashMatrix sparse matrix from a FlashGraph graph.
 
 ## Interact with SAFS
 utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS. It provides a set of commands to access SAFS.
