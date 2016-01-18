@@ -1,3 +1,5 @@
+# Interact with SAFS
+
 
 # Convert graph format
 el2al takes a file or multiple files of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency lists of the graph and an index file that contains the locations of vertices in the graph file. By default, el2al keeps all intermediate data in memory.
