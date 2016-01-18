@@ -31,7 +31,6 @@ The most useful commands are:
 ## Construct FlashGraph graphs
 matrix/utils/el2fg takes a file of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2fg takes a FlashX configuration file, a text edge list file and a graph name, and outputs two files: graph_name.adj, which contains the adjacency lists of the graph, and graph_name.index, which contains the locations of the adjacency lists in the graph file.
 By default, el2fg keeps all intermediate data in memory.
-
 ```
 matrix/utils/el2fg [options] conf_file edge_file graph_name
 -u: undirected graph
@@ -50,11 +49,24 @@ The most important flags are shown as follows:
 
 An example:
 
-To convert a directed graph in the edge list format to the FlashGraph format, we can run the following command:
+To convert a directed graph [wiki-Vote](http://snap.stanford.edu/data/wiki-Vote.html) in the edge list format to the FlashGraph format, we can run the following command:
 `matrix/utils/el2fg matrix/conf/run_test.txt wiki-Vote.txt wiki-Vote`
 This converts an edge list in `wiki-Vote.txt` to the FlashGraph format and generate two files: `wiki-Vote.adj` and `wiki-Vote.index`.
 
-To convert an undirected graph in the edge list format to the FlashGraph format, we run:
+To convert an undirected graph [facebook](http://snap.stanford.edu/data/egonets-Facebook.html) in the edge list format to the FlashGraph format, we run:
 `matrix/utils/el2fg matrix/conf/run_test.txt -u facebook_combined.txt facebook`
 
 ## Construct FlashMatrix sparse matrices
+matrix/utils/fg2fm converts a graph in the FlashGraph format to a sparse matrix in the FlashMatrix format. The FlashMatrix is necessary to support very efficient sparse matrix dense matrix multiplication (SpMM). SpMM is much more efficient with the FlashMatrix format than the FlashGraph format.
+```
+fg2fm [options] conf_file graph_file index_file matrix_name
+-h height: the height of a 2D-partitioned matrix block
+-w width: the width of a 2D-partitioned matrix block
+-v: verify the generated matrix image
+-g size: the groupby buffer size on vector vectors
+-t type: the type of non-zero entries
+```
+Users don't need to provide the options most of time. The only useful option for some users is `-t`, which tells `fg2fm` the type of the edge attribute in the FlashGraph format.
+
+fg2fm detects whether the provided graph is directed. For an undirected graph, it outputs two files: `matrix_name.mat`, which contains the sparse matrix data, and `matrix_name.mat_idx`, which contains the locations of some rows of the sparse matrix in `matrix_name.mat`. For a directed graph, it outputs four files:
+`matrix_name.mat`, `matrix_name.mat_idx`, `matrix_name_t.mat` and `matrix_name_t.mat_idx`. The first two files contain the sparse matrix and the last two files contain the transpose of the sparse matrix.
