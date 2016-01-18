@@ -42,27 +42,26 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 ## Examples of using FlashGraphR
 
 Users can use R to further process the results returned from FlashGraph. Here are some examples how users process the results of the strongly connected components.
-
-<pre>
+```R
 # Get the strongly connected components.
 # It returns an array whose elements are the component Ids of the vertices.
-cc &lt;- fg.cluster(fg, "strong")
+cc <- fg.cluster(fg, "strong")
 # Get the size of each component
-counts &lt;- as.data.frame(table(cc[cc >= 0]))
+counts <- as.data.frame(table(cc[cc >= 0]))
 # Get the largest component ID
-lcc.id &lt;- as.integer(levels(counts$Var1)[which.max(counts$Freq)])
+lcc.id <- as.integer(levels(counts$Var1)[which.max(counts$Freq)])
 # Get all vertices in the largest component
-lcc.v &lt;- which(cc == lcc.id)
+lcc.v <- which(cc == lcc.id)
 # Get the induced subgraph with all vertices in the largest components
 # Right now, this function is implemented with all data in memory, so run this function with caution.
-sub.fg &lt;- fg.fetch.subgraph(fg, vertices=lcc.v - 1, compress=FALSE)
-</pre>
+sub.fg <- fg.fetch.subgraph(fg, vertices=lcc.v - 1, compress=FALSE)
+```
 
 Some of the graph algorithms in FlashGraphR are implemented in R by using other graph algorithms in FlashGraphR. Below show two examples of how to use existing graph algorithms in FlashGraphR to implement other graph algorithms.
 
 One example is to compute graph transitivity. The code below computes both global and local graph transitivity for both directed and undirected graphs.
-<pre>
-    deg &lt;- fg.degree(graph)
+```R
+    deg <- fg.degree(graph)
     if (type == "local") {
         if (graph$directed) {
             (fg.local.scan(graph) - deg) / (deg * (deg - 1))
@@ -79,21 +78,4 @@ One example is to compute graph transitivity. The code below computes both globa
             2 * sum(fg.undirected.triangles(graph)) / sum(deg * (deg - 1))
         }
     }
-</pre>
-
-Another example is to perform spectral clustering on the normalized Laplacian matrix of a graph.
-<pre>
-    d &lt;- fg.degree(fg)
-    d_.5 &lt;- 1/sqrt(d)
-    # multiply function on the normalized laplacian matrix.
-    multiply &lt;- function(x, extra)
-    {
-        # D^(-1/2) * L * D^(-1/2) * x
-        x - d_.5 * fg.multiply(fg, d_.5 * x)
-    }
-
-    eigen &lt;- arpack(multiply, sym=TRUE,
-                    options=list(n=fg.vcount(fg), which="LM",
-                                 nev=num.eigen, ncv=2 * num.eigen))
-    kmeans(eigen$vectors, num.clusters, algorithm="MacQueen")
-</pre>
+```
