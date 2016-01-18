@@ -66,7 +66,7 @@ fg2fm [options] conf_file graph_file index_file matrix_name
 -g size: the groupby buffer size on vector vectors
 -t type: the type of non-zero entries
 ```
-Users don't need to provide the options most of time. The only useful option for some users is `-t`, which tells `fg2fm` the type of the edge attribute in the FlashGraph format.
+Users don't need to provide the options to `fg2fm` most of time. The only useful option for some users is `-t`, which tells `fg2fm` the type of the edge attribute in the FlashGraph format.
 
-fg2fm detects whether the provided graph is directed. For an undirected graph, it outputs two files: `matrix_name.mat`, which contains the sparse matrix data, and `matrix_name.mat_idx`, which contains the locations of some rows of the sparse matrix in `matrix_name.mat`. For a directed graph, it outputs four files:
+`fg2fm` detects whether the provided graph is directed. For an undirected graph, it outputs two files: `matrix_name.mat`, which contains the sparse matrix data, and `matrix_name.mat_idx`, which contains the locations of some rows of the sparse matrix in `matrix_name.mat`. For a directed graph, it outputs four files:
 `matrix_name.mat`, `matrix_name.mat_idx`, `matrix_name_t.mat` and `matrix_name_t.mat_idx`. The first two files contain the sparse matrix and the last two files contain the transpose of the sparse matrix.
