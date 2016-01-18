@@ -1,4 +1,6 @@
-# Load a graph to FlashGraphR
+# FlashGraphR programming tutorial
+
+## Load a graph to FlashGraphR
 
 Before running any graph algorithms on a graph, users need to first load the graph to FlashGraphR. There are multiple ways of loading a graph to FlashGraphR.
 
@@ -10,7 +12,7 @@ Before running any graph algorithms on a graph, users need to first load the gra
 `g <- fg.load.igraph(ig)`. FlashGraphR converts the iGraph object into the FlashGraph format and keeps it in memory. The function returns a FlashGraphR object.
 * Load a graph in the FlashGraph format to SAFS. Users need to use a SAFS tool [SAFS-util](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#utility-tool-in-safs) to load a graph in the FlashGraph format to SAFS. Later, FlashGraphR can perform graph algorithms on the graph without loading it to memory. Right now, this is the only way of realizing the full power of FlashGraph to perform graph analysis. After loading a graph to SAFS, users need to invoke `fg.get.graph` to get a FlashGraphR object to access a graph on SAFS.
 
-# The graph algorithms
+## The graph algorithms
 
 Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the graph. The graph applications supported by FlashGraph are listed below:
 * weakly connected components: `fg.clusters(g, mode="weak")`
@@ -26,7 +28,7 @@ Once a graph is loaded to FlashGraphR, users can perform graph algorithms on the
 * SVD: `fg.SVD(g)`
 * spectral clustering: `fg.spectral.clusters(g, num.clusters, which="adj")`. It supports performing spectral clustering on adjacency matrix, Laplacian matrix and normalized Laplacian matrix.
 
-# Other functions
+## Other functions
 
 * `fg.list.graphs`: list all graphs loaded to FlashGraphR.
 * `fg.exist.graph`: test if a graph has been loaded to FlashGraphR.
