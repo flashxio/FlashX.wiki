@@ -1,5 +1,21 @@
 ## Interact with SAFS
-utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS. It provides a few commands to operate SAFS:
+utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS.
+```
+SAFS-util conf_file command ...
+The supported commands are
+	create file_name size: create a file with the specified size
+	delete file_name: delete a file
+	help: print the help info
+	list: list existing files in SAFS
+	load file_name [ext_file]: load data to the file
+	load_part file_name ext_file part_id: load part of the file to SAFS
+	verify file_name [ext_file]: verify data in the file
+	export file_name ext_file: export an SAFS file to Linux filesystem
+	info file_name: show the information of an SAFS file
+	rename file_name new_name: rename an SAFS file
+```
+
+It provides a few commands to operate SAFS:
 * create file_name size: create an SAFS file with the specified size
 * delete file_name: delete an SAFS file
 * help: print this help info
