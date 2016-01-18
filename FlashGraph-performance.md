@@ -1,7 +1,7 @@
 #FlashGraph performance
 
 FlashGraph was designed for specialized hardware (a large parallel machine with many SSDs).
-However, most people may not possess such powerful hardware, so we also evaluate its performance in the Amazon cloud. Table 1 shows the hardware configurations where FlashGraph is evaluated.
+However, most people may not possess such powerful hardware, so we also evaluate its performance in the Amazon cloud. Table 1 shows the hardware configurations where FlashGraph is evaluated. We demonstrate that FlashGraph is able to outperform other well-known graph processing frameworks in both specialized hardware and Amazon cloud.
 
 |            | i2.xlarge | i2.8xlarge | HW1    | HW2    |
 | ---------- |:---------:| ----------:|-------:|-------:|
@@ -22,16 +22,16 @@ Table 2. The runtime (seconds) of FlashGraph on different hardware with 1GB page
 We evaluate the performance of FlashGraph on the Twitter graph with 42 millions vertices and 1.5 billion edges (Table 2 and 3). The reason that we choose the Twitter graph is that this graph is used by many graph processing frameworks for performance evaluation. We run multiple graph algorithms: breadth-first search, triangle counting, weakly connected components and pagerank.
 The twitter graph is relatively small and all of the hardware has enough RAM to keep the entire graph in memory. We artificially limit the page cache size in FlashGraph to 1GB and 4GB to push most of data access to SSDs. As a result, FlashGraph only uses a small fraction of the RAM in the machines. Keep in mind that FlashGraph runs much faster if we do not limit its page cache size. To our surprise, the i2.8xlarge instance has performance very close to our specialized hardware.
 
-against two well-known graph processing frameworks  and 
-
 For comparison, we pull performance results of distributed graph engines from the [GraphX paper](https://amplab.cs.berkeley.edu/wp-content/uploads/2014/09/graphx.pdf). The paper don't have performance results of all of the graph applications we evaluated. Therefore, we only compare their performance in PageRank and weakly connected components. [Giraph](http://giraph.apache.org/), [GraphX](http://spark.apache.org/graphx/) and [PowerGraph](https://github.com/dato-code/PowerGraph) were evaluated in 16 m2.4xlarge instances, which each has 8 CPU cores and 68GB RAM. Only PowerGraph is a little faster than FlashGraph in PageRank when FlashGraph runs in a small Amazon instance.
 
 ![runtime](http://flashx.io/images/FlashGraph.vs.others.png)
+
 Figure 1. The runtime of FlashGraph vs. distributed graph engines in PageRank and weakly connected components.
 
 Given such performance results, we can further demonstrate that FlashGraph is much more economical than distributed graph engines in the Amazon cloud. m2.4xlarge is the previous-generation instance type. A similar instance (m4.2xlarge) of the current generation has cut the price almost by half and we use the cost of m4.2xlarge for the calculation. Figure 2 shows the runtime dollars (=runtime * instance cost) of the graph engines in the cloud. When comparing these graph engines with this metric, FlashGraph in i2.xlarge is the most economical. These distributed graph engines are one order of magnitude more costly than FlashGraph in the cloud.
 
 ![runtime dollors](http://flashx.io/images/FlashGraph.vs.others.dollor.png)
+
 Figure 2. The runtime dollars of FlashGraph vs. distributed graph engines.
 
 ## FlashGraph on a billion-node graph
