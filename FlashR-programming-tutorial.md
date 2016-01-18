@@ -1,3 +1,4 @@
+# FlashR programming tutorial
 FlashR is an extension of the R programming framework. It executes R code in parallel automatically and stores and accesses arrays in the R code on disks automatically to scale R to large datasets that can't fit in memory. The core of FlashR is a small set of generalized operators to perform computation in an array-oriented fashion. In addition to the generalized operators, FlashR reimplements many commonly used R functions to provide users a familiar R programming environment to reduce the learning curve. FlashR is completely implemented as an R package.
 
 FlashR is designed with goals in four aspects:
@@ -8,14 +9,14 @@ FlashR is designed with goals in four aspects:
 
 Although FlashR tries to provide a familiar environment for R users, some operations in the traditional R are not supported in FlashR. The biggest difference is that FlashR does not allow users to modify individual elements in a vector or a matrix. FlashR intentionally chooses so for the sake of performance. FlashR stores vectors and matrices on SSDs. Modifying individual elements results in read-modify-write to SSDs, which causes many small random I/O. It causes efficiency issues and these operations are harmful to SSDs. By forbidding modifying individual elements, FlashR advocates array-oriented programming to achieve superior efficiency.
 
-# How to start
+## How to start
 
 Users can follow the [instructions](https://github.com/icoming/FlashX/wiki/FlashX-Quick-Start-Guide) to install FlashR in Ubuntu. To load FlashR to R, run
 ```
 > library(FlashR)
 ```
 
-# Construct FlashR vectors and matrices
+## Construct FlashR vectors and matrices
 
 FlashR provides a set of functions to generate FlashR vectors and matrices. These functions have very similar interface as the R counterparts that generate vectors and matrices.
 * `fm.rep.int`: Create a vector with replicated elements. e.g., `fm.rep.int(1, 10)` creates a FlashR vector with 10 elements and each element is 1.
@@ -27,7 +28,7 @@ FlashR also provides functions to access vectors and matrices from the filesyste
 * `fm.read.obj`: Read a FlashR object (vector/matrix) from a Linux file.
 * `fm.write.obj`: Write a FlashR object (vector/matrix) to a Linux file.
 
-# Interact with native R
+## Interact with native R
 
 FlashR also provides functions to interact with the original R system.
 * `fm.as.vector`: convert an R vector to a FlashR vector.
@@ -39,7 +40,7 @@ FlashR has the following functions for users to test if an object is a FlashR ve
 * `fm.is.vector`: test if an object is a FlashR vector.
 * `fm.is.matrix`: test if an object is a FlashR matrix.
 
-# Programming interface
+## Generalized operators
 
 FlashR has two sets of programming API. It provides users a set of generalized operators, with which users can implement varieties of data mining and machine learning algorithms. On top of them, FlashR implements many R functions in the base package with the generalized operators to mimic the original R programming environment.
 Generalized operators
@@ -101,7 +102,7 @@ fm.groupby(fm, margin, factor, FUN)
 In practice, groupby requires an aggregation operation over some of the original elements in a group and combine operation over the aggregation results. The reason is that groupby runs in parallel and each time it can only aggregate over some of the elements in a group. Essentially, the combine operation is an aggregation. Usually, it is sufficient to pass a UDO to a groupby function because a UDO can work as both aggregation and combine. In some cases, however, we need these operations to be different. As such, users can pass an aggregation operator to groupby. A user can create an aggregation operator themselves by calling fm.create.agg.op() and specify two UDOs for the aggregation and combine operation.
 fm.create.agg.op(agg, combine, name)
 
-# "Base" R functions
+## "Base" R functions
 
 FlashR implements many R functions in the base package to mimic the R programming environment. Although we have a goal of having these functions as similar as possible to the original R functions, we do not provide 100% compatibility with the original R version for some functions. Overall, we try to provide similarity under the condition of not sacrificing performance. Below shows a list of R functions in the base package currently supported by FlashR. In the future, more functions will be provided.
 
@@ -121,7 +122,7 @@ Some of them have slightly different interface and semantics. These slightly dif
 * fm.table
 * fm.as.integer, fm.as.numeric
 
-# Some examples of using FlashR
+## Some examples of using FlashR
 
 PageRank is the classical algorithm to rank Web pages originally used by Google search engine. PageRank is an iterative algorithm. In each iteration, the PageRank value of a vertex is updated as follow:
 PR(p_i) = \frac{1-d}{N} + d \sum_{p_j \in M(p_i)} \frac{PR (p_j)}{L(p_j)}
@@ -179,7 +180,7 @@ cnts <- fm.table(parts)
 centers <- diag(1/cnts$Freq) %*% centers
 ```
 
-# Requirements for FlashR users
+## Requirements for FlashR users
 
 There are two requirements for FlashR users to get the best performance out of FlashR:
 Array-oriented programming
