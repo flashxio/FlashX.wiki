@@ -1,5 +1,14 @@
 # Interact with SAFS
-
+utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAFS. It provides a few commands to operate SAFS:
+* `create file_name size`: create an SAFS file with the specified size
+* `delete file_name`: delete an SAFS file
+* `help`: print this help info
+* `list`: list existing files in SAFS
+* `load safs_file [linux_file]`: load data to the SAFS file `safs_file`. `linux_file` is a file in Linux filesystem. If `linux_file` is provided, the data in `linux_file` is loaded to `safs_file`. Otherwise, `safs_file` is filled with 0.
+* `verify safs_file [linux_file]`: verify data in the SAFS file `safs_file`. If `linux_file` is provided, the tool verifies data in the SAFS file against `linux_file`. Otherwise, the tool checks if `safs_file` is filled with 0.
+* `export safs_file linux_file`: export an SAFS file to Linux filesystem
+* `info file_name`: show the information of an SAFS file
+* `rename file_name new_name`: rename an SAFS file
 
 # Convert graph format
 el2al takes a file or multiple files of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2al generates two binary files: a graph file that contains the adjacency lists of the graph and an index file that contains the locations of vertices in the graph file. By default, el2al keeps all intermediate data in memory.
