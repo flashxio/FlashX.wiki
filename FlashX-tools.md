@@ -13,8 +13,17 @@ utils/SAFS-util is a tool provided by SAFS that helps users to interact with SAF
 ## Construct FlashGraph graphs
 el2fg takes a file of edge lists in the text format and converts them to the FlashGraph format, which is adjacency list in the binary format. The edge list file(s) can be gzip'd. The gzip'd file needs to have a filename extension `.gz` in order to be considered as a gzip'd file. el2fg generates two binary files: a graph file that contains the adjacency lists of the graph and an index file that contains the locations of vertices in the graph file. By default, el2fg keeps all intermediate data in memory.
 
+```
 matrix/utils/el2fg [options] conf_file edge_file graph_name
-It takes a FlashX configuration file, a text edge list file and a graph name, and outputs two files: graph_name.adj and graph_name.index.
+-u: undirected graph
+-U: unqiue edges
+-e: use external memory
+-s size: sort buffer size
+-g size: groupby buffer size
+-t type: the edge attribute type
+```
+
+el2fg takes a FlashX configuration file, a text edge list file and a graph name, and outputs two files: graph_name.adj and graph_name.index.
 * -u: To construct an undirected graph, users have to explicitly enable this flag.
 * -U: enable this flag to remove redundant edges in a graph.
 * -e: enable this flag to use disks to construct a graph. It requires users to configure SAFS correctly.
