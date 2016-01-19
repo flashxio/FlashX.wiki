@@ -192,11 +192,11 @@ There are multiple ways of loading a sparse matrix in FlashR.
 * Users can load a graph image in FlashGraph format and get a sparse matrix.
 ```
 > g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
-> m <- fm.get.sparse.matrix(g)
+> m <- fm.get.matrix(g)
 ```
 * Users can load a sparse matrix image directly.
 ```
-> m <- fm.load.sparse.matrix("./wiki.mat", "./wiki.mat_idx", "./wiki_t.mat", "./wiki_t.mat_idx")
+> m <- fm.load.matrix("./wiki.mat", "./wiki.mat_idx", "./wiki_t.mat", "./wiki_t.mat_idx")
 ```
 
 ### Run FlashEigen
@@ -204,7 +204,7 @@ There are multiple ways of loading a sparse matrix in FlashR.
 ```
 > library(FlashR)
 > fg.set.conf("matrix/conf/run_test.txt")
-> m <- fm.load.sparse.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
+> m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
 > multiply <- function(x, extra) t(m) %*% (m %*% x)
 > res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
 > res$vals
@@ -217,7 +217,7 @@ To compute eigenvalues with ARPACK and FlashR,
 ```
 > library(FlashR)
 > fg.set.conf("matrix/conf/run_test.txt")
-> m <- fm.load.sparse.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
+> m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
 > multiply <- function(x, extra) as.vector(t(m) %*% (m %*% fm.as.vector(x)))
 > res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
 > res$values
