@@ -39,3 +39,37 @@ We compute eigenvalues of the largest connected component.
 > multiply <- function(x, extra) as.vector(t(m) %*% (m %*% fm.as.vector(x)))
 > res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
 ```
+
+## Compute eigenvalues for a larger graph
+Initialize FlashR.
+```R
+> library(FlashR)
+> fg.set.conf("matrix/conf/run_test-IM.txt")
+```
+
+List all of the graphs stored on SAFS.
+```R
+> fg.list.graphs()
+             name in.mem
+1  friendster-lcc  FALSE
+2      page-graph  FALSE
+3   rmat-100M-160  FALSE
+4 rmat-100M-160-u  FALSE
+5    rmat-100M-40  FALSE
+6  rmat-100M-40-u  FALSE
+7     twitter-lcc  FALSE
+8            wiki  FALSE
+```
+
+```R
+> fg <- fg.get.graph("friendster-lcc")      
+> m <- fm.get.matrix(fg)
+```
+
+```R
+> multiply <- function(x, extra) t(m) %*% (m %*% x)
+> res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
+> res$vals
+ [1] 693304.9 407554.7 312981.7 272623.5 257470.4 220616.7 204678.5 184447.2
+ [9] 178047.9 177168.6
+```
