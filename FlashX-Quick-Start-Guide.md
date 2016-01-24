@@ -146,7 +146,7 @@ In addition, users also need to specify the following parameters for FlashGraph.
 * `num_io_threads`: the number of I/O threads per NUMA node.
 
 Users can use the following function to configure FlashR.
-```
+```R
 > fg.set.conf("flash-graph/conf/run_test.txt")
 ```
 
@@ -154,13 +154,13 @@ Users can use the following function to configure FlashR.
 Users can run graph algorithms provided by FlashGraph in FlashR.
 
 Users can load a graph in both text edge list format and the FlashGraph format. If users provide a the text edge list format, FlashR will construct the FlashGraph format directly. e.g., both of the following commands loads the wiki-Vote graph to FlashR (assume the text edge list and the FlashGraph image are both in the current directory).
-```
+```R
 g <- fg.load.graph("./wiki-Vote.txt", directed=TRUE)
 g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
 ```
 
 Here shows an example of running PageRank.
-```
+```R
 > library(FlashR)
 > fg.set.conf("flash-graph/conf/run_test.txt")
 > g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
@@ -190,18 +190,18 @@ wiki.mat  wiki.mat_idx  wiki_t.mat  wiki_t.mat_idx
 ### Load a sparse matrix in FlashR
 There are multiple ways of loading a sparse matrix in FlashR.
 * Users can load a graph image in FlashGraph format and get a sparse matrix.
-```
+```R
 > g <- fg.load.graph("./wiki-Vote.adj", "./wiki-Vote.index")
 > m <- fm.get.matrix(g)
 ```
 * Users can load a sparse matrix image directly.
-```
+```R
 > m <- fm.load.matrix("./wiki.mat", "./wiki.mat_idx", "./wiki_t.mat", "./wiki_t.mat_idx")
 ```
 
 ### Run FlashEigen
 `fm.eigen` is the R wrapper of FlashEigen. It is designed to have a very similar interface to ARPACK in iGraph. Below shows an example of using `fm.eigen` to compute SVD on the asymmetric matrix. Currently, FlashEigen only supports computing eigenvalues on symmetric matrices.
-```
+```R
 > library(FlashR)
 > fg.set.conf("matrix/conf/run_test.txt")
 > m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
@@ -214,7 +214,7 @@ There are multiple ways of loading a sparse matrix in FlashR.
 
 ### Run FlashR + ARPACK
 To compute eigenvalues with ARPACK and FlashR,
-```
+```R
 > library(FlashR)
 > fg.set.conf("matrix/conf/run_test.txt")
 > m <- fm.load.matrix("wiki.mat", "wiki.mat_idx", "wiki_t.mat", "wiki_t.mat_idx")
