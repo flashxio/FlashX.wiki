@@ -65,7 +65,7 @@ Initialize FlashR.
 > fg.set.conf("run_test.txt")
 ```
 
-List all of the graphs stored on SAFS.
+List all of the graphs stored on SAFS. This function lists the names of all the graphs on SAFS. To get a graph listed by this function, the graph must have two files named with `graph_name.adj` and `graph_name.index` on SAFS.
 ```R
 > fg.list.graphs()
              name in.mem
@@ -79,11 +79,13 @@ List all of the graphs stored on SAFS.
 8            wiki  FALSE
 ```
 
+Get a reference to the friendster graph and then reference it as a sparse matrix. Note: the functions don't load a graph to memory, nor converting it to a sparse matrix physically. We support sparse matrix multiplication on a graph in the FlashGraph format.
 ```R
 > fg <- fg.get.graph("friendster")      
 > m <- fm.get.matrix(fg)
 ```
 
+Compute 10 eigenvalues of the graph with FlashEigen.
 ```R
 > multiply <- function(x, extra) m %*% x
 > res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
