@@ -96,5 +96,5 @@ Compute 10 eigenvalues of the graph with FlashEigen.
 
 Run KMeans on the 10 eigenvectors. The [KMeans](https://github.com/icoming/FlashX/blob/release/Rpkg/R/KMeans.R) is implemented with R.
 ```R
-> fm.KMeans(res$vecs, K=10, debug=TRUE)
+> fm.KMeans(res$vecs, K=10)
 ```
