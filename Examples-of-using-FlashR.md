@@ -61,7 +61,7 @@ build/utils/SAFS-util run_test.txt load friendster.index friendster.index
 Initialize FlashR.
 ```R
 > library(FlashR)
-> fg.set.conf("run_test-IM.txt")
+> fg.set.conf("run_test.txt")
 ```
 
 List all of the graphs stored on SAFS.
