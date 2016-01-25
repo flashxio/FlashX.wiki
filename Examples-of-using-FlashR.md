@@ -1,11 +1,9 @@
-## Spectral analysis
-Load FlashR
+## Spectral analysis on a median-size graph
+Here shows the steps of performing spectral analysis on an undirected graph with 4,036,538 vertices and 34,681,189 edges. The graph is downloaded at [SNAP](http://snap.stanford.edu/data/com-LiveJournal.html).
+
+Load FlashR in R and configure it with a configuration file in the current directory.
 ```R
 > library(FlashR)
-```
-
-Configure FlashR with a configuration file in the current directory.
-```R
 > fg.set.conf("./run_test.txt")
 ```
 
@@ -40,7 +38,9 @@ We compute eigenvalues of the largest connected component.
 > res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
 ```
 
-## Compute eigenvalues for a larger graph
+## Spectral analysis on a larger graph
+To compute eigenvalues of a larger graph, users may need to store the graph on SAFS. Here shows the steps of computing eigenvalues of a larger graph, which has 65,608,366 vertices and 1,806,067,135 edges. The text edge list format of the graph can be downloaded at [SNAP](http://snap.stanford.edu/data/com-Friendster.html).
+
 Initialize FlashR.
 ```R
 > library(FlashR)
