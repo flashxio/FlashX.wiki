@@ -52,7 +52,7 @@ Use the tool `el2fg` to convert the edge list file in text format to the FlashGr
 build/matrix/utils/el2fg run_test.txt com-friendster.ungraph.txt.gz friendster
 ```
 
-Load the graph file and its index to SAFS with `SAFS-util`. When loading a graph file and its index to SAFS, users need to make sure the graph file on SAFS has to have the extension name ".adj" and the index file has to have the extension name ".index".
+Load the graph file and its index to SAFS with `SAFS-util`. When loading a graph file and its index to SAFS, users need to make sure the graph file on SAFS has to have the extension name `.adj` and the index file has to have the extension name `.index`.
 ```
 build/utils/SAFS-util run_test.txt load wiki-Vote wiki-Vote.adj
 build/utils/SAFS-util run_test.txt load wiki-Vote-index wiki-Vote.index
