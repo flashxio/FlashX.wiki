@@ -34,7 +34,7 @@ FlashGraph ./com-lj.ungraph.txt.gz-sub (U): 3997962 34681189
 We compute eigenvalues of the largest connected component.
 ```R
 > m <- fm.get.matrix(lcc)
-> multiply <- function(x, extra) as.vector(t(m) %*% (m %*% fm.as.vector(x)))
+> multiply <- function(x, extra) as.vector(m %*% fm.as.vector(x))
 > res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
 ```
 
@@ -84,7 +84,7 @@ List all of the graphs stored on SAFS.
 ```
 
 ```R
-> multiply <- function(x, extra) t(m) %*% (m %*% x)
+> multiply <- function(x, extra) m %*% x
 > res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
 > res$vals
  [1] 693304.9 407554.7 312981.7 272623.5 257470.4 220616.7 204678.5 184447.2
