@@ -54,8 +54,8 @@ build/matrix/utils/el2fg run_test.txt com-friendster.ungraph.txt.gz friendster
 
 Load the graph file and its index to SAFS with `SAFS-util`. When loading a graph file and its index to SAFS, users need to make sure the graph file on SAFS has to have the extension name `.adj` and the index file has to have the extension name `.index`.
 ```
-build/utils/SAFS-util run_test.txt load wiki-Vote wiki-Vote.adj
-build/utils/SAFS-util run_test.txt load wiki-Vote-index wiki-Vote.index
+build/utils/SAFS-util run_test.txt load friendster.adj friendster.adj
+build/utils/SAFS-util run_test.txt load friendster.index friendster.index
 ```
 
 Initialize FlashR.
