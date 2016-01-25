@@ -44,8 +44,9 @@ To compute eigenvalues of a larger graph, users may need to store the graph on S
 To perform computation on graphs stored on SAFS, users need to construct a graph in FlashGraph format and load it to SAFS in advance. We assume users have followed the steps in shown in [FlashX Quick Start Guide](https://github.com/icoming/FlashX/wiki/FlashX-Quick-Start-Guide) to configure SAFS.
 
 Go to the top directory of FlashX and download the graph.
-
-` wget http://snap.stanford.edu/data/bigdata/communities/com-friendster.ungraph.txt.gz`
+```
+wget http://snap.stanford.edu/data/bigdata/communities/com-friendster.ungraph.txt.gz
+```
 
 Use the tool `el2fg` to convert the edge list file in text format to the FlashGraph format. The command below creates two files `friendster.adj` and `friendster.index`.
 ```
