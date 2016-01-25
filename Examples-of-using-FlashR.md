@@ -40,6 +40,7 @@ We compute eigenvalues of the largest connected component.
 
 ## Spectral analysis on a larger graph
 To compute eigenvalues of a larger graph, users may need to store the graph on SAFS. Here shows the steps of computing eigenvalues of a larger graph, which has 65,608,366 vertices and 1,806,067,135 edges. The text edge list format of the graph can be downloaded at [SNAP](http://snap.stanford.edu/data/com-Friendster.html).
+To perform computation on graphs stored on SAFS, users need to construct a graph in FlashGraph format and load it to SAFS in advance. Users can follow the steps in shown in [FlashX Quick Start Guide](https://github.com/icoming/FlashX/wiki/FlashX-Quick-Start-Guide) to perform these steps. Here we assume that we have converted the graph to the FlashGraph format and loaded to SAFS. We name it with "friendster-lcc".
 
 Initialize FlashR.
 ```R
