@@ -40,19 +40,35 @@ We compute eigenvalues of the largest connected component.
 
 ## Spectral analysis on a larger graph
 To compute eigenvalues of a larger graph, users may need to store the graph on SAFS. Here shows the steps of computing eigenvalues of a larger graph, which has 65,608,366 vertices and 1,806,067,135 edges. The text edge list format of the graph can be downloaded at [SNAP](http://snap.stanford.edu/data/com-Friendster.html).
-To perform computation on graphs stored on SAFS, users need to construct a graph in FlashGraph format and load it to SAFS in advance. Users can follow the steps in shown in [FlashX Quick Start Guide](https://github.com/icoming/FlashX/wiki/FlashX-Quick-Start-Guide) to perform these steps. Here we assume that we have converted the graph to the FlashGraph format and loaded to SAFS. We name it with "friendster-lcc".
+
+To perform computation on graphs stored on SAFS, users need to construct a graph in FlashGraph format and load it to SAFS in advance. We assume users have followed the steps in shown in [FlashX Quick Start Guide](https://github.com/icoming/FlashX/wiki/FlashX-Quick-Start-Guide) to configure SAFS.
+
+Go to the top directory of FlashX and download the graph.
+
+` wget http://snap.stanford.edu/data/bigdata/communities/com-friendster.ungraph.txt.gz`
+
+Use the tool `el2fg` to convert the edge list file in text format to the FlashGraph format. The command below creates two files `friendster.adj` and `friendster.index`.
+```
+build/matrix/utils/el2fg run_test.txt com-friendster.ungraph.txt.gz friendster
+```
+
+Load the graph file and its index to SAFS with `SAFS-util`. When loading a graph file and its index to SAFS, users need to make sure the graph file on SAFS has to have the extension name ".adj" and the index file has to have the extension name ".index".
+```
+build/utils/SAFS-util run_test.txt load wiki-Vote wiki-Vote.adj
+build/utils/SAFS-util run_test.txt load wiki-Vote-index wiki-Vote.index
+```
 
 Initialize FlashR.
 ```R
 > library(FlashR)
-> fg.set.conf("matrix/conf/run_test-IM.txt")
+> fg.set.conf("run_test-IM.txt")
 ```
 
 List all of the graphs stored on SAFS.
 ```R
 > fg.list.graphs()
              name in.mem
-1  friendster-lcc  FALSE
+1      friendster  FALSE
 2      page-graph  FALSE
 3   rmat-100M-160  FALSE
 4 rmat-100M-160-u  FALSE
@@ -63,7 +79,7 @@ List all of the graphs stored on SAFS.
 ```
 
 ```R
-> fg <- fg.get.graph("friendster-lcc")      
+> fg <- fg.get.graph("friendster")      
 > m <- fm.get.matrix(fg)
 ```
 
