@@ -4,7 +4,7 @@
 When launching an Amazon instance, the first step is to choose an Amazon Machine Image (AMI). Instead of choosing an AMI in "Quick Start" tab, users can choose one from "Community AMIs". Users can search for "FlashX". Currently, there is an AMI named "FlashX-v1" in the search result. After choosing the wanted AMI, users can launch an Amazon instance. Users can select an instance type based on their needs. To run FlashX on SSDs, users can choose `i2` instances. The largest `i2` instance is `i2.8xlarge`, which has 8 SSDs.
 
 ## Configure FlashX in an Amazon instance
-The FlashX AMI has preinstalled all of the FlashX components in `/home/ubuntu/FlashX`. FlashX is compiled in `/home/ubuntu/FlashX/build` and FlashR is installed in `/home/ubuntu/R/x86_64-pc-linux-gnu-library/3.2`.
+The FlashX AMI has preinstalled all of the FlashX components in `/home/ubuntu/FlashX`. FlashX is compiled in `/home/ubuntu/FlashX/build` and FlashR has been preinstalled.
 
 Users need to slightly adjust its configuration file to fully utilize the computation and storage potential of an Amazon instance. The default configuration file `conf/run_amazon.txt` enables 4 threads in a single NUMA node. Users can adjust two parameters `threads` and `num_nodes` in the configuration file to set the number of threads and the number of NUMA nodes properly.
 
