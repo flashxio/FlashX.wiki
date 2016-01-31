@@ -38,6 +38,11 @@ We compute eigenvalues of the largest connected component.
 > res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
 ```
 
+Run KMeans on the 10 eigenvectors.
+```R
+> kmeans.res <- fg.kmeans(res$vectors, K=10)
+```
+
 ## Spectral analysis on a larger graph
 To compute eigenvalues of a larger graph, users may need to store the graph on SAFS. Here shows the steps of computing eigenvalues of a larger graph, which has 65,608,366 vertices and 1,806,067,135 edges. The text edge list format of the graph can be downloaded at [SNAP](http://snap.stanford.edu/data/com-Friendster.html).
 
@@ -92,9 +97,4 @@ Compute 10 eigenvalues of the graph with FlashEigen.
 > res$vals
  [1] 693304.9 407554.7 312981.7 272623.5 257470.4 220616.7 204678.5 184447.2
  [9] 178047.9 177168.6
-```
-
-Run KMeans on the 10 eigenvectors. The [KMeans](https://github.com/icoming/FlashX/blob/release/Rpkg/R/KMeans.R) is implemented with R.
-```R
-> fm.KMeans(res$vecs, K=10)
 ```
