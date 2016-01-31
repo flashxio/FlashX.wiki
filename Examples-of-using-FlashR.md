@@ -97,3 +97,8 @@ Compute 10 eigenvalues of the graph with FlashEigen.
  [1] 693304.9 407554.7 312981.7 272623.5 257470.4 220616.7 204678.5 184447.2
  [9] 178047.9 177168.6
 ```
+
+Run KMeans on the 10 eigenvectors.
+```R
+> kmeans.res <- fg.kmeans(as.matrix(res$vecs), k=10)
+```
