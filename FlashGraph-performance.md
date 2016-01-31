@@ -38,9 +38,16 @@ Figure 2. The runtime dollars of FlashGraph vs. distributed graph engines.
 
 FlashGraph enables us to process very large graphs in a single machine. Here we demonstrate that FlashGraph can process a real-world [hyperlink page graph](http://webdatacommons.org/hyperlinkgraph/) (3.4B vertices and 129B edges) in a single machine. The table below shows the performance of the same graph applications as above. It also includes the performance of Betweenness centrality (BC) from a single vertex.
 
-![runtime on page graph](http://www.cs.jhu.edu/~zhengda/FlashGraph/pg-perf.png)
+|             | Runtime (sec) | Memory (GB) |
+| ----------- |:-------------:| -----------:|
+| BFS         | 298           | 22          |
+| Betweenness | 595           | 81          |
+| Triangle    | 7818          | 55          |
+| WCC         | 461           | 47          |
+| PageRank    | 2041          | 46          |
+Table 3. The runtime of FlashGraph on the Page graph on HW1.
 
-FlashGraph takes only eight minutes to traverse the page graph (3.5B vertices and 128B edges) with a cache size of 4GB and less than six minutes with a cache size of 256 GB.
+FlashGraph takes only six minutes to traverse the page graph (3.5B vertices and 128B edges) with a cache size of 4GB.
 [Pregel](http://dl.acm.org/citation.cfm?id=1807184) used 300 multicore machines to
 run the shortest path algorithm on their largest random graph (1B vertices and 127B edges)
 and took a little over ten minutes. More recently,
@@ -49,4 +56,4 @@ took over ten minutes to perform breadth-first search on a
 graph of one billion vertices and 13 billion edges on 14 12-core
 machines.
 
-FlashGraph takes 75 minutes to run 30 iterations of PageRank on the page graph. Based on a recent talk by the main developer of [Giraph](http://www.youtube.com/watch?v=b5Qmz4zPj-M), Giraph running with 20 workers can run five iterations of PageRank on a graph with 5 billion edges in approx. 75 minutes.
+FlashGraph takes 34 minutes to run 30 iterations of PageRank on the page graph. Based on a recent talk by the main developer of [Giraph](http://www.youtube.com/watch?v=b5Qmz4zPj-M), Giraph running with 20 workers can run five iterations of PageRank on a graph with 5 billion edges in approx. 75 minutes.
