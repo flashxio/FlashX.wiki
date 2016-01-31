@@ -1,10 +1,9 @@
 ## Spectral analysis on a median-size graph
 Here shows the steps of performing spectral analysis on an undirected graph with 4,036,538 vertices and 34,681,189 edges. The graph is downloaded at [SNAP](http://snap.stanford.edu/data/com-LiveJournal.html).
 
-Load FlashR in R and configure it with a configuration file in the current directory.
+Load FlashR in R.
 ```R
 > library(FlashR)
-> fg.set.conf("./run_test.txt")
 ```
 
 FlashR loads a graph in the text edge list format and constructs a FlashGraph graph automatically. FlashR is able to construct from a zipped file. The constructed graph is an undirected graph with 4,036,538 vertices and 34,681,189 edges.
