@@ -40,7 +40,7 @@ We compute eigenvalues of the largest connected component.
 
 Run KMeans on the 10 eigenvectors.
 ```R
-> kmeans.res <- fg.kmeans(res$vectors, K=10)
+> kmeans.res <- fg.kmeans(res$vectors, k=10)
 ```
 
 ## Spectral analysis on a larger graph
