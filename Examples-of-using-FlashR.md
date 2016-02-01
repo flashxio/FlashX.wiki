@@ -39,8 +39,9 @@ FlashGraph ./com-lj.ungraph.txt.gz-sub (U): 3997962 34681189
 We compute eigenvalues of the largest connected component.
 ```R
 > m <- fm.get.matrix(lcc)
-> multiply <- function(x, extra) as.vector(m %*% fm.as.vector(x))
-> res <- arpack(multiply, sym=TRUE, options=list(n=nrow(m), nev=10, ncv=20))
+> multiply <- function(x, extra) m %*% x
+> res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
+> res$vals
 ```
 
 Run KMeans on the 10 eigenvectors.
