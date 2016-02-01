@@ -50,7 +50,7 @@ Run KMeans on the 10 eigenvectors.
 ```
 
 Here summaries all the computation
-```
+```R
 library(FlashR)
 fg <- fg.load.graph("./com-lj.ungraph.txt.gz", directed=FALSE)
 cc <- fg.clusters(fg, mode="weak")
