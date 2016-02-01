@@ -49,6 +49,19 @@ Run KMeans on the 10 eigenvectors.
 > kmeans.res <- fg.kmeans(as.matrix(res$vecs), k=10, max.iters=100)
 ```
 
+Here summaries all the computation
+```
+library(FlashR)
+fg <- fg.load.graph("./com-lj.ungraph.txt.gz", directed=FALSE)
+cc <- fg.clusters(fg, mode="weak")
+lccV <- which(cc == 0)
+lcc <- fg.fetch.subgraph(fg, vertices=lccV - 1, compress=TRUE)
+m <- fm.get.matrix(lcc)
+multiply <- function(x, extra) m %*% x
+res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
+kmeans.res <- fg.kmeans(as.matrix(res$vecs), k=10, max.iters=100)
+```
+
 ## Spectral analysis on a larger graph
 To compute eigenvalues of a larger graph, users may need to store the graph on SAFS. Here shows the steps of computing eigenvalues of a larger graph, which has 65,608,366 vertices and 1,806,067,135 edges. The text edge list format of the graph can be downloaded at [SNAP](http://snap.stanford.edu/data/com-Friendster.html).
 
