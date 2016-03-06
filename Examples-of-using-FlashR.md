@@ -40,7 +40,7 @@ FlashGraph ./com-lj.ungraph.txt.gz-sub (U): 3997962 34681189
 
 We compute eigenvalues of the largest connected component.
 ```R
-> m <- fm.get.matrix(lcc)
+> m <- fm.get.sparse.matrix(lcc)
 > multiply <- function(x, extra) m %*% x
 > res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
 > res$vals
@@ -59,7 +59,7 @@ cc <- fg.clusters(fg, mode="weak")
 tcc <- table(cc)
 lccV <- which(cc == as.integer(names(which(tcc == max(tcc)))))
 lcc <- fg.fetch.subgraph(fg, vertices=lccV - 1, compress=TRUE)
-m <- fm.get.matrix(lcc)
+m <- fm.get.sparse.matrix(lcc)
 multiply <- function(x, extra) m %*% x
 res <- fm.eigen(multiply, options=list(n=dim(m)[1], nev=10))
 kmeans.res <- fg.kmeans(as.matrix(res$vecs), k=10, max.iters=100)
@@ -109,7 +109,7 @@ List all of the graphs stored on SAFS. This function lists the names of all the 
 Get a reference to the friendster graph and then reference it as a sparse matrix. Note: the functions don't load a graph to memory, nor converting it to a sparse matrix physically. We support sparse matrix multiplication on a graph in the FlashGraph format.
 ```R
 > fg <- fg.get.graph("friendster")      
-> m <- fm.get.matrix(fg)
+> m <- fm.get.sparse.matrix(fg)
 ```
 
 Compute 10 eigenvalues of the graph with FlashEigen.
