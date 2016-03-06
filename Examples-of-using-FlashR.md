@@ -56,7 +56,8 @@ Here summaries all the computation
 library(FlashR)
 fg <- fg.load.graph("./com-lj.ungraph.txt.gz", directed=FALSE)
 cc <- fg.clusters(fg, mode="weak")
-lccV <- which(cc == 0)
+tcc <- table(cc)
+lccV <- which(cc == as.integer(names(which(tcc == max(tcc)))))
 lcc <- fg.fetch.subgraph(fg, vertices=lccV - 1, compress=TRUE)
 m <- fm.get.matrix(lcc)
 multiply <- function(x, extra) m %*% x
