@@ -30,7 +30,9 @@ cc
 
 We extract the largest connected component from the graph and construct a new graph with the largest connected component. The new graph has 3,997,962 vertices and 34,681,189 edges.
 ```R
-> lccV <- which(cc == 0)
+> tcc <- table(cc)
+> lccV <- which(cc == as.integer(names(which(tcc == max(tcc)))))
+
 > lcc <- fg.fetch.subgraph(fg, vertices=lccV - 1, compress=TRUE)
 > lcc
 FlashGraph ./com-lj.ungraph.txt.gz-sub (U): 3997962 34681189
