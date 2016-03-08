@@ -107,16 +107,14 @@ fm.create.agg.op(agg, combine, name)
 FlashR implements many R functions in the base package to mimic the R programming environment. Although we have a goal of having these functions as similar as possible to the original R functions, we do not provide 100% compatibility with the original R version for some functions. Overall, we try to provide similarity under the condition of not sacrificing performance. Below shows a list of R functions in the base package currently supported by FlashR. In the future, more functions will be provided.
 
 The following functions have exactly the same interface as the original R function.
-* `dim, nrow, ncol, length, typeof, t`
-* `abs, sqrt, ceiling, floor, round, log, log2, log10, exp`
+* matrix info: `dim, nrow, ncol, length, typeof`
+* change matrix shape: `t`
+* element-wise unary: `abs, sqrt, ceiling, floor, round, log, log2, log10, exp, !, -`
+* inner product: `%*%, crossprod, tcrossprod`
+* aggregation: `sum, min, max, range, all, any, mean, rowSums, colSums, rowMeans, colMeans, sd, cov, cov.wt`
 
-The following functions have exactly the same interface as the original R functions. When they are applied to a matrix and a vector, it requires the vector has the same length as the columns in the matrix.
-* `+, -, *, /, %*%`
-* `==, !=, >, >=, <, <=, !`
-
-The following functions have exactly the same interface as the original R functions, but currently we don't support some functionality such as removing missing values.
-* `sum, min, max, mean, sd, pmin, pmax`
-* `rowSums, colSums, rowMeans, colMeans`
+Many binary operations have exactly the same interface as the original R functions. When they are applied to a matrix and a vector, it requires the vector has the same length as the columns in the matrix.
+* `+, -, *, /, pmin, pmax, `==, !=, >, >=, <, <=, |, &, sweep`
 
 Some of them have slightly different interface and semantics. These slightly different functions always start with "fm." to indicate that they are actually FlashR functions. In the future, we will provide implementations with exactly the same interface and semantics as the original R functions.
 * `fm.table`
