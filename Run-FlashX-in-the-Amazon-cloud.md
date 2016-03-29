@@ -3,7 +3,7 @@
 ## Launch an instance with an FlashX AMI
 The FlashX AMI is in US West (Oregon). Before launching an Amazon instance, users need to choose the right region.
 
-When launching an Amazon instance, the first step is to choose an Amazon Machine Image (AMI). Instead of choosing an AMI in "Quick Start" tab, users can choose one from "Community AMIs". Users can search for "FlashX". Currently, there is an AMI named "FlashX-v1" in the search result. After choosing the wanted AMI, users can launch an Amazon instance. Users can select an instance type based on their needs. To run FlashX on SSDs, users can choose `i2` instances. The largest `i2` instance is `i2.8xlarge`, which has 8 SSDs.
+When launching an Amazon instance, the first step is to choose an Amazon Machine Image (AMI). Instead of choosing an AMI in "Quick Start" tab, users can choose one from "Community AMIs". Users can search for "FlashX". Currently, there is an AMI named "FlashX-v" with different version numbers in the search result. After choosing the wanted AMI, users can launch an Amazon instance. Users can select an instance type based on their needs. To run FlashX on SSDs, users can choose `i2` instances. The largest `i2` instance is `i2.8xlarge`, which has 8 SSDs.
 
 For users who aren't familiar with the Amazon cloud, please refer to [Get Started](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html) for details.
 
