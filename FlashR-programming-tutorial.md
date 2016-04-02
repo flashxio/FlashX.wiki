@@ -186,5 +186,5 @@ centers <- diag(1/cnts$Freq) %*% centers
 ## Requirements for FlashR users
 
 There are two requirements for FlashR users to get the best performance out of FlashR:
-Array-oriented programming
-Understand space & computation complexity
+* Array-oriented programming
+* Understand space & computation complexity
