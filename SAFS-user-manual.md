@@ -120,43 +120,45 @@ The following pseudocode illustrates a use case of SAFS' asynchronous I/O interf
 ```C++
 class compute_callback: public callback
 {
-public:
-	virtual int invoke(io_request *reqs[], int num);
-};
-
+    public:
+        virtual int invoke(io_request *reqs[], int num);
+};  
+    
 int compute_callback::invoke(io_request *reqs[], int num)
 {
-	for (int i = 0; i < num; i++) {
-		off_t off = reqs[i]->get_offset();
-		char *buf = reqs[i]->get_buf();
-		run_computation(buf, reqs[i]->get_size());
-		free(buf);
-	}
-	return 0;
+    for (int i = 0; i < num; i++) {
+        char *buf = reqs[i]->get_buf();
+        run_computation(buf, reqs[i]->get_size());
+        free(buf);
+    }
+    return 0;
+}   
+    
+static void test(const std::string &graph_file, const std::vector<task> &tasks)
+{
+    config_map::ptr configs = config_map::create(conf_file);
+    init_io_system(configs);
+    file_io_factory::shared_ptr factory = create_io_factory(graph_file,
+            REMOTE_ACCESS);
+    io_interface::ptr io = create_io(factory, thread::get_curr_thread());
+    io->set_callback(callback::ptr(new compute_callback()));
+
+    int max_ios = 20;
+    BOOST_FOREACH(task t, tasks) {
+        while (io->num_pending_ios() >= max_ios)
+            io->wait4complete(1);
+
+        // This is directed I/O. Memory buffer, I/O offset and I/O size
+        // all need to be aligned to the I/O block size.
+        size_t io_size = ROUNDUP_PAGE(t.get_size());
+        data_loc_t loc(factory->get_file_id(), t.get_offset());
+        // The buffer will be free'd in the callback function.
+        char *buf = (char *) valloc(io_size);
+        io_request req(buf, loc, io_size, READ);
+        io->access(&req, 1);
+    }
+    io->wait4complete(io->num_pending_ios());
 }
-
-config_map::ptr configs = config_map::create(conf_file);
-init_io_system(configs);
-file_io_factory::shared_ptr factory = create_io_factory(graph_file,
-		REMOTE_ACCESS);
-io_interface::ptr io = factory->create_io(thread::get_curr_thread());
-io->set_callback(callback::ptr(new compute_callback()));
-
-int max_ios = 20;
-BOOST_FOREACH(task t, tasks) {
-	while (io->num_pending_ios() >= max_ios)
-		io->wait4complete(1);
-
-	// This is directed I/O. Memory buffer, I/O offset and I/O size
-	// all need to be aligned to the I/O block size.
-	size_t io_size = ROUNDUP_PAGE(t.get_size());
-	data_loc_t loc(factory->get_file_id(), t.get_offset());
-	// The buffer will be free'd in the callback function.
-	char *buf = (char *) valloc(io_size);
-	io_request req(buf, loc, io_size, READ);
-	io->access(&req, 1);
-}
-io->wait4complete(io->num_pending_ios());
 ```
 
 ## Utility tool in SAFS
