@@ -57,7 +57,7 @@ public:
 
 ### Asynchronous read and write
 
-Users can use the following set of methods to use asynchronous I/O. First, users need to implement the `callback` interface and register it to an `io_interface` object to get notification of completion of I/O requests before issuing any I/O requests. Then, they use the asynchronous version of the `access` method to issue I/O requests. When a request completes, the `callback` is invoked. It is guaranteed that the `callback` object will be invoked in the same thread where the object is associated to. An `io_interface` instance does not limit the number of parallel I/O requests that can be issued to it. Users need to monitor and limit the number of incomplete I/O requests themselves.
+Users can use the following set of methods to use asynchronous I/O. First, users need to implement the `callback` interface and register it to an `io_interface` object to get notification of completion of I/O requests before issuing any I/O requests. Then, they use the asynchronous version of the `access` method to issue I/O requests. When a request completes, the `callback` is invoked. It is guaranteed that the `callback` object will be invoked in the same thread where the I/O request was issued. An `io_interface` instance does not limit the number of parallel I/O requests that can be issued to it. Users can monitor the number of incomplete I/O requests with the `num_pending_ios` method and wait for the I/O to complete with the `wait4complete` method.
 
 <pre>
 class io_interface
