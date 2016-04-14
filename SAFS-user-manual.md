@@ -73,7 +73,7 @@ public:
     /* Get the number of pending I/O requests. */
     int num_pending_ios() const;
     /* set the callback function. */
-    bool set_callback(callback *);
+    bool set_callback(callback::ptr);
 };
 </pre>
 
@@ -94,8 +94,7 @@ config_map::ptr configs = config_map::create(conf_file);
 init_io_system(configs);
 file_io_factory::shared_ptr factory = create_io_factory(graph_file,
 		REMOTE_ACCESS);
-io_interface::ptr io = factory->create_io(
-		thread::get_curr_thread());
+io_interface::ptr io = factory->create_io(thread::get_curr_thread());
 
 char *buf = NULL;
 size_t buf_capacity = 0;
@@ -160,7 +159,7 @@ init_io_system(configs);
 file_io_factory::shared_ptr factory = create_io_factory(graph_file,
 		REMOTE_ACCESS);
 io_interface::ptr io = factory->create_io(thread::get_curr_thread());
-io->set_callback(new multiply_callback(tasks));
+io->set_callback(callback::ptr(new multiply_callback(tasks)));
 
 int max_ios = 20;
 BOOST_FOREACH(task t, tasks) {
