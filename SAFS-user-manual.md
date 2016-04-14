@@ -6,7 +6,7 @@ SAFS is user space filesystem designed to access a large SSD array. The goal of 
 
 The class `safs_file` represents an SAFS file and provides a few methods for some metadata operations such as creating a file, deleting a file and renaming a file.
 
-<pre>
+```C++
 class safs_file
 {
 public:
@@ -23,13 +23,13 @@ public:
     /* Rename the SAFS file to a new name. */
     bool rename(const std::string &new_name);
 };
-</pre>
+```
 
 SAFS does not support directories. The function `get_all_safs_files` returns all files in SAFS.
 
-<pre>
+```C++
 size_t get_all_safs_files(std::set<std::string> &files);
-</pre>
+```
 
 ## File access
 
@@ -46,14 +46,14 @@ Opening a file involves in two steps: invoking `create_io_factory` to create a `
 ### Synchronous read and write
 
 A user can use the following method of `io_interface` to issue synchronous I/O requests. `access_method` determines whether it is a read or write request: 0 indicates read and 1 indicates write.
-<pre>
+```C++
 class io_interface
 {
 public:
     io_status access(char *buf, off_t off, ssize_t size, int access_method);
     ...
 };
-</pre>
+```
 
 ### Asynchronous read and write
 
@@ -75,21 +75,19 @@ public:
     /* set the callback function. */
     bool set_callback(callback::ptr);
 };
-```
 
-<pre>
 class callback
 {
 public:
     virtual int invoke(io_request *reqs[], int num) = 0;
 };
-</pre>
+```
 
 ## A simple example of using the library
 
 The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
 
-<pre>
+```C++
 config_map::ptr configs = config_map::create(conf_file);
 init_io_system(configs);
 file_io_factory::shared_ptr factory = create_io_factory(graph_file,
@@ -115,11 +113,11 @@ BOOST_FOREACH(task t, tasks) {
 	run_computation(buf, t.get_size());
 }
 free(buf);
-</pre>
+```
 
 The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a `callback` class and the computation is performed in the `callback` class.
 
-<pre>
+```C++
 class multiply_callback: public callback
 {
 	const std::vector<task> &tasks;
@@ -176,7 +174,7 @@ BOOST_FOREACH(task t, tasks) {
 	io->access(&req, 1);
 }
 io->wait4complete(io->num_pending_ios());
-</pre>
+```
 
 ## Utility tool in SAFS
 
