@@ -88,31 +88,34 @@ public:
 The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
 
 ```C++
-config_map::ptr configs = config_map::create(conf_file);
-init_io_system(configs);
-file_io_factory::shared_ptr factory = create_io_factory(graph_file,
-		REMOTE_ACCESS);
-io_interface::ptr io = factory->create_io(thread::get_curr_thread());
+static void test(const std::string &graph_file, const std::vector<task> &tasks)
+{   
+    config_map::ptr configs = config_map::create(conf_file);
+    init_io_system(configs);
+    file_io_factory::shared_ptr factory = create_io_factory(graph_file,
+                    REMOTE_ACCESS);
+    io_interface::ptr io = create_io(factory, thread::get_curr_thread());
 
-char *buf = NULL;
-size_t buf_capacity = 0;
-BOOST_FOREACH(task t, tasks) {
-	// This is directed I/O. Memory buffer, I/O offset and I/O size
-	// all need to be aligned to the I/O block size.
-	size_t io_size = ROUNDUP_PAGE(t.get_size());
-	data_loc_t loc(factory->get_file_id(), t.get_offset());
-	if (io_size > buf_capacity) {
-		free(buf);
-		buf_capacity = io_size;
-		buf = (char *) valloc(buf_capacity);
-	}
-	assert(buf_capacity >= io_size);
-	io_request req(buf, loc, io_size, READ);
-	io->access(&req, 1);
-	io->wait4complete(1);
-	run_computation(buf, io_size);
+    char *buf = NULL;
+    size_t buf_capacity = 0;
+    BOOST_FOREACH(task t, tasks) {
+        // This is directed I/O. Memory buffer, I/O offset and I/O size
+        // all need to be aligned to the I/O block size.
+        size_t io_size = ROUNDUP_PAGE(t.get_size());
+        data_loc_t loc(factory->get_file_id(), t.get_offset());
+        if (io_size > buf_capacity) {
+            free(buf); 
+            buf_capacity = io_size;
+            buf = (char *) valloc(buf_capacity);
+        }
+        assert(buf_capacity >= io_size);
+        io_request req(buf, loc, io_size, READ);
+        io->access(&req, 1);
+        io->wait4complete(1);
+        run_computation(buf, io_size);
+    }
+    free(buf);
 }
-free(buf);
 ```
 
 The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a `callback` class and the computation is performed in the `callback` class.
