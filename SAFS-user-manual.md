@@ -170,6 +170,7 @@ BOOST_FOREACH(task t, tasks) {
 	// all need to be aligned to the I/O block size.
 	size_t io_size = ROUNDUP_PAGE(t.get_size());
 	data_loc_t loc(factory->get_file_id(), t.get_offset());
+	// The buffer will be free'd in the callback function.
 	char *buf = (char *) valloc(io_size);
 	io_request req(buf, loc, io_size, READ);
 	io->access(&req, 1);
