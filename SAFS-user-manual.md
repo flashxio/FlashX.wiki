@@ -121,9 +121,6 @@ The following pseudocode illustrates a use case of SAFS' asynchronous I/O interf
 class compute_callback: public callback
 {
 public:
-	compute_callback(const std::vector<task> &_tasks): tasks(_tasks) {
-	}
-
 	virtual int invoke(io_request *reqs[], int num);
 };
 
@@ -143,7 +140,7 @@ init_io_system(configs);
 file_io_factory::shared_ptr factory = create_io_factory(graph_file,
 		REMOTE_ACCESS);
 io_interface::ptr io = factory->create_io(thread::get_curr_thread());
-io->set_callback(callback::ptr(new compute_callback(tasks)));
+io->set_callback(callback::ptr(new compute_callback()));
 
 int max_ios = 20;
 BOOST_FOREACH(task t, tasks) {
