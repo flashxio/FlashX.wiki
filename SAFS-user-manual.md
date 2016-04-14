@@ -110,7 +110,7 @@ BOOST_FOREACH(task t, tasks) {
 	io_request req(buf, loc, io_size, READ);
 	io->access(&req, 1);
 	io->wait4complete(1);
-	run_computation(buf, t.get_size());
+	run_computation(buf, io_size);
 }
 free(buf);
 ```
@@ -118,35 +118,21 @@ free(buf);
 The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a `callback` class and the computation is performed in the `callback` class.
 
 ```C++
-class multiply_callback: public callback
+class compute_callback: public callback
 {
-	const std::vector<task> &tasks;
 public:
-	multiply_callback(const std::vector<task> &_tasks): tasks(_tasks) {
+	compute_callback(const std::vector<task> &_tasks): tasks(_tasks) {
 	}
 
 	virtual int invoke(io_request *reqs[], int num);
 };
 
-struct comp_task
-{
-	bool operator()(const task &t1, const task &t2) const {
-		return t1.get_offset() < t2.get_offset();
-	}
-};
-
-int multiply_callback::invoke(io_request *reqs[], int num)
+int compute_callback::invoke(io_request *reqs[], int num)
 {
 	for (int i = 0; i < num; i++) {
 		off_t off = reqs[i]->get_offset();
-		ext_mem_vertex_info info(0, off, 0);
-		std::vector<task>::const_iterator it = std::lower_bound(
-				tasks.begin(), tasks.end(),
-				task(info), comp_task());
-		assert(it != tasks.end());
-		assert(it->get_offset() == off);
 		char *buf = reqs[i]->get_buf();
-		run_multiply(buf, it->get_size());
+		run_computation(buf, reqs[i]->get_size());
 		free(buf);
 	}
 	return 0;
@@ -157,7 +143,7 @@ init_io_system(configs);
 file_io_factory::shared_ptr factory = create_io_factory(graph_file,
 		REMOTE_ACCESS);
 io_interface::ptr io = factory->create_io(thread::get_curr_thread());
-io->set_callback(callback::ptr(new multiply_callback(tasks)));
+io->set_callback(callback::ptr(new compute_callback(tasks)));
 
 int max_ios = 20;
 BOOST_FOREACH(task t, tasks) {
