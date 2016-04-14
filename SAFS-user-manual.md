@@ -118,7 +118,7 @@ BOOST_FOREACH(task t, tasks) {
 free(buf);
 </pre>
 
-The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a callback class and the computation is performed in the callback class.
+The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a `callback` class and the computation is performed in the `callback` class.
 
 <pre>
 class multiply_callback: public callback
