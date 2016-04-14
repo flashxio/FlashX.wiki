@@ -88,7 +88,8 @@ public:
 The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
 
 ```C++
-static void test(const std::string &graph_file, const std::vector<task> &tasks)
+static void test(const std::string conf_file, const std::string &graph_file,
+        const std::vector<task> &tasks)
 {   
     config_map::ptr configs = config_map::create(conf_file);
     init_io_system(configs);
@@ -137,7 +138,8 @@ int compute_callback::invoke(io_request *reqs[], int num)
     return 0;
 }   
     
-static void test(const std::string &graph_file, const std::vector<task> &tasks)
+static void test(const std::string conf_file, const std::string &graph_file,
+        const std::vector<task> &tasks)
 {
     config_map::ptr configs = config_map::create(conf_file);
     init_io_system(configs);
