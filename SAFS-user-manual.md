@@ -89,6 +89,15 @@ public:
 The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
 
 ```C++
+class task
+{
+    // Defined by users.
+    ...
+public:
+    size_t get_size() const;
+    off_t get_offset() const;
+};
+
 static void test(const std::string conf_file, const std::string &graph_file,
         const std::vector<task> &tasks)
 {   
