@@ -84,6 +84,9 @@ public:
 };
 ```
 
+### Multithreading
+When using `file_io_factory` and `io_interface` in multiple threads (a main thread and several worker threads), the recommended approach is to create a single `file_io_factory` for an SAFS file in the main thread and create an `io_interface` in each worker thread.
+
 ## A simple example of using the library
 
 The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
