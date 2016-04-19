@@ -36,6 +36,8 @@ size_t get_all_safs_files(std::set<std::string> &files);
 
 Two classes (`file_io_factory` and `io_interface`) are used for accessing data in a file. The class `file_io_factory` creates and destroys `io_interface` objects, which provides methods to read and write an SAFS file. An `io_interface` instance can only access a single file and can only be used in a single thread. We intentionally make the implementations of `io_interface` **not thread-safe** for the sake of performance. 
 
+When using `file_io_factory` and `io_interface` in multiple threads (a main thread and several worker threads), the recommended approach is to create a single `file_io_factory` for an SAFS file in the main thread and create an `io_interface` in each worker thread.
+
 ### File open and close
 
 The function `create_io_factory` creates a `file_io_factory` instance for a file. It allows a user to specify an access option, which decides what type of the `file_io_factory` instance is created. Right now, SAFS supports two access options: 
@@ -83,9 +85,6 @@ public:
     virtual int invoke(io_request *reqs[], int num) = 0;
 };
 ```
-
-### Multithreading
-When using `file_io_factory` and `io_interface` in multiple threads (a main thread and several worker threads), the recommended approach is to create a single `file_io_factory` for an SAFS file in the main thread and create an `io_interface` in each worker thread.
 
 ## A simple example of using the library
 
