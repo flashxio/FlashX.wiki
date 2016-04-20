@@ -91,6 +91,8 @@ public:
 The following pseudocode illustrates a simple use case of SAFS, which uses its synchronous I/O interface to read data from a file.
 
 ```C++
+#include "io_interface.h"
+
 class task
 {
     // Defined by users.
@@ -134,6 +136,8 @@ static void test(const std::string conf_file, const std::string &graph_file,
 The following pseudocode illustrates a use case of SAFS' asynchronous I/O interface to read data from a file. It is slightly more complex than the synchronous I/O interface. It requires to define a `callback` class and the computation is performed in the `callback` class.
 
 ```C++
+#include "io_interface.h"
+
 class compute_callback: public callback
 {
     public:
