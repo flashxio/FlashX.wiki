@@ -193,18 +193,23 @@ SAFS-util is a tool that helps to manage SAFS. It provides a few commands to ope
 
 
 # Configurations
-SAFS requires proper system configurations to get the maximal performance from an SSD array.
+SAFS requires proper Linux kernel configurations and the filesystem configurations to get the maximal performance from an SSD array.
 
-## System configurations for SAFS:
+## Linux kernel configurations for SAFS:
 SAFS runs on a large SSD array in a machine of non-uniform memory architecture (NUMA), we need to configure the Linux kernel properly to get the maximal performance from the SSD array. Kernel configurations include:
-* evenly distributing interrupts to all CPU cores;
-* using the noop I/O scheduler.
+* evenly distribute interrupts to all CPU cores;
+* use the noop I/O scheduler.
+* set I/O request affinity for each SSD to force I/O request completion on the requesting CPU core;
+* prevent I/O on SSDs from contributing to the entropy pool of the random generator.
+* use a large sector size for SSDs (maximal sector size is a SSD-specific parameter).
 
 We provide two scripts to automate the process.
-* `conf/set_affinity.sh`: The script disables irqbalance and distributes IRQs (Interrupt Requests) to CPU cores evenly. It is only required when we run SAFS on a NUMA machine, and it is **specifically written for an LSI host bus adapter (HBA)**. For other HBAs, users need to adapt the script for their specific hardware. 
-* `conf/set_ssds.pl`: The script takes an input file that contains device files to run SAFS on. The input file has a device file on each line. The script identifies the SSDs that connect to the same HBA controller, and assigns all SSDs in the same HBA to the same NUMA node. It sets I/O request affinity for each device file to `2` to force the request completion on the requesting CPU core. It configures each device file to use the noop I/O scheduler. Then it mounts SSDs to the system, and creates conf/data_files.txt, which is used as the configuration file of the root directories by the library. In conf/data_files.txt, each line has the format: `node_id:path_to_mountpoint`.
+* `conf/set_affinity.sh`: The script distributes IRQs (Interrupt Requests) to CPU cores evenly. It is only required when we run SAFS on a NUMA machine, and it is **specifically written for an LSI host bus adapter (HBA)**. For other HBAs, users need to adapt the script for their specific hardware. 
+* `conf/set_ssds.pl`: The script takes an input file that contains device files to run SAFS on. The input file has a device file on each line. The script sets up the remaining configurations. Then it mounts SSDs to the system, and creates conf/data_files.txt, used as the configuration file of the root directories by the library.
 
 ## The configurations in SAFS
+
+In conf/data_files.txt, each line has the format: `node_id:path_to_mountpoint`.
 
 SAFS defines the following parameters for users to customize SAFS. When SAFS is initialized, users have the opportunity to set them.
 * `root_conf`: a config file that specifies the directories on SSDs where SAFS files are stored. The config file has a line for each directory and the format of each line is `node_id:abs_path_of_directory`. SAFS requires users to provide **absolute paths** to the directories on SSDs.
