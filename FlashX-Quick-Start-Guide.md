@@ -109,7 +109,7 @@ For the purpose of demonstration, FlashGraph provides `run_test.txt` (FlashGraph
 **NOTE: users should never manually create files or directories in the data directories where SAFS runs.** Instead, users should always use `SAFS-util` to operate on SAFS.
 
 ### Step 2: Load graph files to SAFS
-We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file in the native filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS.
+We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file from a Linux filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS. When loading graph files to SAFS, the recommended naming convention is that for a graph named `graph_name`, the graph file should be named with `graph_name.adj` and the index file should be named with `graph_name.index`. This naming convention is important when users run FlashGraph in R.
 ```
 build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote.adj wiki-Vote.adj
 build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote.index wiki-Vote.index
