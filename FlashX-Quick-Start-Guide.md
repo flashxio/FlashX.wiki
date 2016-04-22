@@ -84,7 +84,7 @@ This tool takes a configuration file, a graph file in text edge list and a user-
 For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test.txt`. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
 
 ## Run FlashGraph in the standalone mode
-Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph can load graphs in the FlashGraph format in memory and perform graph algorithms on the in-memory graphs. This is the simplest setup for FlashGraph.
+Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph loads graphs in memory and perform computation on the in-memory graphs. This is the simplest setup for FlashGraph. This mode detects the number of CPU cores and runs in parallel automatically.
 
 FlashGraph provides a few built-in graph algorithm implementations. Users can run these implementations in flash-graph/test-algs/test_algs. test_algs takes three arguments: a FlashGraph config file, a graph file of the FlashGraph format and an index file for the graph file from the local Linux filesystem.
 For example, the command below runs WCC (weakly connected components) on the wiki graph.
@@ -99,7 +99,7 @@ There are 24 components (exclude empty vertices), and largest comp has 7066 vert
 FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. When running FlashGraph with SAFS, we get the full power of FlashGraph. It requires us to configure SAFS properly.
 
 ### Step 1: Configure SAFS
-It is fairly simple to configure SAFS for an SSD array in an SMP machine. Users only need to mount the SSDs and specify the paths to the mount points. SAFS also provides a script to automate the process. It becomes more complex to configure SAFS for an SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. We refer users to [SAFS configurations](https://github.com/icoming/FlashGraph/wiki/SAFS-user-manual#system-configurations-for-safs) for more details.
+It is fairly simple to configure SAFS for an SSD array in an SMP machine. Users only need to mount the SSDs and specify the paths to the mount points. SAFS also provides a script to automate the process. It becomes more complex to configure SAFS for an SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. We refer users to [SAFS configurations](https://github.com/zheng-da/FlashX/wiki/SAFS-user-manual#configurations) for more details.
 
 To run SAFS, users need to provide a data config file that indicates the paths of the directories where SAFS files are stored. Users need to set up the SAFS parameter `root_conf` to specify the data config file.
 
