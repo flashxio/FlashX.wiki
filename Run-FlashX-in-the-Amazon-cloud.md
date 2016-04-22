@@ -21,4 +21,8 @@ xvdb
 
 * step 2: `sudo perl conf/set_amazon_ssds.pl conf/ssds.txt`. This script mounts the SSDs and sets the data config file `conf/data_files.txt`. Users can use `utils/SAFS-util conf/run_amazon.txt list` to check if the SAFS is setup correctly. The command right now doesn't list any files because SAFS doesn't contain any files right now.
 
-* step 3: `utils/SAFS-util conf/run_amazon.txt load graph_file /path/to/graph/file`. This command loads a graph file in the Linux filesystem to SAFS.
+* step 3: load graph files to SAFS. In this case, we assume users have created graph files `wiki-Vote.adj` and `wiki-Vote.index`. Please refer to [Run FlashGraph](https://github.com/zheng-da/FlashX/wiki/FlashX-Quick-Start-Guide#run-flashgraph) for more details.
+```
+build/utils/SAFS-util conf/run_amazon.txt load wiki-Vote.adj wiki-Vote.adj
+build/utils/SAFS-util conf/run_amazon.txt load wiki-Vote.index wiki-Vote.index
+```
