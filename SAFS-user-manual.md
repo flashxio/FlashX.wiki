@@ -207,12 +207,10 @@ We provide two scripts to automate the process.
 * `conf/set_affinity.sh`: The script distributes IRQs (Interrupt Requests) to CPU cores evenly. It is only required when we run SAFS on a NUMA machine, and it is **specifically written for an LSI host bus adapter (HBA)**. For other HBAs, users need to adapt the script for their specific hardware. 
 * `conf/set_ssds.pl`: The script takes an input file that contains device files to run SAFS on. The input file has a device file on each line. The script sets up the remaining configurations. Then it mounts SSDs to the system, and creates conf/data_files.txt, used as the configuration file of the root directories by the library.
 
-## The configurations in SAFS
-
-In conf/data_files.txt, each line has the format: `node_id:path_to_mountpoint`.
+## SAFS configurations
 
 SAFS defines the following parameters for users to customize SAFS. When SAFS is initialized, users have the opportunity to set them.
-* `root_conf`: a config file that specifies the directories on SSDs where SAFS files are stored. The config file has a line for each directory and the format of each line is `node_id:abs_path_of_directory`. SAFS requires users to provide **absolute paths** to the directories on SSDs.
+* `root_conf`: a config file that specifies the directories on SSDs where SAFS runs. The config file has a line for each directory and the format of each line is `node_id:abs_path_of_directory`. SAFS requires users to provide **absolute paths** to the directories on SSDs.
 * `RAID_block_size`: defines the size of a data block on an SSD. Users can specify the size with the format x(k, K, m, M, g, G). e.g., 4k = 4096 bytes. The default block size is 512KB.
 * `RAID_mapping`: defines how data blocks of a file are mapped to SSDs. Currently, the library provides three mapping functions: RAID0, RAID5, HASH. The default mapping is RAID5.
 * `cache_size`: define the size of the page cache. It uses the format of x(k, K, m, M, g, G). The default cache size is 512MB.
