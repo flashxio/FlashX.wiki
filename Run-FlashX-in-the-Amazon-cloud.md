@@ -26,3 +26,8 @@ xvdb
 build/utils/SAFS-util conf/run_amazon.txt load wiki-Vote.adj wiki-Vote.adj
 build/utils/SAFS-util conf/run_amazon.txt load wiki-Vote.index wiki-Vote.index
 ```
+In addition, users can use the following command to verify whether the graph files are loaded to SAFS correctly.
+```
+build/utils/SAFS-util conf/run_amazon.txt verify wiki-Vote.adj wiki-Vote.adj
+build/utils/SAFS-util conf/run_amazon.txt verify wiki-Vote.index wiki-Vote.index
+```
