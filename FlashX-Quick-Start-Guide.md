@@ -99,9 +99,14 @@ There are 24 components (exclude empty vertices), and largest comp has 7066 vert
 FlashGraph is designed to run with SAFS, so that it can run on top of an SSD array. When running FlashGraph with SAFS, we get the full power of FlashGraph. It requires us to configure SAFS properly.
 
 ### Step 1: Configure SAFS
-It is fairly simple to configure SAFS for a small SSD array in an SMP machine. Users only need to mount the SSDs and inform SAFS of the paths to the mount points. It becomes more complex to configure SAFS for a large SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. SAFS also provides a script to automate the process. To achieve the maximal performance from an SSD array, we refer users to [SAFS configurations](https://github.com/zheng-da/FlashX/wiki/SAFS-user-manual#configurations) for more details.
+It is fairly simple to configure SAFS for a small SSD array in an SMP machine. Users only need to mount the SSDs, create data directories on SSDs and inform SAFS of the paths to the data directories. It becomes more complex to configure SAFS for a large SSD array in a NUMA machine, where we need to take processor affinity into account to maximize the performance of the SSD array. SAFS also provides a script to automate the process. To achieve the maximal performance from an SSD array, we refer users to [SAFS configurations](https://github.com/zheng-da/FlashX/wiki/SAFS-user-manual#configurations) for more details.
 
-To run SAFS, users need to provide a data config file that indicates the paths of the directories where SAFS runs. Users need to set up the SAFS parameter `root_conf` to specify the data config file.
+To run SAFS, users need to provide a data config file that indicates the paths of the data directories of SAFS. Users need to set up the SAFS parameter `root_conf` to specify the data config file. For example, if a user has two SSDs, mounted in `/mnt/ssd1` and `/mnt/ssd2`, respectively. The data config file contains two lines:
+```
+0:/mnt/ssd1
+0:/mnt/ssd2
+```
+The number before ":" indicates the NUMA node Id where the SSD is attached to. For an SMP machine, the node Id is always 0.
 
 To run FlashGraph with SAFS, we need to specify `root_conf` in the FlashGraph config file.
 For the purpose of demonstration, FlashGraph provides `run_test.txt` (FlashGraph config file) and `data_files.txt` (data config file) in `flash-graph/conf/`. `data_files.txt` specifies the directory where SAFS runs. Replace `FG_TOP` in the two config files with the location of the top directory of FlashGraph.
