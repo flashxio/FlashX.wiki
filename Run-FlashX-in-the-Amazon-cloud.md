@@ -10,5 +10,15 @@ For users who aren't familiar with the Amazon cloud, please refer to [Get Starte
 ## Configure FlashX in an Amazon instance
 The FlashX AMI has preinstalled all of the FlashX components in `/home/ubuntu/FlashX`. FlashX is compiled in `/home/ubuntu/FlashX/build` and FlashR has been preinstalled.
 
-If users want to use FlashX with SSDs, users need to configure SSDs for FlashX. To simplify the configuration, we provide a perl script `conf/set_amazon_ssds.pl`. It takes a device file, where each line is an SSD device. An example of the device file is shown in `conf/ssds.txt`. Users only need to provide device names such as `xvd?`. When users run `perl conf/set_amazon_ssds.pl conf/ssds.txt` in the top directory of FlashX, it configures the system parameters and outputs a file named `conf/data_files.txt`. **NOTE: `set_amazon_ssds.pl` formats the SSD devices by default**. Please use it with caution.
-After `data_files.txt` is generated, users need to set the parameter `root_conf` in the configuration file to specify the location where SSDs are mounted. In the default configuration file `conf/run_amazon.txt`, `root_conf` points to `/home/ubuntu/FlashX/conf/data_files.txt`, which is the location where the `conf/set_amazon_ssds.pl` script generates `data_files.txt`.
+If users want to use FlashX with SSDs, users need to configure SSDs for FlashX. To simplify the configuration, we provide a perl script `conf/set_amazon_ssds.pl`. **NOTE: the script is specifically written for FlashX in an Amazon instance.** It takes a device file, where each line is an SSD device. An example of the device file is shown in `conf/ssds.txt`. Users only need to provide device names such as `xvd?`. When users run `perl conf/set_amazon_ssds.pl conf/ssds.txt` in the top directory of FlashX, it configures the system parameters and outputs a file named `conf/data_files.txt`. **NOTE: `set_amazon_ssds.pl` formats the SSD devices by default**. Please use it with caution.
+After `data_files.txt` is generated, users need to set the parameter `root_conf` in the config file to specify the data directories of SAFS. In the default config file `conf/run_amazon.txt`, `root_conf` points to `/home/ubuntu/FlashX/conf/data_files.txt`, which is the location where the `conf/set_amazon_ssds.pl` script generates `data_files.txt`.
+
+Users can follow the steps below to configure FlashX for SSDs in an Amazon instance. We assume the current directory is `/home/ubuntu/FlashX`.
+* step 1: edit `conf/ssds.txt`. For example, the i2.xlarge instance has only one SSD device `xvdb`. `conf/ssds.txt` only need to contain one line:
+```
+xvdb
+```
+
+* step 2: `sudo perl conf/set_amazon_ssds.pl conf/ssds.txt`. This script mounts the SSDs and sets the data config file `conf/data_files.txt`. Users can use `utils/SAFS-util conf/run_amazon.txt list` to check if the SAFS is setup correctly. The command right now doesn't list any files because SAFS doesn't contain any files right now.
+
+* step 3: `utils/SAFS-util conf/run_amazon.txt load graph_file /path/to/graph/file`. This command loads a graph file in the Linux filesystem to SAFS.
