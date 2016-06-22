@@ -34,7 +34,7 @@ Given such performance results, we can further demonstrate that FlashGraph is mu
 
 Figure 2. The runtime dollars of FlashGraph vs. distributed graph engines.
 
-## FlashGraph on a billion-node graph
+# FlashGraph scalability
 
 FlashGraph enables us to process very large graphs in a single machine. Here we demonstrate that FlashGraph can process a real-world [hyperlink page graph](http://webdatacommons.org/hyperlinkgraph/) (3.4B vertices and 129B edges) in a single machine. The table below shows the performance of the same graph applications as above. It also includes the performance of Betweenness centrality (BC) from a single vertex.
 
