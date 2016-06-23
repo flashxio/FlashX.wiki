@@ -35,7 +35,7 @@ Given such performance results, we can further demonstrate that FlashGraph is mu
 Figure 2. The runtime dollars of FlashGraph vs. distributed graph engines.
 
 # FlashR performance
-The matrix operations in FlashR is powered by FlashMatrix. We evaluates the performance of FlashR with five statistics and machine learning algorithms: statistics summary, correlation, SVD, k-means, GMM. implemented completely in R.
+FlashR provides R matrix operations for users to express data analysis algorithms. The matrix operations in FlashR is powered by FlashMatrix. We evaluates the performance of these dense matrix operations with five statistics and machine learning algorithms: statistics summary, correlation, SVD, k-means, GMM, completely implemented in R.
 
 # FlashGraph scalability
 
