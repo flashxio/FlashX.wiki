@@ -39,6 +39,10 @@ FlashR provides R matrix operations for users to express data analysis algorithm
 
 ![runtime of FlashR vs. R](http://flashx.io/images/FlashR.vs.R.png)
 
+![runtime of FlashR vs. Spark MLlib](http://flashx.io/images/FlashR.vs.MLlib.png)
+
+![Memory consumption of FlashR vs. Spark MLlib](http://flashx.io/images/FlashR.vs.MLlib.mem.png)
+
 # FlashGraph scalability
 
 FlashGraph enables us to process very large graphs in a single machine. Here we demonstrate that FlashGraph can process a real-world [hyperlink page graph](http://webdatacommons.org/hyperlinkgraph/) (3.4B vertices and 129B edges) in a single machine. The table below shows the performance of the same graph applications as above. It also includes the performance of Betweenness centrality (BC) from a single vertex.
