@@ -165,6 +165,7 @@ Fnorm <- function(A, W, H) {
 }
 ```
 
+### KMeans
 KMeans is another iterative algorithm that cluster data pointers. In an iteration, it has three steps and below are the steps and the corresponding FlashR code.
 Step 1: calculate distances between all data points to all cluster centers.
 ```R
