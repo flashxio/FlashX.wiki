@@ -76,6 +76,6 @@ class dense_matrix
 
 A few classes related to `dense_matrix`:
 * `scalar_type` defines the element type of a matrix. It actually defines the storage size of an element and the operations on the elements. Users can get `scalar_type` with the template `get_scalar_type<T>()`.
-* `bulk_operate` defines the binary operations.
-* `bulk_uoperate` defines the unary operations.
-* `agg_operate` defines the aggregation operations.
+* `bulk_operate` defines a vectorized binary operation. Users can access the set of built-in binary operations in FlashMatrix from `get_scalar_type<T>().get_basic_ops().get_op(idx)`. Users can also define their own `bulk_operate`.
+* `bulk_uoperate` defines a set of unary operations. Similar to `bulk_operate`, users can access the set of built-in unary operations from `get_scalar_type<T>().get_basic_uops().get_op(idx)` and define their own operations.
+* `agg_operate` defines the aggregation operations. Users can create an `agg_operate` object with `agg_operate::create` with `bulk_operate`.
