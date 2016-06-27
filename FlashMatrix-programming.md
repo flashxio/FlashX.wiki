@@ -1,4 +1,4 @@
-FlashMatrix is a matrix computation engine that provides a small set of generalized matrix operations (GenOps) to express varieties of data mining and machine learning algorithms. It scales to very large datasets by storing matrices on SSDs. The GenOps in FlashMatrix run in parallel and out of core automatically to hide the complexity of parallelization and data access to SSDs. The current implementation of FlashMatrix supports GenOps on dense matrices.
+FlashMatrix is a matrix computation engine that provides a small set of generalized matrix operations (GenOps) to express varieties of data mining and machine learning algorithms. It scales to very large datasets by storing matrices on SSDs. It is created as the backend of FlashR but users can program on it directly. FlashMatrix executes the GenOps in parallel and out of core automatically to hide the complexity of parallelization and data access to SSDs. The current implementation of FlashMatrix supports GenOps on dense matrices.
 
 The main programming interface of FlashMatrix is defined in the `dense_matrix` class. `dense_matrix` is immutable and every computation outputs a new matrix.
 ```C++
@@ -74,7 +74,8 @@ class dense_matrix
 };
 ```
 
-```C++
-template<class T>
-const scalar_type<T> &get_scalar_type();
-```
+A few classes related to `dense_matrix`:
+* `scalar_type` defines the element type of a matrix. It actually defines the storage size of an element and the operations on the elements. Users can get `scalar_type` with the template `get_scalar_type<T>()`.
+* `bulk_operate` defines the binary operations.
+* `bulk_uoperate` defines the unary operations.
+* `agg_operate` defines the aggregation operations.
