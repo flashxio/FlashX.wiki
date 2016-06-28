@@ -75,15 +75,9 @@ Go to the top directory of FlashX and download the graph.
 wget http://snap.stanford.edu/data/bigdata/communities/com-friendster.ungraph.txt.gz
 ```
 
-Use the tool `el2fg` to convert the edge list file in text format to the FlashGraph format. The command below creates two files `friendster.adj` and `friendster.index`.
+Use the tool `el2fg` to convert the edge list file in text format to the FlashGraph format. The command below creates two files `friendster.adj` and `friendster.index` and stores them to SAFS directly.
 ```
 build/matrix/utils/el2fg -e run_test.txt com-friendster.ungraph.txt.gz friendster
-```
-
-Load the graph file and its index to SAFS with `SAFS-util`. When loading a graph file and its index to SAFS, users need to make sure the graph file on SAFS has to have the extension name `.adj` and the index file has to have the extension name `.index`.
-```
-build/utils/SAFS-util run_test.txt load friendster.adj friendster.adj
-build/utils/SAFS-util run_test.txt load friendster.index friendster.index
 ```
 
 Initialize FlashR.
