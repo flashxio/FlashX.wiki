@@ -77,7 +77,7 @@ wget http://snap.stanford.edu/data/bigdata/communities/com-friendster.ungraph.tx
 
 Use the tool `el2fg` to convert the edge list file in text format to the FlashGraph format. The command below creates two files `friendster.adj` and `friendster.index`.
 ```
-build/matrix/utils/el2fg run_test.txt com-friendster.ungraph.txt.gz friendster
+build/matrix/utils/el2fg -e run_test.txt com-friendster.ungraph.txt.gz friendster
 ```
 
 Load the graph file and its index to SAFS with `SAFS-util`. When loading a graph file and its index to SAFS, users need to make sure the graph file on SAFS has to have the extension name `.adj` and the index file has to have the extension name `.index`.
