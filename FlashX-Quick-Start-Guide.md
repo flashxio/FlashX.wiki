@@ -70,7 +70,7 @@ In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR. The
 # Run FlashGraph
 To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
 
-Go to the top directory of FlashX.
+Go to the top directory of FlashX and download a graph from the SNAP website.
 
 ` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz`
 
@@ -114,10 +114,17 @@ For the purpose of demonstration, FlashGraph provides `run_test.txt` (FlashGraph
 **NOTE: users should never manually create files or directories in the data directories where SAFS runs.** Instead, users should always use `SAFS-util` to operate on SAFS.
 
 ### Step 2: Load graph files to SAFS
-We need to load graph files to SAFS before we run FlashGraph. We provide a tool called `SAFS-util` to load a file from a Linux filesystem to SAFS. The following commands load the graph files for `wiki-Vote` to SAFS. When loading graph files to SAFS, the recommended naming convention is that for a graph named `graph_name`, the graph file should be named with `graph_name.adj` and the index file should be named with `graph_name.index`. This naming convention is important when users run FlashGraph in R.
+We need to load a graph to SAFS before we run FlashGraph.
+
+If a user has a graph in the FlashGraph format, we load a file from a Linux filesystem to SAFS with `SAFS-util`. The following commands load the wiki-Vote graph to SAFS. When loading graph files to SAFS, the recommended naming convention is that for a graph named `graph_name`, the graph file should be named with `graph_name.adj` and the index file should be named with `graph_name.index`. This naming convention is important when users run FlashGraph in R.
 ```
 build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote.adj wiki-Vote.adj
 build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote.index wiki-Vote.index
+```
+
+If a user has a graph in the text format, we can construct a graph and store it on SAFS directly with `el2al`.
+```
+build/matrix/utils/el2fg -e conf/run_test.txt wiki-Vote.txt wiki-Vote
 ```
 
 ### Step 3: Run graph algorithms
