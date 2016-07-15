@@ -112,7 +112,9 @@ To run FlashGraph with SAFS, we need to specify `root_conf` in the FlashGraph co
 For the purpose of demonstration, FlashGraph provides `run_test.txt` (FlashGraph config file) and `data_files.txt` (data config file) in `flash-graph/conf/`. `data_files.txt` specifies the directory where SAFS runs. Replace `FG_TOP` in the two config files with the location of the top directory of FlashGraph.
 
 Users have to make sure the directories in the data config file have been created. If users use the example data config file `flash-graph/conf/data_files.txt`, they have to create `flash-graph/data` first.
-`mkdir flash-graph/data`
+```
+mkdir flash-graph/data
+```
 
 **NOTE: users should never manually create files or directories in the data directories where SAFS runs.** Instead, users should always use `SAFS-util` to operate on SAFS.
 
