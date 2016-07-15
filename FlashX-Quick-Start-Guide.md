@@ -77,7 +77,7 @@ Go to the top directory of FlashX and download a graph from the SNAP website.
 FlashX provides a tool `el2fg` to convert an edge list file in text format to the graph format supported by FlashGraph.
 ```
 gunzip wiki-Vote.txt.gz
-build/matrix/utils/el2fg conf/run_test.txt wiki-Vote.txt wiki-Vote
+build/matrix/utils/el2fg flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
 ```
 
 This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. It creates two files wiki-Vote.adj wiki-Vote.index.
@@ -124,7 +124,7 @@ build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote.index wiki-Vo
 
 If a user has a graph in the text format, we can construct a graph and store it on SAFS directly with `el2al`.
 ```
-build/matrix/utils/el2fg -e conf/run_test.txt wiki-Vote.txt wiki-Vote
+build/matrix/utils/el2fg -e flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
 ```
 
 ### Step 3: Run graph algorithms
