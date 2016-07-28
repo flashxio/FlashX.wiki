@@ -75,6 +75,8 @@ git clone https://github.com/zheng-da/FlashxStuff.git
 docker build -t flashx FlashxStuff/
 ```
 
+To run the docker image, users can simply run `docker run -t -i flashx /bin/bash`.
+
 # Run FlashGraph
 To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
 
