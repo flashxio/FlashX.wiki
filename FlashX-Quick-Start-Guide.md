@@ -68,13 +68,13 @@ FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs
 In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR. The script tests if FlashEigen is compiled in Step 2. If FlashEigen is compiled, the script will compile FlashR with FlashEigen automatically.
 
 # Install FlashX in docker
-We prepare a docker file for users to install FlashX in docker easily, by simply following the two steps below:
+We prepare a docker file for users to install FlashX in docker easily, by simply following the two steps below. The following docker file builds all components in FlashX but doesn't build FlashX with Trilinos.
 
 ```
 git clone https://github.com/zheng-da/FlashxStuff.git
 docker build -t flashx FlashxStuff/
 ```
-For default, the docker file compiles FlashX source code with 4 processes. If users' platforms have many more CPU cores, they can utilize more CPU cores to accelerate the complication of FlashX. For example, if a user's platform has 32 CPU cores, he can modify line 40 in `FlashxStuff/Dockerfile` to `RUN make -j32`.
+For default, the docker file compiles FlashX source code with 4 processes. If users' platforms have many more CPU cores, they can utilize more CPU cores to accelerate the complication of FlashX. For example, if a user's platform has 32 CPU cores, he can modify line 40 in `FlashxStuff/Dockerfile` to `RUN make -j32` before building the docker image.
 
 To run the docker image, users can simply run `docker run -t -i flashx /bin/bash`.
 
