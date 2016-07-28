@@ -68,8 +68,12 @@ FlashR requires igraph and Rcpp packages. Before installing FlashR, a user needs
 In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR. The script tests if FlashEigen is compiled in Step 2. If FlashEigen is compiled, the script will compile FlashR with FlashEigen automatically.
 
 # Install FlashX in docker
+We prepare a docker file for users to install FlashX in docker easily, by simply following the two steps below:
 
-`docker build -t flashx .`
+```
+$git clone https://github.com/zheng-da/FlashxStuff.git
+$docker build -t flashx FlashxStuff/
+```
 
 # Run FlashGraph
 To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
