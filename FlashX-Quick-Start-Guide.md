@@ -74,6 +74,7 @@ We prepare a docker file for users to install FlashX in docker easily, by simply
 git clone https://github.com/zheng-da/FlashxStuff.git
 docker build -t flashx FlashxStuff/
 ```
+For default, the docker file compiles FlashX source code with 4 processes. If users' platforms have many more CPU cores, they can utilize more CPU cores to accelerate the complication of FlashX. For example, if a user's platform has 32 CPU cores, he can modify line 40 in `FlashxStuff/Dockerfile` to `RUN make -j32`.
 
 To run the docker image, users can simply run `docker run -t -i flashx /bin/bash`.
 
