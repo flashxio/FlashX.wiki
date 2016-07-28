@@ -71,8 +71,8 @@ In the top directory of FlashX, run `./install_FlashR.sh` to install FlashR. The
 We prepare a docker file for users to install FlashX in docker easily, by simply following the two steps below:
 
 ```
-$git clone https://github.com/zheng-da/FlashxStuff.git
-$docker build -t flashx FlashxStuff/
+git clone https://github.com/zheng-da/FlashxStuff.git
+docker build -t flashx FlashxStuff/
 ```
 
 # Run FlashGraph
