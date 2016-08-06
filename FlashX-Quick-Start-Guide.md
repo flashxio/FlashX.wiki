@@ -79,7 +79,11 @@ For default, the docker file compiles FlashX source code with 4 processes. If us
 To run the docker image, users can simply run `docker run -t -i flashx /bin/bash`.
 
 # Run FlashGraph
-To run FlashGraph, users need to construct a graph in the FlashGraph format. Many small graphs are publicly available. Stanford's [SNAP](http://snap.stanford.edu/data/) project has a large collection of graphs. We currently require your graph be in **edge list text format**.
+FlashGraph can run both in memory and on SSDs.
+
+## Convert a graph in edge list format to the FlashGraph format
+
+To run FlashGraph, users need to construct a graph in the FlashGraph format. We demonstrate the process with graphs from Stanford's [SNAP](http://snap.stanford.edu/data/) project. We currently require the input graph to be in **edge list text format**.
 
 Go to the top directory of FlashX and download a graph from the SNAP website.
 
@@ -91,8 +95,13 @@ gunzip wiki-Vote.txt.gz
 build/matrix/utils/el2fg flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
 ```
 
-This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. It creates two files wiki-Vote.adj wiki-Vote.index.
+This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. The command above creates two files `wiki-Vote.adj` and `wiki-Vote.index`.
 For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test.txt`. The details on the configuration file can be found [here](https://github.com/icoming/FlashGraph/wiki/FlashGraph-tutorial#flashgraph-configuration-parameters).
+
+The FlashGraph format allows one attribute for an edge. To construct a graph with edge attributes, users need to provide option `-t` to indicate the attribute type ("I" for 32-bytes integers, "L" for 64-bits integers, "F" for single-precision floating point, "D" for double-precision floating point). The command below shows an example of converting a graph with integer edge attributes.
+```
+build/matrix/utils/el2fg flash-graph/conf/run_test.txt graph_edgelist.txt graph_name -t I
+```
 
 ## Run FlashGraph in the standalone mode
 Although FlashGraph is designed to work with SAFS, it can also run in the standalone mode. In this mode, FlashGraph loads graphs in memory and perform computation on the in-memory graphs. This is the simplest setup for FlashGraph. This mode detects the number of CPU cores and runs in parallel automatically.
