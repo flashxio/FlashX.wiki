@@ -8,7 +8,7 @@ Users need to install these libraries before compiling the code of FlashX.
 In Ubuntu, we install all tools and libraries for compiling FlashX as follows:
 ```
 sudo apt-get install -y git cmake g++
-sudo apt-get install -y libboost-dev libboost-system-dev libboost-filesystem-dev libnuma-dev libaio-dev libhwloc-dev libatlas-base-dev zlib1g-dev
+sudo apt-get install -y libboost-dev libnuma-dev libaio-dev libhwloc-dev libatlas-base-dev zlib1g-dev
 ```
 
 ## Step 1: Get FlashX's source code
