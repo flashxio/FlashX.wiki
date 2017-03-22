@@ -89,10 +89,10 @@ Go to the top directory of FlashX and download a graph from the SNAP website.
 
 ` wget http://snap.stanford.edu/data/wiki-Vote.txt.gz`
 
-FlashX provides a tool `el2fg` to convert an edge list file in text format to the graph format supported by FlashGraph.
+FlashX provides a tool `el2fg` to convert an edge list file in text format to the graph format supported by FlashGraph. More information on `el2fg` is shown [here](https://github.com/flashxio/FlashX/wiki/FlashX-tools#construct-flashgraph-graphs).
 ```
 gunzip wiki-Vote.txt.gz
-build/matrix/utils/el2fg flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
+build/flash-graph/utils/el2fg flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
 ```
 
 This tool takes a configuration file, a graph file in text edge list and a user-specified graph name. The command above creates two files `wiki-Vote.adj` and `wiki-Vote.index`.
@@ -100,7 +100,7 @@ For the purpose of demonstration, FlashGraph provides `flash-graph/conf/run_test
 
 The FlashGraph format allows one attribute for an edge. To construct a graph with edge attributes, users need to provide option `-t` to indicate the attribute type ("I" for 32-bytes integers, "L" for 64-bits integers, "F" for single-precision floating point, "D" for double-precision floating point). The command below shows an example of converting a graph with integer edge attributes.
 ```
-build/matrix/utils/el2fg flash-graph/conf/run_test.txt graph_edgelist.txt graph_name -t I
+build/flash-graph/utils/el2fg flash-graph/conf/run_test.txt graph_edgelist.txt graph_name -t I
 ```
 
 ## Run FlashGraph in the standalone mode
@@ -149,7 +149,7 @@ build/utils/SAFS-util flash-graph/conf/run_test.txt load wiki-Vote.index wiki-Vo
 
 If a user has a graph in the text format, we can construct a graph and store it on SAFS directly with `el2al`.
 ```
-build/matrix/utils/el2fg -e flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
+build/flash-graph/utils/el2fg -e flash-graph/conf/run_test.txt wiki-Vote.txt wiki-Vote
 ```
 
 ### Step 3: Run graph algorithms
